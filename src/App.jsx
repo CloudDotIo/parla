@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History } from 'lucide-react';
 
 // --- Curriculum Data ---
-// UPDATED: Added 'difficulty' property to content items for progressive sorting.
-// 1: Char/Basic, 2: Word, 3: Simple Sentence, 4: Grammar/Complex, 5: Boss
+// (Daten bleiben identisch wie zuvor)
 const CURRICULUM = [
   // --- WOCHE 1 ---
   {
@@ -1040,7 +1039,7 @@ export default function JapaneseApp() {
                     <button onClick={() => setCurrentLesson(null)} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"><X size={24} /></button>
                     <div className="flex-1"><div className="w-full bg-slate-800 rounded-full h-2"><div className="bg-rose-500 h-2 rounded-full" style={{ width: `${progress}%` }}></div></div></div>
                 </div>
-                <div className="flex-1 flex flex-col justify-center items-center pb-20">
+                <div className="flex-1 flex flex-col justify-center items-center pb-20 overflow-y-auto">
                     <div className="w-full max-w-md bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
                         <div className="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6 text-blue-400"><Lightbulb size={32} /></div>
                         <h2 className="text-2xl font-bold text-white mb-6">{task.title}</h2>
@@ -1049,6 +1048,21 @@ export default function JapaneseApp() {
                                 <p key={i} className="text-slate-300 leading-relaxed text-lg">{txt}</p>
                             ))}
                         </div>
+                        
+                        {/* NEW: Show characters if this lesson introduces them */}
+                        {currentLesson.characters && currentLesson.characters.length > 0 && (
+                            <div className="mt-8">
+                                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Neue Zeichen</h3>
+                                <div className="grid grid-cols-5 gap-2">
+                                    {currentLesson.characters.map((char, idx) => (
+                                        <div key={idx} className="bg-slate-900/50 p-2 rounded-xl text-center border border-slate-700/50 flex flex-col items-center justify-center aspect-square">
+                                            <div className="text-xl font-black text-white">{char.jp}</div>
+                                            <div className="text-[10px] text-slate-400 font-bold uppercase">{char.romaji}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="fixed bottom-0 left-0 right-0 p-6 bg-slate-900/90 border-t border-slate-800">
