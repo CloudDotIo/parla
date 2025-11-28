@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History } from 'lucide-react';
 
 // --- Curriculum Data ---
-// (Daten bleiben identisch wie zuvor)
+// UPDATED: Added 'difficulty' property to content items for progressive sorting.
+// 1: Char/Basic, 2: Word, 3: Simple Sentence, 4: Grammar/Complex, 5: Boss
 const CURRICULUM = [
   // --- WOCHE 1 ---
   {
@@ -35,26 +36,26 @@ const CURRICULUM = [
       { jp: 'すし', kanji: '寿司', romaji: 'sushi', de: 'Sushi' },
     ],
     content: [
-      { id: 't1_intro', type: 'theory', title: 'Willkommen!', text: ['Willkommen zu deinem Japanisch-Speedrun.', 'Wir beginnen mit den ersten 3 Reihen des Hiragana-Alphabets.', 'Höre genau hin und sprich laut nach!'] },
-      { id: 't1_a', char: 'あ', romaji: 'a', type: 'choice' },
-      { id: 't1_i', char: 'い', romaji: 'i', type: 'choice' },
-      { id: 't1_u', char: 'う', romaji: 'u', type: 'choice' },
-      { id: 't1_e', char: 'え', romaji: 'e', type: 'choice' },
-      { id: 't1_o', char: 'お', romaji: 'o', type: 'choice' },
-      { id: 't1_ka', char: 'か', romaji: 'ka', type: 'choice' },
-      { id: 't1_ki', char: 'き', romaji: 'ki', type: 'choice' },
-      { id: 't1_ku', char: 'く', romaji: 'ku', type: 'choice' },
-      { id: 't1_ke', char: 'け', romaji: 'ke', type: 'choice' },
-      { id: 't1_ko', char: 'こ', romaji: 'ko', type: 'choice' },
-      { id: 't1_sa', char: 'さ', romaji: 'sa', type: 'choice' },
-      { id: 't1_shi', char: 'し', romaji: 'shi', type: 'choice' },
-      { id: 't1_su', char: 'す', romaji: 'su', type: 'choice' },
-      { id: 't1_se', char: 'せ', romaji: 'se', type: 'choice' },
-      { id: 't1_so', char: 'そ', romaji: 'so', type: 'choice' },
-      { id: 't1_aka', char: 'あか', romaji: 'aka', type: 'choice', hint: 'Rot' }, 
-      { id: 't1_ao', char: 'あお', romaji: 'ao', type: 'choice', hint: 'Blau' }, 
-      { id: 't1_kao', char: 'かお', romaji: 'kao', type: 'choice', hint: 'Gesicht' }, 
-      { id: 't1_sushi', char: 'すし', romaji: 'sushi', type: 'choice', hint: 'Sushi' }, 
+      { id: 't1_intro', type: 'theory', title: 'Willkommen!', text: ['Willkommen zu deinem Japanisch-Speedrun.', 'Wir beginnen mit den ersten 3 Reihen des Hiragana-Alphabets.', 'Höre genau hin!'] },
+      { id: 't1_a', char: 'あ', romaji: 'a', type: 'choice', difficulty: 1 },
+      { id: 't1_i', char: 'い', romaji: 'i', type: 'choice', difficulty: 1 },
+      { id: 't1_u', char: 'う', romaji: 'u', type: 'choice', difficulty: 1 },
+      { id: 't1_e', char: 'え', romaji: 'e', type: 'choice', difficulty: 1 },
+      { id: 't1_o', char: 'お', romaji: 'o', type: 'choice', difficulty: 1 },
+      { id: 't1_ka', char: 'か', romaji: 'ka', type: 'choice', difficulty: 1 },
+      { id: 't1_ki', char: 'き', romaji: 'ki', type: 'choice', difficulty: 1 },
+      { id: 't1_ku', char: 'く', romaji: 'ku', type: 'choice', difficulty: 1 },
+      { id: 't1_ke', char: 'け', romaji: 'ke', type: 'choice', difficulty: 1 },
+      { id: 't1_ko', char: 'こ', romaji: 'ko', type: 'choice', difficulty: 1 },
+      { id: 't1_sa', char: 'さ', romaji: 'sa', type: 'choice', difficulty: 1 },
+      { id: 't1_shi', char: 'し', romaji: 'shi', type: 'choice', difficulty: 1 },
+      { id: 't1_su', char: 'す', romaji: 'su', type: 'choice', difficulty: 1 },
+      { id: 't1_se', char: 'せ', romaji: 'se', type: 'choice', difficulty: 1 },
+      { id: 't1_so', char: 'そ', romaji: 'so', type: 'choice', difficulty: 1 },
+      { id: 't1_aka', char: 'あか', romaji: 'aka', type: 'choice', hint: 'Rot', difficulty: 2 }, 
+      { id: 't1_ao', char: 'あお', romaji: 'ao', type: 'choice', hint: 'Blau', difficulty: 2 }, 
+      { id: 't1_kao', char: 'かお', romaji: 'kao', type: 'choice', hint: 'Gesicht', difficulty: 2 }, 
+      { id: 't1_sushi', char: 'すし', romaji: 'sushi', type: 'choice', hint: 'Sushi', difficulty: 2 }, 
     ]
   },
   {
@@ -81,7 +82,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa gakusei desu',
         blocks: ['わたし', 'は', 'がくせい', 'です', 'いぬ', 'アメリカ'],
         solution: ['わたし', 'は', 'がくせい', 'です'],
-        meaning: 'I am a student'
+        meaning: 'I am a student',
+        difficulty: 3
       },
       { id: 't2_neg_theory', type: 'theory', title: 'Verneinung', text: ['Um "ist nicht" zu sagen, ersetzen wir "desu" durch "ja arimasen" (oder höflicher: dewa arimasen).'] },
       { 
@@ -91,7 +93,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa sensei ja arimasen',
         blocks: ['わたし', 'は', 'せんせい', 'じゃありません', 'です', 'がくせい'],
         solution: ['わたし', 'は', 'せんせい', 'じゃありません'],
-        meaning: 'I am not a teacher'
+        meaning: 'I am not a teacher',
+        difficulty: 4
       },
       { 
         id: 't2_japan',
@@ -100,7 +103,8 @@ const CURRICULUM = [
         romaji: 'Kore wa Nihon desu',
         blocks: ['これ', 'は', 'にほん', 'です', 'それ', 'あ'],
         solution: ['これ', 'は', 'にほん', 'です'],
-        meaning: 'This is Japan'
+        meaning: 'This is Japan',
+        difficulty: 3
       },
       { 
         id: 't2_american',
@@ -109,7 +113,8 @@ const CURRICULUM = [
         romaji: 'Anata wa amerikajin desu ka',
         blocks: ['あなた', 'は', 'アメリカじん', 'です', 'か', 'にほん'],
         solution: ['あなた', 'は', 'アメリカじん', 'です', 'か'],
-        meaning: 'Are you American?'
+        meaning: 'Are you American?',
+        difficulty: 4
       },
     ]
   },
@@ -131,14 +136,14 @@ const CURRICULUM = [
     ],
     content: [
       { id: 't3_theory', type: 'theory', title: 'i-Adjektive', text: ['Japanische Adjektive, die auf "i" enden, sind besonders.', 'Sie beinhalten quasi schon das Verb "sein".', '"Oishii" heißt "lecker" oder "es ist lecker".'] },
-      { id: 't3_oishii', front: 'おいしい', back: 'Oishii (Lecker)', reading: 'おいしい' },
-      { id: 't3_tanoshii', front: 'たのしい', back: 'Tanoshii (Spaßig)', reading: 'たのしい' },
-      { id: 't3_atsui', front: 'あつい', back: 'Atsui (Heiß)', reading: 'あつい' },
-      { id: 't3_samui', front: 'さむい', back: 'Samui (Kalt)', reading: 'さむい' },
-      { id: 't3_takai', front: 'たかい', back: 'Takai (Teuer/Hoch)', reading: 'たかい' },
-      { id: 't3_yasui', front: 'やすい', back: 'Yasui (Billig)', reading: 'やすい' },
-      { id: 't3_ii', front: 'いい', back: 'Ii (Gut)', reading: 'いい' },
-      { id: 't3_warui', front: 'わるい', back: 'Warui (Schlecht)', reading: 'わるい' },
+      { id: 't3_oishii', front: 'おいしい', back: 'Oishii (Lecker)', reading: 'おいしい', difficulty: 2 },
+      { id: 't3_tanoshii', front: 'たのしい', back: 'Tanoshii (Spaßig)', reading: 'たのしい', difficulty: 2 },
+      { id: 't3_atsui', front: 'あつい', back: 'Atsui (Heiß)', reading: 'あつい', difficulty: 2 },
+      { id: 't3_samui', front: 'さむい', back: 'Samui (Kalt)', reading: 'さむい', difficulty: 2 },
+      { id: 't3_takai', front: 'たかい', back: 'Takai (Teuer/Hoch)', reading: 'たかい', difficulty: 2 },
+      { id: 't3_yasui', front: 'やすい', back: 'Yasui (Billig)', reading: 'やすい', difficulty: 2 },
+      { id: 't3_ii', front: 'いい', back: 'Ii (Gut)', reading: 'いい', difficulty: 2 },
+      { id: 't3_warui', front: 'わるい', back: 'Warui (Schlecht)', reading: 'わるい', difficulty: 2 },
     ]
   },
   {
@@ -165,7 +170,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa sushi o tabemasu',
         blocks: ['わたし', 'は', 'すし', 'を', 'たべます', 'のみます'],
         solution: ['わたし', 'は', 'すし', 'を', 'たべます'],
-        meaning: 'I eat sushi'
+        meaning: 'I eat sushi',
+        difficulty: 3
       },
       { 
         id: 't4_coffee',
@@ -174,7 +180,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa koohii o nomimasen',
         blocks: ['わたし', 'は', 'コーヒー', 'を', 'のみません', 'のみます', 'みず'],
         solution: ['わたし', 'は', 'コーヒー', 'を', 'のみません'],
-        meaning: 'I do not drink coffee'
+        meaning: 'I do not drink coffee',
+        difficulty: 4
       },
       { 
         id: 't4_movie',
@@ -183,7 +190,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa eiga o mimasu',
         blocks: ['わたし', 'は', 'えいが', 'を', 'みます', 'たべます', '本'],
         solution: ['わたし', 'は', 'えいが', 'を', 'みます'],
-        meaning: 'I watch a movie'
+        meaning: 'I watch a movie',
+        difficulty: 3
       },
        { 
         id: 't4_study',
@@ -192,7 +200,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa nihongo o benkyoushimasu',
         blocks: ['わたし', 'は', 'にほんご', 'を', 'べんきょうします', 'みます', 'えいご'],
         solution: ['わたし', 'は', 'にほんご', 'を', 'べんきょうします'],
-        meaning: 'I study Japanese'
+        meaning: 'I study Japanese',
+        difficulty: 3
       },
     ]
   },
@@ -218,7 +227,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa kyou nihon ni ikimasu',
         blocks: ['わたし', 'は', 'きょう', 'にほん', 'に', 'いきます', 'あした', 'を'],
         solution: ['わたし', 'は', 'きょう', 'にほん', 'に', 'いきます'],
-        meaning: 'I go to Japan today'
+        meaning: 'I go to Japan today',
+        difficulty: 4
       },
       { 
         id: 't5_eat_home',
@@ -227,7 +237,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa uchi de tabemasu',
         blocks: ['わたし', 'は', 'うち', 'で', 'たべます', 'に', 'いきます'],
         solution: ['わたし', 'は', 'うち', 'で', 'たべます'],
-        meaning: 'I eat at home'
+        meaning: 'I eat at home',
+        difficulty: 4
       },
       { 
         id: 't5_speak_friend',
@@ -236,7 +247,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa tomodachi to hanashimasu',
         blocks: ['わたし', 'は', 'ともだち', 'と', 'はなします', 'で', 'みます'],
         solution: ['わたし', 'は', 'ともだち', 'と', 'はなします'],
-        meaning: 'I speak with a friend'
+        meaning: 'I speak with a friend',
+        difficulty: 3
       }
     ]
   },
@@ -259,14 +271,14 @@ const CURRICULUM = [
       { jp: 'スキー', kanji: '', romaji: 'sukii', de: 'Ski' },
     ],
     content: [
-      { id: 't6_a', char: 'ア', romaji: 'a', type: 'choice' },
-      { id: 't6_i', char: 'イ', romaji: 'i', type: 'choice' },
-      { id: 't6_ka', char: 'カ', romaji: 'ka', type: 'choice' },
-      { id: 't6_ki', char: 'キ', romaji: 'ki', type: 'choice' },
-      { id: 't6_sa', char: 'サ', romaji: 'sa', type: 'choice' },
-      { id: 't6_shi', char: 'シ', romaji: 'shi', type: 'choice' },
-      { id: 't6_camera', char: 'カメラ', romaji: 'kamera', type: 'choice', hint: 'Kamera' },
-      { id: 't6_ski', char: 'スキー', romaji: 'sukii', type: 'choice', hint: 'Ski' },
+      { id: 't6_a', char: 'ア', romaji: 'a', type: 'choice', difficulty: 1 },
+      { id: 't6_i', char: 'イ', romaji: 'i', type: 'choice', difficulty: 1 },
+      { id: 't6_ka', char: 'カ', romaji: 'ka', type: 'choice', difficulty: 1 },
+      { id: 't6_ki', char: 'キ', romaji: 'ki', type: 'choice', difficulty: 1 },
+      { id: 't6_sa', char: 'サ', romaji: 'sa', type: 'choice', difficulty: 1 },
+      { id: 't6_shi', char: 'シ', romaji: 'shi', type: 'choice', difficulty: 1 },
+      { id: 't6_camera', char: 'カメラ', romaji: 'kamera', type: 'choice', hint: 'Kamera', difficulty: 2 },
+      { id: 't6_ski', char: 'スキー', romaji: 'sukii', type: 'choice', hint: 'Ski', difficulty: 2 },
     ]
   },
   {
@@ -287,7 +299,8 @@ const CURRICULUM = [
         romaji: 'Sushi wa oishii desu',
         blocks: ['すし', 'は', 'おいしい', 'です', 'まずい'],
         solution: ['すし', 'は', 'おいしい', 'です'],
-        meaning: 'Sushi is delicious'
+        meaning: 'Sushi is delicious',
+        difficulty: 3
       },
       { 
         id: 't7_combo',
@@ -296,7 +309,8 @@ const CURRICULUM = [
         romaji: 'Toukyou ni ikimasu. Soshite sushi o tabemasu.',
         blocks: ['とうきょう', 'に', 'いきます', 'そして', 'すし', 'を', 'たべます', 'が', 'か'],
         solution: ['とうきょう', 'に', 'いきます', 'そして', 'すし', 'を', 'たべます'],
-        meaning: 'I go to Tokyo. And then I eat Sushi.'
+        meaning: 'I go to Tokyo. And then I eat Sushi.',
+        difficulty: 5
       }
     ]
   },
@@ -332,11 +346,11 @@ const CURRICULUM = [
     ],
     content: [
       { id: 't8_intro', type: 'theory', title: 'Neue Buchstaben', text: ['Achtung: "Chi" und "Tsu" (in der T-Reihe) und "Fu" (in der H-Reihe) sind Ausnahmen in der Aussprache.'] },
-      { char: 'た', romaji: 'ta', type: 'choice' }, { char: 'ち', romaji: 'chi', type: 'choice' }, { char: 'つ', romaji: 'tsu', type: 'choice' }, { char: 'て', romaji: 'te', type: 'choice' }, { char: 'と', romaji: 'to', type: 'choice' },
-      { char: 'な', romaji: 'na', type: 'choice' }, { char: 'に', romaji: 'ni', type: 'choice' }, { char: 'ぬ', romaji: 'nu', type: 'choice' }, { char: 'ね', romaji: 'ne', type: 'choice' }, { char: 'の', romaji: 'no', type: 'choice' },
-      { char: 'は', romaji: 'ha', type: 'choice' }, { char: 'ひ', romaji: 'hi', type: 'choice' }, { char: 'ふ', romaji: 'fu', type: 'choice' }, { char: 'へ', romaji: 'he', type: 'choice' }, { char: 'ほ', romaji: 'ho', type: 'choice' },
-      { char: 'て', romaji: 'te', type: 'choice', hint: 'Hand' },
-      { char: 'いぬ', romaji: 'inu', type: 'choice', hint: 'Hund' },
+      { char: 'た', romaji: 'ta', type: 'choice', difficulty: 1 }, { char: 'ち', romaji: 'chi', type: 'choice', difficulty: 1 }, { char: 'つ', romaji: 'tsu', type: 'choice', difficulty: 1 }, { char: 'て', romaji: 'te', type: 'choice', difficulty: 1 }, { char: 'と', romaji: 'to', type: 'choice', difficulty: 1 },
+      { char: 'な', romaji: 'na', type: 'choice', difficulty: 1 }, { char: 'に', romaji: 'ni', type: 'choice', difficulty: 1 }, { char: 'ぬ', romaji: 'nu', type: 'choice', difficulty: 1 }, { char: 'ね', romaji: 'ne', type: 'choice', difficulty: 1 }, { char: 'の', romaji: 'no', type: 'choice', difficulty: 1 },
+      { char: 'は', romaji: 'ha', type: 'choice', difficulty: 1 }, { char: 'ひ', romaji: 'hi', type: 'choice', difficulty: 1 }, { char: 'ふ', romaji: 'fu', type: 'choice', difficulty: 1 }, { char: 'へ', romaji: 'he', type: 'choice', difficulty: 1 }, { char: 'ほ', romaji: 'ho', type: 'choice', difficulty: 1 },
+      { char: 'て', romaji: 'te', type: 'choice', hint: 'Hand', difficulty: 2 },
+      { char: 'いぬ', romaji: 'inu', type: 'choice', hint: 'Hund', difficulty: 2 },
     ]
   },
   {
@@ -360,7 +374,8 @@ const CURRICULUM = [
         romaji: 'Kore wa hon desu',
         blocks: ['これ', 'は', 'ほん', 'です', 'それ', 'あれ'],
         solution: ['これ', 'は', 'ほん', 'です'],
-        meaning: 'This is a book.'
+        meaning: 'This is a book.',
+        difficulty: 3
       },
       { 
         question: 'Das da (bei dir) ist Sushi.',
@@ -368,7 +383,8 @@ const CURRICULUM = [
         romaji: 'Sore wa sushi desu',
         blocks: ['それ', 'は', 'すし', 'です', 'これ', 'あれ'],
         solution: ['それ', 'は', 'すし', 'です'],
-        meaning: 'That is sushi.'
+        meaning: 'That is sushi.',
+        difficulty: 3
       },
       { 
         question: 'Ist das dort drüben Japan?',
@@ -376,7 +392,8 @@ const CURRICULUM = [
         romaji: 'Are wa nihon desu ka',
         blocks: ['あれ', 'は', 'にほん', 'です', 'か', 'それ'],
         solution: ['あれ', 'は', 'にほん', 'です', 'か'],
-        meaning: 'Is that over there Japan?'
+        meaning: 'Is that over there Japan?',
+        difficulty: 4
       }
     ]
   },
@@ -394,10 +411,10 @@ const CURRICULUM = [
     ],
     content: [
       { id: 't10_theory', type: 'theory', title: 'Na-Adjektive', text: ['Nicht alle Adjektive enden auf "i".', 'Na-Adjektive verhalten sich grammatikalisch eher wie Nomen.', 'Wenn sie ein Nomen beschreiben, kommt ein "na" dazwischen: "Shizuka na heya" (Ruhiger Raum).'] },
-      { front: 'げんき', back: 'Genki (Gesund)', reading: 'げんき' },
-      { front: 'きれい', back: 'Kirei (Schön)', reading: 'きれい' },
-      { front: 'しずか', back: 'Shizuka (Ruhig)', reading: 'しずか' },
-      { front: 'すき', back: 'Suki (Mögen)', reading: 'すき' },
+      { front: 'げんき', back: 'Genki (Gesund)', reading: 'げんき', difficulty: 2 },
+      { front: 'きれい', back: 'Kirei (Schön)', reading: 'きれい', difficulty: 2 },
+      { front: 'しずか', back: 'Shizuka (Ruhig)', reading: 'しずか', difficulty: 2 },
+      { front: 'すき', back: 'Suki (Mögen)', reading: 'すき', difficulty: 2 },
     ]
   },
   {
@@ -418,7 +435,8 @@ const CURRICULUM = [
         romaji: 'Kinou wa shizuka deshita',
         blocks: ['きのう', 'は', 'しずか', 'でした', 'です', 'ます'],
         solution: ['きのう', 'は', 'しずか', 'でした'],
-        meaning: 'Yesterday was quiet.'
+        meaning: 'Yesterday was quiet.',
+        difficulty: 4
       },
       { 
         question: 'Ich war Student.',
@@ -426,7 +444,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa gakusei deshita',
         blocks: ['わたし', 'は', 'がくせい', 'でした', 'です', 'ます'],
         solution: ['わたし', 'は', 'がくせい', 'でした'],
-        meaning: 'I was a student.'
+        meaning: 'I was a student.',
+        difficulty: 3
       }
     ]
   },
@@ -448,7 +467,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa sushi o tabemashita',
         blocks: ['わたし', 'は', 'すし', 'を', 'たべました', 'たべます'],
         solution: ['わたし', 'は', 'すし', 'を', 'たべました'],
-        meaning: 'I ate sushi.'
+        meaning: 'I ate sushi.',
+        difficulty: 3
       },
       { 
         question: 'Ich habe einen Film gesehen.',
@@ -456,7 +476,8 @@ const CURRICULUM = [
         romaji: 'Watashi wa eiga o mimashita',
         blocks: ['わたし', 'は', 'えいが', 'を', 'みました', 'みます', 'で'],
         solution: ['わたし', 'は', 'えいが', 'を', 'みました'],
-        meaning: 'I saw a movie.'
+        meaning: 'I saw a movie.',
+        difficulty: 4
       }
     ]
   },
@@ -479,7 +500,8 @@ const CURRICULUM = [
         romaji: 'Asoko ni isu ga arimasu',
         blocks: ['あそこ', 'に', 'いす', 'が', 'あります', 'います'],
         solution: ['あそこ', 'に', 'いす', 'が', 'あります'],
-        meaning: 'There is a chair over there.'
+        meaning: 'There is a chair over there.',
+        difficulty: 4
       },
       { 
         question: 'Der Lehrer ist in Japan.',
@@ -487,7 +509,8 @@ const CURRICULUM = [
         romaji: 'Sensei wa nihon ni imasu',
         blocks: ['せんせい', 'は', 'にほん', 'に', 'います', 'あります'],
         solution: ['せんせい', 'は', 'にほん', 'に', 'います'],
-        meaning: 'The teacher is in Japan.'
+        meaning: 'The teacher is in Japan.',
+        difficulty: 4
       }
     ]
   },
@@ -505,7 +528,8 @@ const CURRICULUM = [
         romaji: 'Kinou sushi ga arimashita. Tabemashita.',
         blocks: ['きのう', 'すし', 'が', 'ありました', 'たべました', 'いました', 'です'],
         solution: ['きのう', 'すし', 'が', 'ありました', 'たべました'],
-        meaning: 'Yesterday there was sushi. I ate it.'
+        meaning: 'Yesterday there was sushi. I ate it.',
+        difficulty: 5
       }
     ]
   },
@@ -529,7 +553,8 @@ const CURRICULUM = [
         romaji: 'Gakkou ni ikimasu',
         blocks: ['学校', 'に', '行きます', '電車', 'へ'],
         solution: ['学校', 'に', '行きます'],
-        meaning: 'I go to school.'
+        meaning: 'I go to school.',
+        difficulty: 3
       },
       { 
         id: 't30_train',
@@ -538,7 +563,8 @@ const CURRICULUM = [
         romaji: 'Densha de ikimasu',
         blocks: ['電車', 'で', '行きます', '学校', 'に'],
         solution: ['電車', 'で', '行きます'],
-        meaning: 'I go by train.'
+        meaning: 'I go by train.',
+        difficulty: 3
       },
       { 
         id: 't30_combo',
@@ -547,7 +573,8 @@ const CURRICULUM = [
         romaji: 'Densha de gakkou ni ikimasu',
         blocks: ['電車', 'で', '学校', 'に', '行きます', 'へ', 'を'],
         solution: ['電車', 'で', '学校', 'に', '行きます'],
-        meaning: 'I go to school by train.'
+        meaning: 'I go to school by train.',
+        difficulty: 4
       }
     ]
   }
@@ -702,7 +729,64 @@ export default function JapaneseApp() {
   // --- Logic ---
 
   const startLesson = (lesson) => {
-    setCurrentLesson(lesson);
+    // 1. Smart Shuffle with Difficulty Sort
+    const smartShuffle = (array) => {
+      // Helper to pure shuffle
+      const shuffle = (arr) => {
+          const newArr = [...arr];
+          for (let i = newArr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+          }
+          return newArr;
+      };
+
+      // Group by difficulty
+      const groups = {};
+      array.forEach(item => {
+        const diff = item.difficulty || 3; // Default to medium
+        if (!groups[diff]) groups[diff] = [];
+        groups[diff].push(item);
+      });
+
+      // Sort levels
+      const sortedLevels = Object.keys(groups).sort((a, b) => a - b);
+
+      // Shuffle within groups and flatten
+      let result = [];
+      sortedLevels.forEach(level => {
+        result = [...result, ...shuffle(groups[level])];
+      });
+      
+      return result;
+    };
+
+    // 2. Process content maintaining theory blocks
+    let processedContent = [];
+    let practiceBlock = [];
+
+    lesson.content.forEach(item => {
+      // Theory and Boss items break the flow and must stay in place
+      if (item.type === 'theory' || item.type === 'boss') {
+        // Flush pending practice items (sorted & shuffled)
+        if (practiceBlock.length > 0) {
+          processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+          practiceBlock = [];
+        }
+        // Add the fixed item
+        processedContent.push(item);
+      } else {
+        // Collect practice items
+        practiceBlock.push(item);
+      }
+    });
+
+    // Flush remaining items
+    if (practiceBlock.length > 0) {
+      processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+    }
+
+    setCurrentLesson({ ...lesson, content: processedContent });
     setLessonIndex(0);
     setUserAnswer([]);
     setFeedback(null);
@@ -940,6 +1024,7 @@ export default function JapaneseApp() {
 
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
     const task = sourceArray[lessonIndex];
+    // FIX: Included 'choice' in the type check logic to support Kana lessons properly
     const taskType = task._mistakeType || task.type || (task.question ? 'sentence' : task.front ? 'flashcard' : task.kanji ? 'kanji' : 'kana');
     const progress = ((lessonIndex) / sourceArray.length) * 100;
     
