@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb } from 'lucide-react';
+import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History } from 'lucide-react';
 
 // --- Curriculum Data ---
+// (Daten bleiben identisch wie zuvor)
 const CURRICULUM = [
   // --- WOCHE 1 ---
   {
@@ -553,7 +554,6 @@ const CURRICULUM = [
 ];
 
 // ... (KANJI DECKS, ALL_HIRAGANA, ALL_KATAKANA, speak utility remain unchanged) ...
-// (Re-pasting them here for completeness)
 const KANJI_DECKS = [
   {
     id: 'n5_numbers',
@@ -644,6 +644,7 @@ export default function JapaneseApp() {
   
   // MISTAKE SYSTEM STATE
   const [mistakes, setMistakes] = useState([]); 
+  const [mistakeStats, setMistakeStats] = useState({}); // Stores { id: count } for lifetime errors
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]); 
   const [showReviewIntro, setShowReviewIntro] = useState(false); 
@@ -663,6 +664,13 @@ export default function JapaneseApp() {
 
   const addMistake = (type, data) => {
       const id = data.id || data.kanji || data.romaji; 
+      
+      // Update stats
+      setMistakeStats(prev => ({
+          ...prev,
+          [id]: (prev[id] || 0) + 1
+      }));
+
       const exists = mistakes.some(m => (m.data.id === id) || (m.data.kanji === id));
       
       if (!exists) {
@@ -794,10 +802,13 @@ export default function JapaneseApp() {
       setTimeout(() => {
           const currentCard = kanjiSession.queue[currentKanjiIndex];
           let newQueue = [...kanjiSession.queue];
+          
           if (difficulty === 'again') {
               newQueue.push(currentCard); 
               addMistake('kanji', currentCard);
           }
+          // Note: "good" or "easy" simply advances without re-queueing in this session logic
+          
           if (currentKanjiIndex < newQueue.length - 1) {
               setKanjiSession({ ...kanjiSession, queue: newQueue });
               setCurrentKanjiIndex(currentKanjiIndex + 1);
@@ -929,9 +940,12 @@ export default function JapaneseApp() {
 
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
     const task = sourceArray[lessonIndex];
-    // FIX: Included 'choice' in the type check logic to support Kana lessons properly
     const taskType = task._mistakeType || task.type || (task.question ? 'sentence' : task.front ? 'flashcard' : task.kanji ? 'kanji' : 'kana');
     const progress = ((lessonIndex) / sourceArray.length) * 100;
+    
+    // Stats for current task
+    const taskId = task.id || task.kanji || task.romaji;
+    const errorCount = mistakeStats[taskId] || 0;
 
     // --- THEORY CARD (Intro) ---
     if (taskType === 'theory') {
@@ -971,6 +985,12 @@ export default function JapaneseApp() {
                 </div>
                 
                 <div className="flex-1 flex flex-col items-center justify-center relative pb-32">
+                    {/* Error Stats Badge */}
+                    <div className="absolute top-0 right-4 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold text-slate-400 flex items-center gap-2 z-10">
+                        <History size={12} />
+                        <span>{errorCount}x falsch</span>
+                    </div>
+
                     <div onClick={() => setIsKanjiFlipped(!isKanjiFlipped)} className="cursor-pointer perspective-1000 w-full max-w-sm h-96 relative group">
                         <div className={`w-full h-full absolute transition-all duration-500 preserve-3d rounded-3xl shadow-2xl border border-red-900 bg-slate-800 flex flex-col items-center justify-center p-6 ${isKanjiFlipped ? 'rotate-y-180' : ''}`}>
                             <div className="absolute backface-hidden flex flex-col items-center justify-center w-full h-full">
@@ -989,9 +1009,19 @@ export default function JapaneseApp() {
                         </div>
                     </div>
                 </div>
-                {isKanjiFlipped && (
+                {isKanjiFlipped ? (
+                    <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/90 border-t border-slate-800 animate-fade-in z-20 text-center space-y-3">
+                        <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full max-w-md py-4 rounded-xl bg-green-600 text-white font-bold shadow-lg active:scale-95 transition-all">Gemerkt (Löschen)</button>
+                        <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full max-w-md py-3 rounded-xl border border-slate-700 text-slate-400 font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-95 transition-all">
+                            <Trash2 size={16} /> Kenne ich schon (Entfernen)
+                        </button>
+                    </div>
+                ) : (
+                    // Manual Remove Button (Visible before flip)
                     <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/90 border-t border-slate-800 animate-fade-in z-20 text-center">
-                        <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full max-w-md py-4 rounded-xl bg-green-600 text-white font-bold shadow-lg">Gemerkt (Löschen)</button>
+                         <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full max-w-md py-3 rounded-xl border border-slate-700 text-slate-400 font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-95 transition-all">
+                            <Trash2 size={16} /> Kenne ich schon (Entfernen)
+                        </button>
                     </div>
                 )}
             </div>
@@ -1019,6 +1049,14 @@ export default function JapaneseApp() {
         {/* Lesson Content Area */}
         <div className="flex-1 flex flex-col justify-center items-center relative overflow-y-auto pb-32 no-scrollbar">
           
+          {/* Error Stats Badge (Standard Lesson) */}
+          {isReviewingMistakes && (
+             <div className="absolute top-0 right-4 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold text-slate-400 flex items-center gap-2 z-10 mb-4">
+                <History size={12} />
+                <span>{errorCount}x falsch</span>
+            </div>
+          )}
+
           {/* KANA TYPE LESSON (Updated to include 'choice' type) */}
           {(taskType === 'kana' || taskType === 'choice') && (
             <div className="text-center w-full max-w-sm animate-fade-in">
@@ -1157,19 +1195,27 @@ export default function JapaneseApp() {
                  )}
                </div>
              </div>
-             <button 
-               onClick={nextTask}
-               className={`px-8 py-3 rounded-xl font-bold text-slate-900 shadow-lg transition-transform active:scale-95 ${feedback === 'correct' ? 'bg-white hover:bg-green-50' : 'bg-white hover:bg-red-50'}`}
-             >
-               Weiter
-             </button>
+             <div className="flex gap-2">
+                {/* Manual Remove Button in Feedback Mode (for accidental errors) */}
+                {isReviewingMistakes && feedback === 'correct' && (
+                    <button onClick={() => { removeMistake(task); nextTask(); }} className="px-4 py-3 rounded-xl bg-slate-700 text-slate-300 font-bold hover:bg-slate-600 transition-colors">
+                        <Trash2 size={20} />
+                    </button>
+                )}
+                <button 
+                onClick={nextTask}
+                className={`px-8 py-3 rounded-xl font-bold text-slate-900 shadow-lg transition-transform active:scale-95 ${feedback === 'correct' ? 'bg-white hover:bg-green-50' : 'bg-white hover:bg-red-50'}`}
+                >
+                Weiter
+                </button>
+             </div>
           </div>
         </div>
         
         {/* Default Check Button (When no feedback shown) */}
         {!feedback && taskType !== 'flashcard' && taskType !== 'kana' && taskType !== 'choice' && taskType !== 'kanji' && taskType !== 'theory' && (
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/80 backdrop-blur-md border-t border-slate-800">
-             <div className="max-w-md mx-auto">
+             <div className="max-w-md mx-auto space-y-3">
                <button 
                  onClick={checkSentence}
                  disabled={userAnswer.length === 0}
@@ -1181,6 +1227,11 @@ export default function JapaneseApp() {
                >
                  Überprüfen
                </button>
+               {isReviewingMistakes && (
+                   <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full py-3 rounded-xl border border-slate-700 text-slate-400 font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-95 transition-all">
+                        <Trash2 size={16} /> Kenne ich schon (Entfernen)
+                   </button>
+               )}
              </div>
           </div>
         )}
