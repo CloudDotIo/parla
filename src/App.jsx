@@ -929,6 +929,7 @@ export default function JapaneseApp() {
 
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
     const task = sourceArray[lessonIndex];
+    // FIX: Included 'choice' in the type check logic to support Kana lessons properly
     const taskType = task._mistakeType || task.type || (task.question ? 'sentence' : task.front ? 'flashcard' : task.kanji ? 'kanji' : 'kana');
     const progress = ((lessonIndex) / sourceArray.length) * 100;
 
@@ -1018,8 +1019,8 @@ export default function JapaneseApp() {
         {/* Lesson Content Area */}
         <div className="flex-1 flex flex-col justify-center items-center relative overflow-y-auto pb-32 no-scrollbar">
           
-          {/* KANA TYPE LESSON */}
-          {taskType === 'kana' && (
+          {/* KANA TYPE LESSON (Updated to include 'choice' type) */}
+          {(taskType === 'kana' || taskType === 'choice') && (
             <div className="text-center w-full max-w-sm animate-fade-in">
               <div className="text-slate-400 mb-6 text-xs font-bold tracking-[0.2em] uppercase">Wie liest man das?</div>
               <div className="bg-slate-800 rounded-3xl border border-slate-700 p-12 mb-12 shadow-2xl relative overflow-hidden group">
@@ -1151,7 +1152,7 @@ export default function JapaneseApp() {
                  <div className={`font-bold text-lg ${feedback === 'correct' ? 'text-green-400' : 'text-white'}`}>
                    {feedback === 'correct' ? 'Ausgezeichnet!' : 'Nicht ganz...'}
                  </div>
-                 {feedback === 'incorrect' && taskType !== 'kana' && (
+                 {feedback === 'incorrect' && taskType !== 'kana' && taskType !== 'choice' && (
                     <div className="text-red-200 text-sm mt-1 font-mono bg-red-950/50 px-2 py-1 rounded inline-block">Lösung: {task.japanese}</div>
                  )}
                </div>
@@ -1166,7 +1167,7 @@ export default function JapaneseApp() {
         </div>
         
         {/* Default Check Button (When no feedback shown) */}
-        {!feedback && taskType !== 'flashcard' && taskType !== 'kana' && taskType !== 'kanji' && taskType !== 'theory' && (
+        {!feedback && taskType !== 'flashcard' && taskType !== 'kana' && taskType !== 'choice' && taskType !== 'kanji' && taskType !== 'theory' && (
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/80 backdrop-blur-md border-t border-slate-800">
              <div className="max-w-md mx-auto">
                <button 
@@ -1187,6 +1188,8 @@ export default function JapaneseApp() {
     );
   };
 
+  // ... (renderKanjiPractice, renderDictionary, renderKanaReference, renderStrategy remain the same as previous) ...
+  // Re-inserting them for completeness of the file block, assuming no logic changes needed inside them
   const renderKanjiPractice = () => {
     // View 1: Deck Selection
     if (!kanjiSession) {
