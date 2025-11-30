@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History } from 'lucide-react';
 
 // --- Curriculum Data ---
-// (Daten bleiben identisch wie zuvor)
 const CURRICULUM = [
   // --- WOCHE 1 ---
   {
@@ -35,7 +34,7 @@ const CURRICULUM = [
       { jp: 'すし', kanji: '寿司', romaji: 'sushi', de: 'Sushi' },
     ],
     content: [
-      { id: 't1_intro', type: 'theory', title: 'Willkommen!', text: ['Willkommen zu deinem Japanisch-Speedrun.', 'Wir beginnen mit den ersten 3 Reihen des Hiragana-Alphabets.', 'Höre genau hin!'] },
+      { id: 't1_intro', type: 'theory', title: 'Willkommen!', text: ['Willkommen zu deinem Japanisch-Speedrun.', 'Wir beginnen mit den ersten 3 Reihen des Hiragana-Alphabets.', 'Höre genau hin und sprich laut nach!'] },
       { id: 't1_a', char: 'あ', romaji: 'a', type: 'choice', difficulty: 1 },
       { id: 't1_i', char: 'い', romaji: 'i', type: 'choice', difficulty: 1 },
       { id: 't1_u', char: 'う', romaji: 'u', type: 'choice', difficulty: 1 },
@@ -579,7 +578,6 @@ const CURRICULUM = [
   }
 ];
 
-// ... (KANJI DECKS, ALL_HIRAGANA, ALL_KATAKANA, speak utility remain unchanged) ...
 const KANJI_DECKS = [
   {
     id: 'n5_numbers',
@@ -680,7 +678,7 @@ export default function JapaneseApp() {
   const [userAnswer, setUserAnswer] = useState([]);
   const [feedback, setFeedback] = useState(null); 
   const [isFlipped, setIsFlipped] = useState(false); 
-
+  
   // Kanji Practice State
   const [kanjiSession, setKanjiSession] = useState(null); 
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
@@ -726,6 +724,27 @@ export default function JapaneseApp() {
   };
 
   // --- Logic ---
+  
+  // Get current Task safely
+  const currentTask = useMemo(() => {
+    if (!currentLesson && !isReviewingMistakes) return null;
+    const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
+    return sourceArray ? sourceArray[lessonIndex] : null;
+  }, [currentLesson, isReviewingMistakes, reviewQueue, lessonIndex]);
+
+  // Shuffle sentence blocks using useMemo
+  // This ensures blocks are shuffled when the task changes, but stay stable during re-renders
+  const shuffledOptions = useMemo(() => {
+    if (!currentTask || !currentTask.blocks) return [];
+
+    const shuffled = [...currentTask.blocks];
+    // Fisher-Yates Shuffle
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }, [currentTask]); // Only re-shuffle when the task changes
 
   const startLesson = (lesson) => {
     // 1. Smart Shuffle with Difficulty Sort
@@ -796,8 +815,7 @@ export default function JapaneseApp() {
   };
 
   const handleKanaChoice = (choice) => {
-    const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
-    const currentTask = sourceArray[lessonIndex];
+    if (!currentTask) return;
     const correct = choice === currentTask.romaji;
     
     if (correct) {
@@ -826,8 +844,7 @@ export default function JapaneseApp() {
   };
 
   const checkSentence = () => {
-    const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
-    const currentTask = sourceArray[lessonIndex];
+    if (!currentTask) return;
     const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(currentTask.solution);
 
     if (isCorrect) {
@@ -890,7 +907,6 @@ export default function JapaneseApp() {
               newQueue.push(currentCard); 
               addMistake('kanji', currentCard);
           }
-          // Note: "good" or "easy" simply advances without re-queueing in this session logic
           
           if (currentKanjiIndex < newQueue.length - 1) {
               setKanjiSession({ ...kanjiSession, queue: newQueue });
@@ -908,7 +924,7 @@ export default function JapaneseApp() {
   // --- Sub-Components ---
 
   const renderHome = () => (
-    <div className="space-y-6 pb-24 animate-fade-in">
+    <div className="space-y-6 pb-24 animate-fade-in overflow-y-auto h-full no-scrollbar">
       <div className="bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg shadow-rose-900/50 border border-white/10 relative overflow-hidden">
         <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
           <Brain size={120} />
@@ -1021,9 +1037,10 @@ export default function JapaneseApp() {
         )
     }
 
+    if (!currentTask) return null;
+
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
-    const task = sourceArray[lessonIndex];
-    // FIX: Included 'choice' in the type check logic to support Kana lessons properly
+    const task = currentTask;
     const taskType = task._mistakeType || task.type || (task.question ? 'sentence' : task.front ? 'flashcard' : task.kanji ? 'kanji' : 'kana');
     const progress = ((lessonIndex) / sourceArray.length) * 100;
     
@@ -1257,9 +1274,9 @@ export default function JapaneseApp() {
                  {userAnswer.length === 0 && <span className="text-slate-600 italic text-sm">Tippe auf die Wörter unten...</span>}
                </div>
 
-               {/* Word Bank */}
+               {/* Word Bank - Using shuffledOptions (Memoized) */}
                <div className="flex flex-wrap gap-3 justify-center">
-                 {task.blocks.map((block, idx) => {
+                 {shuffledOptions.map((block, idx) => {
                    return (
                     <button
                       key={idx}
@@ -1338,8 +1355,6 @@ export default function JapaneseApp() {
     );
   };
 
-  // ... (renderKanjiPractice, renderDictionary, renderKanaReference, renderStrategy remain the same as previous) ...
-  // Re-inserting them for completeness of the file block, assuming no logic changes needed inside them
   const renderKanjiPractice = () => {
     // View 1: Deck Selection
     if (!kanjiSession) {
@@ -1596,242 +1611,62 @@ export default function JapaneseApp() {
     );
   };
 
-  const renderKanaReference = () => {
-    // Collect all LEARNED characters from the curriculum
-    let learnedChars = new Set();
-    CURRICULUM.forEach((lesson) => {
-        if(lesson.characters && completedLessons.includes(lesson.id)) {
-            lesson.characters.forEach(char => {
-                learnedChars.add(char.jp);
-            });
-        }
-    });
-
-    return (
-        <div className="space-y-6 pb-24 animate-fade-in">
-             <div className="bg-slate-800 p-6 rounded-3xl border border-slate-700">
-                <h2 className="text-2xl font-bold mb-1 text-white">Zeichen</h2>
-                <div className="flex items-center gap-2 text-slate-400 text-sm">
-                    <Type size={16} />
-                    <span>Kana Übersicht</span>
-                </div>
-            </div>
-
-            {/* Hiragana Section */}
-            <div>
-               <h3 className="text-rose-500 font-bold mb-4 ml-1 uppercase tracking-widest text-xs">Hiragana</h3>
-               <div className="grid grid-cols-5 gap-2">
-                  {ALL_HIRAGANA.map((char, idx) => {
-                      const isLearned = learnedChars.has(char.jp);
-                      const isEmpty = char.jp === '';
-                      
-                      if(isEmpty) return <div key={idx}></div>;
-
-                      return (
-                          <div 
-                              key={idx}
-                              onClick={() => isLearned && speak(char.jp)}
-                              className={`aspect-square rounded-xl flex flex-col items-center justify-center border-2 transition-all
-                                  ${isLearned 
-                                      ? 'bg-slate-800 border-slate-700 text-white cursor-pointer hover:border-rose-500 hover:bg-slate-700 shadow-lg' 
-                                      : 'bg-slate-900/50 border-slate-800 text-slate-700 cursor-default'
-                                  }
-                              `}
-                          >
-                              <span className="text-2xl font-black mb-0.5">{char.jp}</span>
-                              <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">{char.romaji}</span>
-                          </div>
-                      )
-                  })}
-               </div>
-            </div>
-
-            {/* Katakana Section */}
-            <div>
-               <h3 className="text-blue-500 font-bold mb-4 mt-8 ml-1 uppercase tracking-widest text-xs">Katakana</h3>
-               <div className="grid grid-cols-5 gap-2">
-                  {ALL_KATAKANA.map((char, idx) => {
-                      const isLearned = learnedChars.has(char.jp);
-                      const isEmpty = char.jp === '';
-                      
-                      if(isEmpty) return <div key={idx}></div>;
-
-                      return (
-                          <div 
-                              key={idx}
-                              onClick={() => isLearned && speak(char.jp)}
-                              className={`aspect-square rounded-xl flex flex-col items-center justify-center border-2 transition-all
-                                  ${isLearned 
-                                      ? 'bg-slate-800 border-slate-700 text-white cursor-pointer hover:border-blue-500 hover:bg-slate-700 shadow-lg' 
-                                      : 'bg-slate-900/50 border-slate-800 text-slate-700 cursor-default'
-                                  }
-                              `}
-                          >
-                              <span className="text-2xl font-black mb-0.5">{char.jp}</span>
-                              <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">{char.romaji}</span>
-                          </div>
-                      )
-                  })}
-               </div>
-            </div>
-
-             <div className="text-center text-slate-600 text-xs mt-8 pb-8">
-                Tippe auf farbige Zeichen für Audio.
-            </div>
-        </div>
-    )
-  }
-
-  const renderStrategy = () => (
-    <div className="pb-24 space-y-6 animate-fade-in">
-      <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-slate-700 text-center">
-        <h2 className="text-2xl font-bold mb-2 text-white">Das "Speedrun" Protokoll</h2>
-        <p className="text-slate-400">Wie du das System austrickst.</p>
-      </div>
-
-      <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-sm hover:border-rose-500/30 transition-colors">
-        <div className="flex items-start gap-4 mb-2">
-          <div className="bg-rose-500/10 p-3 rounded-xl text-rose-500"><Brain /></div>
-          <div>
-            <h3 className="font-bold text-lg text-white">1. Kein Romaji</h3>
-            <p className="text-slate-400 text-sm leading-relaxed mt-2">
-              Vergiss unsere Buchstaben. Lerne Hiragana & Katakana in den ersten 2 Wochen. Wenn du Romaji liest, lernst du nicht wirklich Japanisch, sondern nur eine Krücke.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-sm hover:border-blue-500/30 transition-colors">
-        <div className="flex items-start gap-4 mb-2">
-          <div className="bg-blue-500/10 p-3 rounded-xl text-blue-500"><Volume2 /></div>
-          <div>
-            <h3 className="font-bold text-lg text-white">2. Input {'>'} Output</h3>
-            <p className="text-slate-400 text-sm leading-relaxed mt-2">
-              Ein Baby lernt nicht sprechen, indem es Grammatikbücher liest. Es hört zu. Hör dir jeden Tag 1 Stunde japanischen Content an (Anime ohne Untertitel, Podcasts), auch wenn du nichts verstehst.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-sm hover:border-yellow-500/30 transition-colors">
-        <div className="flex items-start gap-4 mb-2">
-          <div className="bg-yellow-500/10 p-3 rounded-xl text-yellow-500"><Star /></div>
-          <div>
-            <h3 className="font-bold text-lg text-white">3. Satz-Mining</h3>
-            <p className="text-slate-400 text-sm leading-relaxed mt-2">
-              Lerne keine isolierten Wörter ("Essen"). Lerne Sätze ("Ich esse Sushi"). Unser Gehirn ist eine Mustererkennungs-Maschine, keine Datenbank. Füttere es mit Mustern.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="min-h-screen bg-slate-950 font-sans text-slate-200 selection:bg-rose-500/30 selection:text-white">
-      
-      {currentLesson ? (
-        <div className="max-w-md mx-auto h-screen bg-slate-900 shadow-2xl p-4 border-x border-slate-800 relative">
-          {renderActiveLesson()}
-        </div>
-      ) : kanjiSession ? (
-        <div className="max-w-md mx-auto h-screen bg-slate-900 shadow-2xl p-4 border-x border-slate-800 relative">
-          {renderKanjiPractice()}
-        </div>
-      ) : (
-        <div className="max-w-md mx-auto min-h-screen flex flex-col relative bg-slate-950 border-x border-slate-900">
-          
-          {/* Top Header */}
-          <div className="p-4 pt-6 flex justify-between items-center bg-slate-950/80 backdrop-blur-md sticky top-0 z-20 border-b border-slate-800/50">
-             <div className="flex items-center gap-3">
-               <div className="w-10 h-10 bg-gradient-to-tr from-rose-600 to-orange-500 rounded-xl flex items-center justify-center text-white font-black italic shadow-lg shadow-rose-900/20 transform -skew-x-6">
-                 JP
-               </div>
-               <div>
-                  <div className="font-bold text-white tracking-tight leading-none">Nihongo</div>
-                  <div className="text-[10px] font-bold text-rose-500 uppercase tracking-widest leading-none">Speedrun</div>
-               </div>
-             </div>
-             
-             <div className="flex items-center gap-2">
-                <div className="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full flex items-center gap-2">
-                    <Trophy size={14} className="text-yellow-500" />
-                    <span className="text-xs font-bold text-slate-300">{xp}</span>
-                </div>
-             </div>
-          </div>
-
-          {/* Content Area */}
-          <div className="flex-1 p-4 overflow-y-auto no-scrollbar">
-            {activeTab === 'home' && renderHome()}
-            {activeTab === 'kanji_practice' && renderKanjiPractice()}
-            {activeTab === 'dictionary' && renderDictionary()}
-            {activeTab === 'kana' && renderKanaReference()}
-            {activeTab === 'strategy' && renderStrategy()}
-          </div>
-
-          {/* Bottom Nav */}
-          <div className="sticky bottom-0 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800 p-2 flex justify-around items-center pb-6 z-20">
-            <button 
-              onClick={() => setActiveTab('home')}
-              className={`p-3 rounded-2xl flex items-center gap-2 transition-all duration-300 ${activeTab === 'home' ? 'text-white bg-slate-800 shadow-[0_0_15px_rgba(255,255,255,0.05)] px-4' : 'text-slate-500 hover:text-slate-300'}`}
-            >
-              <Home size={22} strokeWidth={activeTab === 'home' ? 2.5 : 2} />
-              {activeTab === 'home' && <span className="text-xs font-bold">Lernen</span>}
-            </button>
-            <button 
-              onClick={() => setActiveTab('kanji_practice')}
-              className={`p-3 rounded-2xl flex items-center gap-2 transition-all duration-300 ${activeTab === 'kanji_practice' ? 'text-white bg-slate-800 shadow-[0_0_15px_rgba(255,255,255,0.05)] px-4' : 'text-slate-500 hover:text-slate-300'}`}
-            >
-              <Stamp size={22} strokeWidth={activeTab === 'kanji_practice' ? 2.5 : 2} />
-              {activeTab === 'kanji_practice' && <span className="text-xs font-bold">Decks</span>}
-            </button>
-            <button 
-              onClick={() => setActiveTab('dictionary')}
-              className={`p-3 rounded-2xl flex items-center gap-2 transition-all duration-300 ${activeTab === 'dictionary' ? 'text-white bg-slate-800 shadow-[0_0_15px_rgba(255,255,255,0.05)] px-4' : 'text-slate-500 hover:text-slate-300'}`}
-            >
-              <Library size={22} strokeWidth={activeTab === 'dictionary' ? 2.5 : 2} />
-              {activeTab === 'dictionary' && <span className="text-xs font-bold">Wörter</span>}
-            </button>
-            <button 
-              onClick={() => setActiveTab('kana')}
-              className={`p-3 rounded-2xl flex items-center gap-2 transition-all duration-300 ${activeTab === 'kana' ? 'text-white bg-slate-800 shadow-[0_0_15px_rgba(255,255,255,0.05)] px-4' : 'text-slate-500 hover:text-slate-300'}`}
-            >
-              <Type size={22} strokeWidth={activeTab === 'kana' ? 2.5 : 2} />
-              {activeTab === 'kana' && <span className="text-xs font-bold">Zeichen</span>}
-            </button>
-             <button 
-              onClick={() => setActiveTab('strategy')}
-              className={`p-3 rounded-2xl flex items-center gap-2 transition-all duration-300 ${activeTab === 'strategy' ? 'text-white bg-slate-800 shadow-[0_0_15px_rgba(255,255,255,0.05)] px-4' : 'text-slate-500 hover:text-slate-300'}`}
-            >
-              <BookOpen size={22} strokeWidth={activeTab === 'strategy' ? 2.5 : 2} />
-              {activeTab === 'strategy' && <span className="text-xs font-bold">Guide</span>}
-            </button>
-          </div>
-        </div>
-      )}
-      
+    <div className="flex flex-col h-screen bg-slate-950 font-sans text-slate-200 select-none overflow-hidden">
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        @keyframes fade-in {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes pop-in {
-          0% { transform: scale(0); }
-          80% { transform: scale(1.1); }
-          100% { transform: scale(1); }
-        }
-        .animate-fade-in { animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        .animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        
+        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
+        @keyframes pop-in { 0% { opacity: 0; transform: scale(0.5); } 80% { transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+        .animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
         .perspective-1000 { perspective: 1000px; }
         .preserve-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
       `}</style>
+
+      {/* Main Content Area */}
+      <main className="flex-1 relative overflow-hidden">
+        <div className="absolute inset-0 max-w-md mx-auto h-full flex flex-col p-4">
+           {currentLesson || isReviewingMistakes ? (
+              kanjiSession ? renderKanjiPractice() : renderActiveLesson()
+           ) : (
+              // TAB NAVIGATION CONTENT
+              activeTab === 'home' ? renderHome() :
+              activeTab === 'kanji' ? renderKanjiPractice() :
+              activeTab === 'dictionary' ? renderDictionary() :
+              <div className="flex items-center justify-center h-full text-slate-500">Coming Soon</div>
+           )}
+        </div>
+      </main>
+
+      {/* Bottom Navigation */}
+      {!currentLesson && !kanjiSession && !isReviewingMistakes && (
+        <nav className="shrink-0 border-t border-slate-800 bg-slate-900/80 backdrop-blur-xl p-2 pb-6 z-50">
+          <div className="max-w-md mx-auto grid grid-cols-4 gap-1">
+            {[
+              { id: 'home', icon: Home, label: 'Lernen' },
+              { id: 'kanji', icon: Stamp, label: 'Kanji' },
+              { id: 'dictionary', icon: Library, label: 'Lexikon' },
+              { id: 'profile', icon: Trophy, label: 'Profil' },
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex flex-col items-center justify-center p-2 rounded-2xl transition-all duration-300
+                  ${activeTab === tab.id ? 'text-rose-500 bg-rose-500/10' : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800'}
+                `}
+              >
+                <tab.icon size={24} strokeWidth={activeTab === tab.id ? 2.5 : 2} />
+                <span className="text-[10px] font-bold mt-1">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
     </div>
   );
 }
