@@ -1,0 +1,47 @@
+{
+    "version": "1.0",
+    "months": [
+      {
+        "id": "month_1",
+        "title": "Monat 1: Das Fundament",
+        "description": "Hiragana, Katakana, Basis-Grammatik und erste Kanji.",
+        "contentFile": "/data/month_1.json",
+        "lessons": [
+          { "id": "day_1", "title": "Tag 1: Die Basis (A-Sa)", "time": "30 Min", "type": "kana", "description": "Hiragana Zeilen A, Ka, Sa + Basis-Vokabeln." },
+          { "id": "day_2", "title": "Tag 2: Identität & Verneinung", "time": "30 Min", "type": "sentence", "description": "X ist Y. X ist NICHT Y. Und Fragen stellen." },
+          { "id": "day_3", "title": "Tag 3: Adjektive & Meinung", "time": "30 Min", "type": "flashcard", "description": "Dinge beschreiben (i-Adjektive)." },
+          { "id": "day_4", "title": "Tag 4: Alltag (Verben)", "time": "30 Min", "type": "sentence", "description": "Essen, Trinken, Sehen, Tun (Masu-Form)." },
+          { "id": "day_5", "title": "Tag 5: Zeit & Ort", "time": "30 Min", "type": "sentence", "description": "Wann, Wohin, Womit? (Ni, De, To Partikel)." },
+          { "id": "day_6", "title": "Tag 6: Katakana Intro", "time": "30 Min", "type": "kana", "description": "Für Fremdwörter. A, K, S Reihen." },
+          { "id": "day_7", "title": "Tag 7: Boss - Die erste Woche", "time": "45 Min", "type": "boss", "description": "Verbinde Sätze mit 'Soshite' (Und dann)." },
+          
+          { "id": "day_8", "title": "Tag 8: Hiragana (Ta-Ho)", "time": "30 Min", "type": "kana", "description": "Wir erweitern das Alphabet. Ta, Na, Ha Reihen." },
+          { "id": "day_9", "title": "Tag 9: Das Zeigesystem", "time": "30 Min", "type": "sentence", "description": "Ko-So-A-Do: Kore, Sore, Are, Dore." },
+          { "id": "day_10", "title": "Tag 10: Na-Adjektive", "time": "30 Min", "type": "flashcard", "description": "Die 'andere' Art von Adjektiven." },
+          { "id": "day_11", "title": "Tag 11: Vergangenheit (Nomen)", "time": "30 Min", "type": "sentence", "description": "Es war einmal... Deshita." },
+          { "id": "day_12", "title": "Tag 12: Vergangenheit (Verben)", "time": "30 Min", "type": "sentence", "description": "Mashita-Form. Gegessen, Getrunken." },
+          { "id": "day_13", "title": "Tag 13: Existenz", "time": "30 Min", "type": "sentence", "description": "Es gibt... Imasu vs. Arimasu." },
+          { "id": "day_14", "title": "Tag 14: Boss - Rückblick", "time": "45 Min", "type": "boss", "description": "Vergangenheit & Existenz kombinieren." },
+  
+          { "id": "day_15", "title": "Tag 15: Hiragana (Ma-Yo)", "time": "30 Min", "type": "kana", "description": "Ma, Ya, Ra, Wa Reihen. Fast geschafft!" },
+          { "id": "day_16", "title": "Tag 16: Zahlen & Uhrzeit", "time": "35 Min", "type": "sentence", "description": "1 bis 100 und 'Wieviel Uhr ist es?'" },
+          { "id": "day_17", "title": "Tag 17: Zähler (Counters)", "time": "30 Min", "type": "flashcard", "description": "Dinge zählen: tsu, nin, hon." },
+          { "id": "day_18", "title": "Tag 18: Häufigkeit", "time": "30 Min", "type": "sentence", "description": "Immer, meistens, nie (Adverbien)." },
+          { "id": "day_19", "title": "Tag 19: Wünsche (Tai-Form)", "time": "30 Min", "type": "sentence", "description": "Ich möchte Sushi essen!" },
+          { "id": "day_20", "title": "Tag 20: Katakana (Ta-Ho)", "time": "30 Min", "type": "kana", "description": "Mehr Fremdwörter lesen." },
+          { "id": "day_21", "title": "Tag 21: Boss - Einkaufen", "time": "45 Min", "type": "boss", "description": "Szenario: Im Supermarkt." },
+  
+          { "id": "day_22", "title": "Tag 22: Hiragana Finale", "time": "30 Min", "type": "kana", "description": "Ra, Wa, N. Das Alphabet ist komplett." },
+          { "id": "day_23", "title": "Tag 23: Familie", "time": "30 Min", "type": "flashcard", "description": "Meine Familie vs. Deine Familie." },
+          { "id": "day_24", "title": "Tag 24: Geben & Nehmen", "time": "35 Min", "type": "sentence", "description": "Agemasu und Moraimasu." },
+          { "id": "day_25", "title": "Tag 25: Die Te-Form (Bitte)", "time": "40 Min", "type": "sentence", "description": "Verben verbinden: Kudasai (Bitte tu das)." },
+          { "id": "day_26", "title": "Tag 26: Verlauf (Te-Iru)", "time": "30 Min", "type": "sentence", "description": "Ich esse gerade (Progressive Form)." },
+          { "id": "day_27", "title": "Tag 27: Katakana Finale", "time": "30 Min", "type": "kana", "description": "Der Rest der Katakana." },
+          { "id": "day_28", "title": "Tag 28: Boss - Reisen", "time": "45 Min", "type": "boss", "description": "Szenario: Nach dem Weg fragen." },
+          
+          { "id": "day_29", "title": "Tag 29: Selbstvorstellung", "time": "30 Min", "type": "sentence", "description": "Jikoshoukai: Name, Hobby, Alter." },
+          { "id": "day_30", "title": "Tag 30: Der Abschluss (Kanji)", "time": "60 Min", "type": "boss", "description": "Kanji-Debüt & Monats-Prüfung." }
+        ]
+      }
+    ]
+  }

@@ -1,583 +1,56 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History } from 'lucide-react';
+import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, Loader2 } from 'lucide-react';
 
-// --- Curriculum Data ---
-const CURRICULUM = [
-  // --- WOCHE 1 ---
-  {
-    id: 'day_1',
-    title: 'Tag 1: Die Basis (A-Sa)',
-    type: 'kana',
-    time: '30 Min',
-    description: 'Hiragana Zeilen A, Ka, Sa + Basis-Vokabeln.',
-    characters: [
-      { jp: 'あ', romaji: 'a', type: 'hiragana' },
-      { jp: 'い', romaji: 'i', type: 'hiragana' },
-      { jp: 'う', romaji: 'u', type: 'hiragana' },
-      { jp: 'え', romaji: 'e', type: 'hiragana' },
-      { jp: 'お', romaji: 'o', type: 'hiragana' },
-      { jp: 'か', romaji: 'ka', type: 'hiragana' },
-      { jp: 'き', romaji: 'ki', type: 'hiragana' },
-      { jp: 'く', romaji: 'ku', type: 'hiragana' },
-      { jp: 'け', romaji: 'ke', type: 'hiragana' },
-      { jp: 'こ', romaji: 'ko', type: 'hiragana' },
-      { jp: 'さ', romaji: 'sa', type: 'hiragana' },
-      { jp: 'し', romaji: 'shi', type: 'hiragana' },
-      { jp: 'す', romaji: 'su', type: 'hiragana' },
-      { jp: 'せ', romaji: 'se', type: 'hiragana' },
-      { jp: 'そ', romaji: 'so', type: 'hiragana' },
-    ],
-    vocabulary: [
-      { jp: 'あか', kanji: '赤', romaji: 'aka', de: 'Rot' },
-      { jp: 'あお', kanji: '青', romaji: 'ao', de: 'Blau' },
-      { jp: 'かお', kanji: '顔', romaji: 'kao', de: 'Gesicht' },
-      { jp: 'すし', kanji: '寿司', romaji: 'sushi', de: 'Sushi' },
-    ],
-    content: [
-      { id: 't1_intro', type: 'theory', title: 'Willkommen!', text: ['Willkommen zu deinem Japanisch-Speedrun.', 'Wir beginnen mit den ersten 3 Reihen des Hiragana-Alphabets.', 'Höre genau hin und sprich laut nach!'] },
-      { id: 't1_a', char: 'あ', romaji: 'a', type: 'choice', difficulty: 1 },
-      { id: 't1_i', char: 'い', romaji: 'i', type: 'choice', difficulty: 1 },
-      { id: 't1_u', char: 'う', romaji: 'u', type: 'choice', difficulty: 1 },
-      { id: 't1_e', char: 'え', romaji: 'e', type: 'choice', difficulty: 1 },
-      { id: 't1_o', char: 'お', romaji: 'o', type: 'choice', difficulty: 1 },
-      { id: 't1_ka', char: 'か', romaji: 'ka', type: 'choice', difficulty: 1 },
-      { id: 't1_ki', char: 'き', romaji: 'ki', type: 'choice', difficulty: 1 },
-      { id: 't1_ku', char: 'く', romaji: 'ku', type: 'choice', difficulty: 1 },
-      { id: 't1_ke', char: 'け', romaji: 'ke', type: 'choice', difficulty: 1 },
-      { id: 't1_ko', char: 'こ', romaji: 'ko', type: 'choice', difficulty: 1 },
-      { id: 't1_sa', char: 'さ', romaji: 'sa', type: 'choice', difficulty: 1 },
-      { id: 't1_shi', char: 'し', romaji: 'shi', type: 'choice', difficulty: 1 },
-      { id: 't1_su', char: 'す', romaji: 'su', type: 'choice', difficulty: 1 },
-      { id: 't1_se', char: 'せ', romaji: 'se', type: 'choice', difficulty: 1 },
-      { id: 't1_so', char: 'そ', romaji: 'so', type: 'choice', difficulty: 1 },
-      { id: 't1_aka', char: 'あか', romaji: 'aka', type: 'choice', hint: 'Rot', difficulty: 2 }, 
-      { id: 't1_ao', char: 'あお', romaji: 'ao', type: 'choice', hint: 'Blau', difficulty: 2 }, 
-      { id: 't1_kao', char: 'かお', romaji: 'kao', type: 'choice', hint: 'Gesicht', difficulty: 2 }, 
-      { id: 't1_sushi', char: 'すし', romaji: 'sushi', type: 'choice', hint: 'Sushi', difficulty: 2 }, 
-    ]
-  },
-  {
-    id: 'day_2',
-    title: 'Tag 2: Identität & Verneinung',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'X ist Y. X ist NICHT Y. Und Fragen stellen.',
-    vocabulary: [
-      { jp: 'わたし', kanji: '私', romaji: 'watashi', de: 'Ich' },
-      { jp: 'がくせい', kanji: '学生', romaji: 'gakusei', de: 'Student' },
-      { jp: 'せんせい', kanji: '先生', romaji: 'sensei', de: 'Lehrer' },
-      { jp: 'これ', kanji: '', romaji: 'kore', de: 'Das hier' },
-      { jp: 'にほん', kanji: '日本', romaji: 'nihon', de: 'Japan' },
-      { jp: 'あなた', kanji: '', romaji: 'anata', de: 'Du' },
-      { jp: 'アメリカじん', kanji: 'アメリカ人', romaji: 'amerikajin', de: 'Amerikaner' },
-    ],
-    content: [
-      { id: 't2_theory', type: 'theory', title: 'A ist B', text: ['Im Japanischen kommt das Verb immer am Ende.', 'Der Satzbau ist: A (Thema) wa B (Eigenschaft) desu.', '"wa" markiert das Thema über das wir sprechen.'] },
-      { 
-        id: 't2_student',
-        question: 'Ich bin Student.',
-        japanese: 'わたし は がくせい です',
-        romaji: 'Watashi wa gakusei desu',
-        blocks: ['わたし', 'は', 'がくせい', 'です', 'いぬ', 'アメリカ'],
-        solution: ['わたし', 'は', 'がくせい', 'です'],
-        meaning: 'I am a student',
-        difficulty: 3
-      },
-      { id: 't2_neg_theory', type: 'theory', title: 'Verneinung', text: ['Um "ist nicht" zu sagen, ersetzen wir "desu" durch "ja arimasen" (oder höflicher: dewa arimasen).'] },
-      { 
-        id: 't2_teacher',
-        question: 'Ich bin kein Lehrer.', 
-        japanese: 'わたし は せんせい じゃありません',
-        romaji: 'Watashi wa sensei ja arimasen',
-        blocks: ['わたし', 'は', 'せんせい', 'じゃありません', 'です', 'がくせい'],
-        solution: ['わたし', 'は', 'せんせい', 'じゃありません'],
-        meaning: 'I am not a teacher',
-        difficulty: 4
-      },
-      { 
-        id: 't2_japan',
-        question: 'Das ist Japan.',
-        japanese: 'これ は にほん です',
-        romaji: 'Kore wa Nihon desu',
-        blocks: ['これ', 'は', 'にほん', 'です', 'それ', 'あ'],
-        solution: ['これ', 'は', 'にほん', 'です'],
-        meaning: 'This is Japan',
-        difficulty: 3
-      },
-      { 
-        id: 't2_american',
-        question: 'Bist du Amerikaner?', 
-        japanese: 'あなた は アメリカじん です か',
-        romaji: 'Anata wa amerikajin desu ka',
-        blocks: ['あなた', 'は', 'アメリカじん', 'です', 'か', 'にほん'],
-        solution: ['あなた', 'は', 'アメリカじん', 'です', 'か'],
-        meaning: 'Are you American?',
-        difficulty: 4
-      },
-    ]
-  },
-  {
-    id: 'day_3',
-    title: 'Tag 3: Adjektive & Meinung',
-    type: 'flashcard',
-    time: '30 Min',
-    description: 'Dinge beschreiben (i-Adjektive).',
-    vocabulary: [
-      { jp: 'おいしい', kanji: '美味しい', romaji: 'oishii', de: 'Lecker' },
-      { jp: 'たのしい', kanji: '楽しい', romaji: 'tanoshii', de: 'Spaßig' },
-      { jp: 'あつい', kanji: '暑い', romaji: 'atsui', de: 'Heiß' },
-      { jp: 'さむい', kanji: '寒い', romaji: 'samui', de: 'Kalt' },
-      { jp: 'たかい', kanji: '高い', romaji: 'takai', de: 'Teuer/Hoch' },
-      { jp: 'やすい', kanji: '安い', romaji: 'yasui', de: 'Billig' },
-      { jp: 'いい', kanji: '良い', romaji: 'ii', de: 'Gut' },
-      { jp: 'わるい', kanji: '悪い', romaji: 'warui', de: 'Schlecht' },
-    ],
-    content: [
-      { id: 't3_theory', type: 'theory', title: 'i-Adjektive', text: ['Japanische Adjektive, die auf "i" enden, sind besonders.', 'Sie beinhalten quasi schon das Verb "sein".', '"Oishii" heißt "lecker" oder "es ist lecker".'] },
-      { id: 't3_oishii', front: 'おいしい', back: 'Oishii (Lecker)', reading: 'おいしい', difficulty: 2 },
-      { id: 't3_tanoshii', front: 'たのしい', back: 'Tanoshii (Spaßig)', reading: 'たのしい', difficulty: 2 },
-      { id: 't3_atsui', front: 'あつい', back: 'Atsui (Heiß)', reading: 'あつい', difficulty: 2 },
-      { id: 't3_samui', front: 'さむい', back: 'Samui (Kalt)', reading: 'さむい', difficulty: 2 },
-      { id: 't3_takai', front: 'たかい', back: 'Takai (Teuer/Hoch)', reading: 'たかい', difficulty: 2 },
-      { id: 't3_yasui', front: 'やすい', back: 'Yasui (Billig)', reading: 'やすい', difficulty: 2 },
-      { id: 't3_ii', front: 'いい', back: 'Ii (Gut)', reading: 'いい', difficulty: 2 },
-      { id: 't3_warui', front: 'わるい', back: 'Warui (Schlecht)', reading: 'わるい', difficulty: 2 },
-    ]
-  },
-  {
-    id: 'day_4',
-    title: 'Tag 4: Alltag (Verben)',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Essen, Trinken, Sehen, Tun (Masu-Form).',
-    vocabulary: [
-      { jp: 'たべます', kanji: '食べます', romaji: 'tabemasu', de: 'Essen' },
-      { jp: 'のみます', kanji: '飲みます', romaji: 'nomimasu', de: 'Trinken' },
-      { jp: 'みます', kanji: '見ます', romaji: 'mimasu', de: 'Sehen' },
-      { jp: 'べんきょうします', kanji: '勉強します', romaji: 'benkyoushimasu', de: 'Lernen' },
-      { jp: 'コーヒー', kanji: '珈琲', romaji: 'koohii', de: 'Kaffee' }, 
-      { jp: 'えいが', kanji: '映画', romaji: 'eiga', de: 'Film' },
-      { jp: 'にほんご', kanji: '日本語', romaji: 'nihongo', de: 'Japanisch' },
-    ],
-    content: [
-      { id: 't4_theory', type: 'theory', title: 'Die Masu-Form', text: ['Höfliche Verben enden auf "-masu".', 'Das Objekt der Handlung wird mit "o" (geschrieben を) markiert.', 'Subjekt + wa + Objekt + o + Verb.'] },
-      { 
-        id: 't4_sushi',
-        question: 'Ich esse Sushi.',
-        japanese: 'わたし は すし を たべます',
-        romaji: 'Watashi wa sushi o tabemasu',
-        blocks: ['わたし', 'は', 'すし', 'を', 'たべます', 'のみます'],
-        solution: ['わたし', 'は', 'すし', 'を', 'たべます'],
-        meaning: 'I eat sushi',
-        difficulty: 3
-      },
-      { 
-        id: 't4_coffee',
-        question: 'Ich trinke keinen Kaffee.', 
-        japanese: 'わたし は コーヒー を のみません',
-        romaji: 'Watashi wa koohii o nomimasen',
-        blocks: ['わたし', 'は', 'コーヒー', 'を', 'のみません', 'のみます', 'みず'],
-        solution: ['わたし', 'は', 'コーヒー', 'を', 'のみません'],
-        meaning: 'I do not drink coffee',
-        difficulty: 4
-      },
-      { 
-        id: 't4_movie',
-        question: 'Ich sehe einen Film.',
-        japanese: 'わたし は えいが を みます',
-        romaji: 'Watashi wa eiga o mimasu',
-        blocks: ['わたし', 'は', 'えいが', 'を', 'みます', 'たべます', '本'],
-        solution: ['わたし', 'は', 'えいが', 'を', 'みます'],
-        meaning: 'I watch a movie',
-        difficulty: 3
-      },
-       { 
-        id: 't4_study',
-        question: 'Ich lerne Japanisch.',
-        japanese: 'わたし は にほんご を べんきょうします',
-        romaji: 'Watashi wa nihongo o benkyoushimasu',
-        blocks: ['わたし', 'は', 'にほんご', 'を', 'べんきょうします', 'みます', 'えいご'],
-        solution: ['わたし', 'は', 'にほんご', 'を', 'べんきょうします'],
-        meaning: 'I study Japanese',
-        difficulty: 3
-      },
-    ]
-  },
-  {
-    id: 'day_5',
-    title: 'Tag 5: Zeit & Ort',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Wann, Wohin, Womit? (Ni, De, To Partikel).',
-    vocabulary: [
-      { jp: 'きょう', kanji: '今日', romaji: 'kyou', de: 'Heute' },
-      { jp: 'いきます', kanji: '行きます', romaji: 'ikimasu', de: 'Gehen' },
-      { jp: 'うち', kanji: '家', romaji: 'uchi', de: 'Zuhause' },
-      { jp: 'ともだち', kanji: '友達', romaji: 'tomodachi', de: 'Freund' },
-      { jp: 'はなします', kanji: '話します', romaji: 'hanashimasu', de: 'Sprechen' },
-    ],
-    content: [
-      { id: 't5_theory', type: 'theory', title: 'Partikel-Party', text: ['ni (に): Markiert das Ziel einer Bewegung (nach Japan).', 'de (で): Markiert den Ort einer Handlung (zu Hause essen).', 'to (と): Bedeutet "mit" einer Person (mit Freund).'] },
-      { 
-        id: 't5_go_jp',
-        question: 'Ich gehe heute nach Japan.', 
-        japanese: 'わたし は きょう にほん に いきます',
-        romaji: 'Watashi wa kyou nihon ni ikimasu',
-        blocks: ['わたし', 'は', 'きょう', 'にほん', 'に', 'いきます', 'あした', 'を'],
-        solution: ['わたし', 'は', 'きょう', 'にほん', 'に', 'いきます'],
-        meaning: 'I go to Japan today',
-        difficulty: 4
-      },
-      { 
-        id: 't5_eat_home',
-        question: 'Ich esse zu Hause.', 
-        japanese: 'わたし は うち で たべます',
-        romaji: 'Watashi wa uchi de tabemasu',
-        blocks: ['わたし', 'は', 'うち', 'で', 'たべます', 'に', 'いきます'],
-        solution: ['わたし', 'は', 'うち', 'で', 'たべます'],
-        meaning: 'I eat at home',
-        difficulty: 4
-      },
-      { 
-        id: 't5_speak_friend',
-        question: 'Ich spreche mit einem Freund.', 
-        japanese: 'わたし は ともだち と はなします',
-        romaji: 'Watashi wa tomodachi to hanashimasu',
-        blocks: ['わたし', 'は', 'ともだち', 'と', 'はなします', 'で', 'みます'],
-        solution: ['わたし', 'は', 'ともだち', 'と', 'はなします'],
-        meaning: 'I speak with a friend',
-        difficulty: 3
-      }
-    ]
-  },
-  {
-    id: 'day_6',
-    title: 'Tag 6: Katakana & Loanwords',
-    type: 'kana',
-    time: '30 Min',
-    description: 'Für Fremdwörter. A, K, S Reihen.',
-    characters: [
-      { jp: 'ア', romaji: 'a', type: 'katakana' },
-      { jp: 'イ', romaji: 'i', type: 'katakana' },
-      { jp: 'カ', romaji: 'ka', type: 'katakana' },
-      { jp: 'キ', romaji: 'ki', type: 'katakana' },
-      { jp: 'サ', romaji: 'sa', type: 'katakana' },
-      { jp: 'シ', romaji: 'shi', type: 'katakana' },
-    ],
-    vocabulary: [
-      { jp: 'カメラ', kanji: '', romaji: 'kamera', de: 'Kamera' },
-      { jp: 'スキー', kanji: '', romaji: 'sukii', de: 'Ski' },
-    ],
-    content: [
-      { id: 't6_a', char: 'ア', romaji: 'a', type: 'choice', difficulty: 1 },
-      { id: 't6_i', char: 'イ', romaji: 'i', type: 'choice', difficulty: 1 },
-      { id: 't6_ka', char: 'カ', romaji: 'ka', type: 'choice', difficulty: 1 },
-      { id: 't6_ki', char: 'キ', romaji: 'ki', type: 'choice', difficulty: 1 },
-      { id: 't6_sa', char: 'サ', romaji: 'sa', type: 'choice', difficulty: 1 },
-      { id: 't6_shi', char: 'シ', romaji: 'shi', type: 'choice', difficulty: 1 },
-      { id: 't6_camera', char: 'カメラ', romaji: 'kamera', type: 'choice', hint: 'Kamera', difficulty: 2 },
-      { id: 't6_ski', char: 'スキー', romaji: 'sukii', type: 'choice', hint: 'Ski', difficulty: 2 },
-    ]
-  },
-  {
-    id: 'day_7',
-    title: 'Tag 7: Der erste Boss',
-    type: 'boss',
-    time: '45 Min',
-    description: 'Verbinde Sätze mit "Soshite" (Und dann).',
-    vocabulary: [
-      { jp: 'とうきょう', kanji: '東京', romaji: 'toukyou', de: 'Tokio' },
-      { jp: 'そして', kanji: '', romaji: 'soshite', de: 'Und dann' },
-    ],
-    content: [
-      { 
-        id: 't7_sushi',
-        question: 'Das Sushi ist lecker.',
-        japanese: 'すし は おいしい です',
-        romaji: 'Sushi wa oishii desu',
-        blocks: ['すし', 'は', 'おいしい', 'です', 'まずい'],
-        solution: ['すし', 'は', 'おいしい', 'です'],
-        meaning: 'Sushi is delicious',
-        difficulty: 3
-      },
-      { 
-        id: 't7_combo',
-        question: 'Ich gehe nach Tokio und esse Sushi.',
-        japanese: 'とうきょう に いきます。 そして すし を たべます。',
-        romaji: 'Toukyou ni ikimasu. Soshite sushi o tabemasu.',
-        blocks: ['とうきょう', 'に', 'いきます', 'そして', 'すし', 'を', 'たべます', 'が', 'か'],
-        solution: ['とうきょう', 'に', 'いきます', 'そして', 'すし', 'を', 'たべます'],
-        meaning: 'I go to Tokyo. And then I eat Sushi.',
-        difficulty: 5
-      }
-    ]
-  },
-  // --- WOCHE 2 ---
-  {
-    id: 'day_8',
-    title: 'Tag 8: Hiragana (Ta-Ho)',
-    type: 'kana',
-    time: '30 Min',
-    description: 'Wir erweitern das Alphabet. Ta, Na, Ha Reihen.',
-    characters: [
-      { jp: 'た', romaji: 'ta', type: 'hiragana' },
-      { jp: 'ち', romaji: 'chi', type: 'hiragana' },
-      { jp: 'つ', romaji: 'tsu', type: 'hiragana' },
-      { jp: 'て', romaji: 'te', type: 'hiragana' },
-      { jp: 'と', romaji: 'to', type: 'hiragana' },
-      { jp: 'な', romaji: 'na', type: 'hiragana' },
-      { jp: 'に', romaji: 'ni', type: 'hiragana' },
-      { jp: 'ぬ', romaji: 'nu', type: 'hiragana' },
-      { jp: 'ね', romaji: 'ne', type: 'hiragana' },
-      { jp: 'の', romaji: 'no', type: 'hiragana' },
-      { jp: 'は', romaji: 'ha', type: 'hiragana' },
-      { jp: 'ひ', romaji: 'hi', type: 'hiragana' },
-      { jp: 'ふ', romaji: 'fu', type: 'hiragana' },
-      { jp: 'へ', romaji: 'he', type: 'hiragana' },
-      { jp: 'ほ', romaji: 'ho', type: 'hiragana' },
-    ],
-    vocabulary: [
-      { jp: 'て', kanji: '手', romaji: 'te', de: 'Hand' },
-      { jp: 'いぬ', kanji: '犬', romaji: 'inu', de: 'Hund' },
-      { jp: 'ねこ', kanji: '猫', romaji: 'neko', de: 'Katze' },
-      { jp: 'とり', kanji: '鳥', romaji: 'tori', de: 'Vogel' },
-    ],
-    content: [
-      { id: 't8_intro', type: 'theory', title: 'Neue Buchstaben', text: ['Achtung: "Chi" und "Tsu" (in der T-Reihe) und "Fu" (in der H-Reihe) sind Ausnahmen in der Aussprache.'] },
-      { char: 'た', romaji: 'ta', type: 'choice', difficulty: 1 }, { char: 'ち', romaji: 'chi', type: 'choice', difficulty: 1 }, { char: 'つ', romaji: 'tsu', type: 'choice', difficulty: 1 }, { char: 'て', romaji: 'te', type: 'choice', difficulty: 1 }, { char: 'と', romaji: 'to', type: 'choice', difficulty: 1 },
-      { char: 'な', romaji: 'na', type: 'choice', difficulty: 1 }, { char: 'に', romaji: 'ni', type: 'choice', difficulty: 1 }, { char: 'ぬ', romaji: 'nu', type: 'choice', difficulty: 1 }, { char: 'ね', romaji: 'ne', type: 'choice', difficulty: 1 }, { char: 'の', romaji: 'no', type: 'choice', difficulty: 1 },
-      { char: 'は', romaji: 'ha', type: 'choice', difficulty: 1 }, { char: 'ひ', romaji: 'hi', type: 'choice', difficulty: 1 }, { char: 'ふ', romaji: 'fu', type: 'choice', difficulty: 1 }, { char: 'へ', romaji: 'he', type: 'choice', difficulty: 1 }, { char: 'ほ', romaji: 'ho', type: 'choice', difficulty: 1 },
-      { char: 'て', romaji: 'te', type: 'choice', hint: 'Hand', difficulty: 2 },
-      { char: 'いぬ', romaji: 'inu', type: 'choice', hint: 'Hund', difficulty: 2 },
-    ]
-  },
-  {
-    id: 'day_9',
-    title: 'Tag 9: Das Zeigesystem',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Ko-So-A-Do: Kore, Sore, Are, Dore.',
-    vocabulary: [
-      { jp: 'これ', kanji: '', romaji: 'kore', de: 'Das hier (bei mir)' },
-      { jp: 'それ', kanji: '', romaji: 'sore', de: 'Das da (bei dir)' },
-      { jp: 'あれ', kanji: '', romaji: 'are', de: 'Das dort drüben' },
-      { jp: 'どれ', kanji: '', romaji: 'dore', de: 'Welches?' },
-      { jp: 'ほん', kanji: '本', romaji: 'hon', de: 'Buch' },
-    ],
-    content: [
-      { id: 't9_theory', type: 'theory', title: 'Ko-So-A-Do', text: ['Kore: Gegenstand ist beim Sprecher.', 'Sore: Gegenstand ist beim Hörer.', 'Are: Gegenstand ist weit weg von beiden.'] },
-      { 
-        question: 'Das (hier) ist ein Buch.',
-        japanese: 'これ は ほん です',
-        romaji: 'Kore wa hon desu',
-        blocks: ['これ', 'は', 'ほん', 'です', 'それ', 'あれ'],
-        solution: ['これ', 'は', 'ほん', 'です'],
-        meaning: 'This is a book.',
-        difficulty: 3
-      },
-      { 
-        question: 'Das da (bei dir) ist Sushi.',
-        japanese: 'それ は すし です',
-        romaji: 'Sore wa sushi desu',
-        blocks: ['それ', 'は', 'すし', 'です', 'これ', 'あれ'],
-        solution: ['それ', 'は', 'すし', 'です'],
-        meaning: 'That is sushi.',
-        difficulty: 3
-      },
-      { 
-        question: 'Ist das dort drüben Japan?',
-        japanese: 'あれ は にほん です か',
-        romaji: 'Are wa nihon desu ka',
-        blocks: ['あれ', 'は', 'にほん', 'です', 'か', 'それ'],
-        solution: ['あれ', 'は', 'にほん', 'です', 'か'],
-        meaning: 'Is that over there Japan?',
-        difficulty: 4
-      }
-    ]
-  },
-  {
-    id: 'day_10',
-    title: 'Tag 10: Na-Adjektive',
-    type: 'flashcard',
-    time: '30 Min',
-    description: 'Die "andere" Art von Adjektiven.',
-    vocabulary: [
-      { jp: 'げんき', kanji: '元気', romaji: 'genki', de: 'Gesund/Munter' },
-      { jp: 'きれい', kanji: '綺麗', romaji: 'kirei', de: 'Schön/Sauber' },
-      { jp: 'しずか', kanji: '静か', romaji: 'shizuka', de: 'Ruhig' },
-      { jp: 'すき', kanji: '好き', romaji: 'suki', de: 'Mögen (Lieben)' },
-    ],
-    content: [
-      { id: 't10_theory', type: 'theory', title: 'Na-Adjektive', text: ['Nicht alle Adjektive enden auf "i".', 'Na-Adjektive verhalten sich grammatikalisch eher wie Nomen.', 'Wenn sie ein Nomen beschreiben, kommt ein "na" dazwischen: "Shizuka na heya" (Ruhiger Raum).'] },
-      { front: 'げんき', back: 'Genki (Gesund)', reading: 'げんき', difficulty: 2 },
-      { front: 'きれい', back: 'Kirei (Schön)', reading: 'きれい', difficulty: 2 },
-      { front: 'しずか', back: 'Shizuka (Ruhig)', reading: 'しずか', difficulty: 2 },
-      { front: 'すき', back: 'Suki (Mögen)', reading: 'すき', difficulty: 2 },
-    ]
-  },
-  {
-    id: 'day_11',
-    title: 'Tag 11: Vergangenheit (Deshita)',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Es war einmal... Vergangenheit von Nomen.',
-    vocabulary: [
-      { jp: 'きのう', kanji: '昨日', romaji: 'kinou', de: 'Gestern' },
-      { jp: 'でした', kanji: '', romaji: 'deshita', de: 'War (Vergangenheit)' },
-    ],
-    content: [
-      { id: 't11_theory', type: 'theory', title: 'Vergangenheit', text: ['Aus "desu" wird in der Vergangenheit "deshita".', 'Aus "ja arimasen" wird "ja arimasen deshita".'] },
-      { 
-        question: 'Gestern war es ruhig.',
-        japanese: 'きのう は しずか でした',
-        romaji: 'Kinou wa shizuka deshita',
-        blocks: ['きのう', 'は', 'しずか', 'でした', 'です', 'ます'],
-        solution: ['きのう', 'は', 'しずか', 'でした'],
-        meaning: 'Yesterday was quiet.',
-        difficulty: 4
-      },
-      { 
-        question: 'Ich war Student.',
-        japanese: 'わたし は がくせい でした',
-        romaji: 'Watashi wa gakusei deshita',
-        blocks: ['わたし', 'は', 'がくせい', 'でした', 'です', 'ます'],
-        solution: ['わたし', 'は', 'がくせい', 'でした'],
-        meaning: 'I was a student.',
-        difficulty: 3
-      }
-    ]
-  },
-  {
-    id: 'day_12',
-    title: 'Tag 12: Vergangenheit (Verben)',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Mashita-Form. Gegessen, Getrunken.',
-    vocabulary: [
-      { jp: 'たべました', kanji: '食べました', romaji: 'tabemashita', de: 'Aß / Habe gegessen' },
-      { jp: 'みました', kanji: '見ました', romaji: 'mimashita', de: 'Sah / Habe gesehen' },
-    ],
-    content: [
-      { id: 't12_theory', type: 'theory', title: 'Verben Vergangenheit', text: ['Ersetze "-masu" einfach durch "-mashita".', 'Tabemasu -> Tabemashita.'] },
-      { 
-        question: 'Ich habe Sushi gegessen.',
-        japanese: 'わたし は すし を たべました',
-        romaji: 'Watashi wa sushi o tabemashita',
-        blocks: ['わたし', 'は', 'すし', 'を', 'たべました', 'たべます'],
-        solution: ['わたし', 'は', 'すし', 'を', 'たべました'],
-        meaning: 'I ate sushi.',
-        difficulty: 3
-      },
-      { 
-        question: 'Ich habe einen Film gesehen.',
-        japanese: 'わたし は えいが を みました',
-        romaji: 'Watashi wa eiga o mimashita',
-        blocks: ['わたし', 'は', 'えいが', 'を', 'みました', 'みます', 'で'],
-        solution: ['わたし', 'は', 'えいが', 'を', 'みました'],
-        meaning: 'I saw a movie.',
-        difficulty: 4
-      }
-    ]
-  },
-  {
-    id: 'day_13',
-    title: 'Tag 13: Existenz',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Es gibt... Imasu vs. Arimasu.',
-    vocabulary: [
-      { jp: 'います', kanji: '居ます', romaji: 'imasu', de: 'Existiert (Lebewesen)' },
-      { jp: 'あります', kanji: '有ります', romaji: 'arimasu', de: 'Existiert (Dinge)' },
-      { jp: 'いす', kanji: '椅子', romaji: 'isu', de: 'Stuhl' },
-    ],
-    content: [
-      { id: 't13_theory', type: 'theory', title: 'Imasu vs Arimasu', text: ['Es gibt zwei Wörter für "sein/existieren".', 'Imasu: Für alles was lebt und sich bewegt (Menschen, Tiere).', 'Arimasu: Für unbelebte Dinge (Pflanzen, Stühle, Japan).', 'Der Ort wird hier mit "ni" markiert (nicht "de"!).'] },
-      { 
-        question: 'Dort ist ein Stuhl.',
-        japanese: 'あそこ に いす が あります',
-        romaji: 'Asoko ni isu ga arimasu',
-        blocks: ['あそこ', 'に', 'いす', 'が', 'あります', 'います'],
-        solution: ['あそこ', 'に', 'いす', 'が', 'あります'],
-        meaning: 'There is a chair over there.',
-        difficulty: 4
-      },
-      { 
-        question: 'Der Lehrer ist in Japan.',
-        japanese: 'せんせい は にほん に います',
-        romaji: 'Sensei wa nihon ni imasu',
-        blocks: ['せんせい', 'は', 'にほん', 'に', 'います', 'あります'],
-        solution: ['せんせい', 'は', 'にほん', 'に', 'います'],
-        meaning: 'The teacher is in Japan.',
-        difficulty: 4
-      }
-    ]
-  },
-  {
-    id: 'day_14',
-    title: 'Tag 14: Wochen-Boss 2',
-    type: 'boss',
-    time: '45 Min',
-    description: 'Vergangenheit & Existenz kombinieren.',
-    vocabulary: [],
-    content: [
-      { 
-        question: 'Gestern gab es Sushi. Ich habe es gegessen.',
-        japanese: 'きのう すし が ありました。 たべました。',
-        romaji: 'Kinou sushi ga arimashita. Tabemashita.',
-        blocks: ['きのう', 'すし', 'が', 'ありました', 'たべました', 'いました', 'です'],
-        solution: ['きのう', 'すし', 'が', 'ありました', 'たべました'],
-        meaning: 'Yesterday there was sushi. I ate it.',
-        difficulty: 5
-      }
-    ]
-  },
-  {
-    id: 'day_30',
-    title: 'Tag 30: Kanji & Transport',
-    type: 'sentence',
-    time: '30 Min',
-    description: 'Kanji-Debüt: Mit dem Zug zur Arbeit.',
-    vocabulary: [
-      { jp: '電車', kanji: '電車', romaji: 'densha', de: 'Zug' },
-      { jp: '学校', kanji: '学校', romaji: 'gakkou', de: 'Schule' },
-      { jp: '行きます', kanji: '行きます', romaji: 'ikimasu', de: 'Gehen (höflich)' },
-      { jp: 'で', kanji: '', romaji: 'de', de: 'Mit (Transportmittel)' },
-    ],
-    content: [
-      { 
-        id: 't30_school',
-        question: 'Ich gehe zur Schule.',
-        japanese: '学校 に 行きます',
-        romaji: 'Gakkou ni ikimasu',
-        blocks: ['学校', 'に', '行きます', '電車', 'へ'],
-        solution: ['学校', 'に', '行きます'],
-        meaning: 'I go to school.',
-        difficulty: 3
-      },
-      { 
-        id: 't30_train',
-        question: 'Ich fahre mit dem Zug.',
-        japanese: '電車 で 行きます',
-        romaji: 'Densha de ikimasu',
-        blocks: ['電車', 'で', '行きます', '学校', 'に'],
-        solution: ['電車', 'で', '行きます'],
-        meaning: 'I go by train.',
-        difficulty: 3
-      },
-      { 
-        id: 't30_combo',
-        question: 'Ich fahre mit dem Zug zur Schule.',
-        japanese: '電車 で 学校 に 行きます',
-        romaji: 'Densha de gakkou ni ikimasu',
-        blocks: ['電車', 'で', '学校', 'に', '行きます', 'へ', 'を'],
-        solution: ['電車', 'で', '学校', 'に', '行きます'],
-        meaning: 'I go to school by train.',
-        difficulty: 4
-      }
-    ]
-  }
-];
+// --- Hook für Daten-Management (Fetch Logik) ---
+const useCurriculum = () => {
+  const [manifest, setManifest] = useState(null);
+  const [activeMonthData, setActiveMonthData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
+  // 1. Manifest laden beim Start
+  useEffect(() => {
+    fetch('/data/curriculum_manifest.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Manifest konnte nicht geladen werden');
+        return res.json();
+      })
+      .then(data => setManifest(data))
+      .catch(err => {
+        console.error("Fehler:", err);
+        setError(err.message);
+      });
+  }, []);
+
+  // 2. Inhalte dynamisch laden
+  const loadLessonContent = async (monthId, lessonId) => {
+    // Cache Check: Haben wir die Daten für diesen Monat schon?
+    if (activeMonthData && activeMonthData.monthId === monthId) {
+      return activeMonthData.lessons[lessonId];
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch(`/data/${monthId}.json`);
+      if (!response.ok) throw new Error(`Daten für ${monthId} nicht gefunden`);
+      
+      const data = await response.json();
+      
+      setActiveMonthData(data); // Im State cachen
+      setLoading(false);
+      
+      return data.lessons[lessonId];
+    } catch (error) {
+      console.error("Ladefehler:", error);
+      setLoading(false);
+      return null;
+    }
+  };
+
+  return { manifest, loadLessonContent, loading, error };
+};
+
+// --- Statische Kanji Daten (Bleiben im Code für Performance) ---
 const KANJI_DECKS = [
   {
     id: 'n5_numbers',
@@ -622,32 +95,6 @@ const KANJI_DECKS = [
   }
 ];
 
-const ALL_HIRAGANA = [
-  { jp: 'あ', romaji: 'a' }, { jp: 'い', romaji: 'i' }, { jp: 'う', romaji: 'u' }, { jp: 'え', romaji: 'e' }, { jp: 'お', romaji: 'o' },
-  { jp: 'か', romaji: 'ka' }, { jp: 'き', romaji: 'ki' }, { jp: 'く', romaji: 'ku' }, { jp: 'け', romaji: 'ke' }, { jp: 'こ', romaji: 'ko' },
-  { jp: 'さ', romaji: 'sa' }, { jp: 'し', romaji: 'shi' }, { jp: 'す', romaji: 'su' }, { jp: 'せ', romaji: 'se' }, { jp: 'そ', romaji: 'so' },
-  { jp: 'た', romaji: 'ta' }, { jp: 'ち', romaji: 'chi' }, { jp: 'つ', romaji: 'tsu' }, { jp: 'て', romaji: 'te' }, { jp: 'と', romaji: 'to' },
-  { jp: 'な', romaji: 'na' }, { jp: 'に', romaji: 'ni' }, { jp: 'ぬ', romaji: 'nu' }, { jp: 'ね', romaji: 'ne' }, { jp: 'の', romaji: 'no' },
-  { jp: 'は', romaji: 'ha' }, { jp: 'ひ', romaji: 'hi' }, { jp: 'ふ', romaji: 'fu' }, { jp: 'へ', romaji: 'he' }, { jp: 'ほ', romaji: 'ho' },
-  { jp: 'ま', romaji: 'ma' }, { jp: 'み', romaji: 'mi' }, { jp: 'む', romaji: 'mu' }, { jp: 'め', romaji: 'me' }, { jp: 'も', romaji: 'mo' },
-  { jp: 'や', romaji: 'ya' }, { jp: '', romaji: '' }, { jp: 'ゆ', romaji: 'yu' }, { jp: '', romaji: '' }, { jp: 'よ', romaji: 'yo' },
-  { jp: 'ら', romaji: 'ra' }, { jp: 'り', romaji: 'ri' }, { jp: 'る', romaji: 'ru' }, { jp: 'れ', romaji: 're' }, { jp: 'ろ', romaji: 'ro' },
-  { jp: 'わ', romaji: 'wa' }, { jp: '', romaji: '' }, { jp: 'を', romaji: 'wo' }, { jp: '', romaji: '' }, { jp: 'ん', romaji: 'n' },
-];
-
-const ALL_KATAKANA = [
-  { jp: 'ア', romaji: 'a' }, { jp: 'イ', romaji: 'i' }, { jp: 'ウ', romaji: 'u' }, { jp: 'エ', romaji: 'e' }, { jp: 'オ', romaji: 'o' },
-  { jp: 'カ', romaji: 'ka' }, { jp: 'キ', romaji: 'ki' }, { jp: 'ク', romaji: 'ku' }, { jp: 'ケ', romaji: 'ke' }, { jp: 'コ', romaji: 'ko' },
-  { jp: 'サ', romaji: 'sa' }, { jp: 'シ', romaji: 'shi' }, { jp: 'ス', romaji: 'su' }, { jp: 'セ', romaji: 'se' }, { jp: 'ソ', romaji: 'so' },
-  { jp: 'タ', romaji: 'ta' }, { jp: 'チ', romaji: 'chi' }, { jp: 'ツ', romaji: 'tsu' }, { jp: 'テ', romaji: 'te' }, { jp: 'ト', romaji: 'to' },
-  { jp: 'ナ', romaji: 'na' }, { jp: 'ニ', romaji: 'ni' }, { jp: 'ヌ', romaji: 'nu' }, { jp: 'ネ', romaji: 'ne' }, { jp: 'ノ', romaji: 'no' },
-  { jp: 'ハ', romaji: 'ha' }, { jp: 'ヒ', romaji: 'hi' }, { jp: 'フ', romaji: 'fu' }, { jp: 'ヘ', romaji: 'he' }, { jp: 'ホ', romaji: 'ho' },
-  { jp: 'マ', romaji: 'ma' }, { jp: 'ミ', romaji: 'mi' }, { jp: 'ム', romaji: 'mu' }, { jp: 'メ', romaji: 'me' }, { jp: 'モ', romaji: 'mo' },
-  { jp: 'ヤ', romaji: 'ya' }, { jp: '', romaji: '' }, { jp: 'ユ', romaji: 'yu' }, { jp: '', romaji: '' }, { jp: 'ヨ', romaji: 'yo' },
-  { jp: 'ラ', romaji: 'ra' }, { jp: 'リ', romaji: 'ri' }, { jp: 'ル', romaji: 'ru' }, { jp: 'レ', romaji: 're' }, { jp: 'ロ', romaji: 'ro' },
-  { jp: 'ワ', romaji: 'wa' }, { jp: '', romaji: '' }, { jp: 'ヲ', romaji: 'wo' }, { jp: '', romaji: '' }, { jp: 'ン', romaji: 'n' },
-];
-
 const speak = (text) => {
   if (!window.speechSynthesis) return;
   const utterance = new SpeechSynthesisUtterance(text);
@@ -659,16 +106,19 @@ const speak = (text) => {
 // --- Main App ---
 
 export default function JapaneseApp() {
+  const { manifest, loadLessonContent, loading: contentLoading, error: manifestError } = useCurriculum();
+  
   const [activeTab, setActiveTab] = useState('home');
   const [completedLessons, setCompletedLessons] = useState([]);
   const [xp, setXP] = useState(1250);
   const [streak, setStreak] = useState(3);
   const [currentLesson, setCurrentLesson] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [loadingLesson, setLoadingLesson] = useState(false);
   
   // MISTAKE SYSTEM STATE
   const [mistakes, setMistakes] = useState([]); 
-  const [mistakeStats, setMistakeStats] = useState({}); // Stores { id: count } for lifetime errors
+  const [mistakeStats, setMistakeStats] = useState({}); 
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]); 
   const [showReviewIntro, setShowReviewIntro] = useState(false); 
@@ -685,21 +135,11 @@ export default function JapaneseApp() {
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
   // --- MISTAKE LOGIC ---
-
   const addMistake = (type, data) => {
       const id = data.id || data.kanji || data.romaji; 
-      
-      // Update stats
-      setMistakeStats(prev => ({
-          ...prev,
-          [id]: (prev[id] || 0) + 1
-      }));
-
+      setMistakeStats(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
       const exists = mistakes.some(m => (m.data.id === id) || (m.data.kanji === id));
-      
-      if (!exists) {
-          setMistakes(prev => [...prev, { type, data, timestamp: Date.now() }]);
-      }
+      if (!exists) setMistakes(prev => [...prev, { type, data, timestamp: Date.now() }]);
   };
 
   const removeMistake = (data) => {
@@ -725,31 +165,38 @@ export default function JapaneseApp() {
 
   // --- Logic ---
   
-  // Get current Task safely
   const currentTask = useMemo(() => {
     if (!currentLesson && !isReviewingMistakes) return null;
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
     return sourceArray ? sourceArray[lessonIndex] : null;
   }, [currentLesson, isReviewingMistakes, reviewQueue, lessonIndex]);
 
-  // Shuffle sentence blocks using useMemo
-  // This ensures blocks are shuffled when the task changes, but stay stable during re-renders
   const shuffledOptions = useMemo(() => {
     if (!currentTask || !currentTask.blocks) return [];
-
     const shuffled = [...currentTask.blocks];
-    // Fisher-Yates Shuffle
     for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled;
-  }, [currentTask]); // Only re-shuffle when the task changes
+  }, [currentTask]);
 
-  const startLesson = (lesson) => {
-    // 1. Smart Shuffle with Difficulty Sort
+  const startLesson = async (monthId, lessonMeta) => {
+    setLoadingLesson(true);
+    // Daten via Fetch laden
+    const lessonData = await loadLessonContent(monthId, lessonMeta.id);
+    setLoadingLesson(false);
+
+    if (!lessonData) {
+        alert("Fehler beim Laden der Lektion. Stelle sicher, dass die JSON-Dateien im public/data Ordner sind.");
+        return;
+    }
+
+    // Merge metadata with content
+    const fullLesson = { ...lessonMeta, ...lessonData };
+
+    // Smart Shuffle logic
     const smartShuffle = (array) => {
-      // Helper to pure shuffle
       const shuffle = (arr) => {
           const newArr = [...arr];
           for (let i = newArr.length - 1; i > 0; i--) {
@@ -758,53 +205,43 @@ export default function JapaneseApp() {
           }
           return newArr;
       };
-
-      // Group by difficulty
       const groups = {};
       array.forEach(item => {
-        const diff = item.difficulty || 3; // Default to medium
+        const diff = item.difficulty || 3;
         if (!groups[diff]) groups[diff] = [];
         groups[diff].push(item);
       });
-
-      // Sort levels
       const sortedLevels = Object.keys(groups).sort((a, b) => a - b);
-
-      // Shuffle within groups and flatten
       let result = [];
       sortedLevels.forEach(level => {
         result = [...result, ...shuffle(groups[level])];
       });
-      
       return result;
     };
 
-    // 2. Process content maintaining theory blocks
+    // Process content
     let processedContent = [];
     let practiceBlock = [];
 
-    lesson.content.forEach(item => {
-      // Theory and Boss items break the flow and must stay in place
-      if (item.type === 'theory' || item.type === 'boss') {
-        // Flush pending practice items (sorted & shuffled)
-        if (practiceBlock.length > 0) {
-          processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
-          practiceBlock = [];
+    if (fullLesson.content) {
+        fullLesson.content.forEach(item => {
+        if (item.type === 'theory' || item.type === 'boss') {
+            if (practiceBlock.length > 0) {
+            processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+            practiceBlock = [];
+            }
+            processedContent.push(item);
+        } else {
+            practiceBlock.push(item);
         }
-        // Add the fixed item
-        processedContent.push(item);
-      } else {
-        // Collect practice items
-        practiceBlock.push(item);
-      }
-    });
+        });
 
-    // Flush remaining items
-    if (practiceBlock.length > 0) {
-      processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+        if (practiceBlock.length > 0) {
+        processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+        }
     }
 
-    setCurrentLesson({ ...lesson, content: processedContent });
+    setCurrentLesson({ ...fullLesson, content: processedContent });
     setLessonIndex(0);
     setUserAnswer([]);
     setFeedback(null);
@@ -822,11 +259,9 @@ export default function JapaneseApp() {
       setFeedback('correct');
       speak(currentTask.char);
       if (isReviewingMistakes) removeMistake(currentTask); 
-      playSuccess();
     } else {
       setFeedback('incorrect');
       if (!isReviewingMistakes) addMistake('kana', currentTask); 
-      playError();
     }
   };
 
@@ -851,11 +286,9 @@ export default function JapaneseApp() {
       setFeedback('correct');
       speak(currentTask.japanese);
       if (isReviewingMistakes) removeMistake(currentTask);
-      playSuccess();
     } else {
       setFeedback('incorrect');
       if (!isReviewingMistakes) addMistake('sentence', currentTask);
-      playError();
     }
   };
 
@@ -896,18 +329,15 @@ export default function JapaneseApp() {
       setCurrentKanjiIndex(0);
       setIsKanjiFlipped(false);
   };
-
   const handleKanjiResponse = (difficulty) => {
       setIsKanjiFlipped(false);
       setTimeout(() => {
           const currentCard = kanjiSession.queue[currentKanjiIndex];
           let newQueue = [...kanjiSession.queue];
-          
           if (difficulty === 'again') {
               newQueue.push(currentCard); 
               addMistake('kanji', currentCard);
           }
-          
           if (currentKanjiIndex < newQueue.length - 1) {
               setKanjiSession({ ...kanjiSession, queue: newQueue });
               setCurrentKanjiIndex(currentKanjiIndex + 1);
@@ -918,94 +348,112 @@ export default function JapaneseApp() {
       }, 300);
   };
 
-  const playSuccess = () => {};
-  const playError = () => {};
+  // --- Render Components ---
 
-  // --- Sub-Components ---
-
-  const renderHome = () => (
-    <div className="space-y-6 pb-24 animate-fade-in overflow-y-auto h-full no-scrollbar">
-      <div className="bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg shadow-rose-900/50 border border-white/10 relative overflow-hidden">
-        <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
-          <Brain size={120} />
-        </div>
-        <h2 className="text-2xl font-bold mb-1 relative z-10">Dein 30-Min Plan</h2>
-        <p className="opacity-90 relative z-10">Konsistenz schlägt Intensität.</p>
-        <div className="mt-6 flex gap-4 relative z-10">
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-3 flex-1 flex items-center gap-3 border border-white/10">
-            <div className="bg-white/10 p-2 rounded-xl"><Clock className="text-white" size={18} /></div>
-            <div><div className="text-[10px] uppercase tracking-wider opacity-75 font-bold">Heute</div><div className="font-bold text-sm">0 / 30 Min</div></div>
-          </div>
-          <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-3 flex-1 flex items-center gap-3 border border-white/10">
-             <div className="bg-orange-500/20 p-2 rounded-xl"><Flame className="text-orange-400" size={18} fill="currentColor" /></div>
-            <div><div className="text-[10px] uppercase tracking-wider opacity-75 font-bold">Streak</div><div className="font-bold text-sm">{streak} Tage</div></div>
-          </div>
-        </div>
+  const renderHome = () => {
+    if (manifestError) return (
+      <div className="flex flex-col h-full items-center justify-center text-red-400 gap-4 p-6 text-center">
+          <AlertCircle size={48} />
+          <p className="font-bold">Fehler beim Laden.</p>
+          <p className="text-sm text-slate-500">Stelle sicher, dass 'curriculum_manifest.json' im Ordner 'public/data' liegt.</p>
       </div>
+    );
 
-      <div className="space-y-4">
-        <h3 className="font-bold text-slate-400 text-sm uppercase tracking-wider px-2 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"></span>
-          Woche 1-2
-        </h3>
-        {CURRICULUM.map((lesson, idx) => {
-          const isCompleted = completedLessons.includes(lesson.id);
-          const isLocked = false; 
-          const isPreview = lesson.id === 'day_30';
-          
-          return (
-            <button
-              key={lesson.id}
-              onClick={() => !isLocked && startLesson(lesson)}
-              disabled={isLocked}
-              className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
-                ${isLocked 
-                  ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' 
-                  : isCompleted 
-                    ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
-                    : isPreview
-                        ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50'
-                        : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'
-                }
-              `}
-            >
-              <div className="p-4 flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg shrink-0 transition-colors
-                    ${isCompleted 
-                        ? 'bg-green-500 text-slate-900' 
-                        : isLocked 
-                            ? 'bg-slate-800 text-slate-600'
-                            : isPreview
-                                ? 'bg-yellow-500/20 text-yellow-500' 
-                                : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(244,63,94,0.4)]'
-                    }
-                  `}>
-                    {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : idx + 1}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h4 className={`font-bold ${isLocked ? 'text-slate-500' : 'text-slate-200 group-hover:text-white'}`}>{lesson.title}</h4>
-                      {!isLocked && <span className={`text-[10px] font-bold px-2 py-0.5 border rounded-md ${isPreview ? 'bg-yellow-500/10 border-yellow-500/30 text-yellow-500' : 'bg-slate-700 border-slate-600 text-slate-300'}`}>{lesson.time}</span>}
-                    </div>
-                    <p className="text-xs text-slate-400 line-clamp-1 group-hover:text-slate-300">{lesson.description}</p>
-                  </div>
+    if (!manifest) return (
+        <div className="flex flex-col h-full items-center justify-center text-slate-500 gap-4">
+            <Loader2 className="animate-spin text-rose-500" size={48} />
+            <p className="text-sm font-bold">Lade Kursplan...</p>
+        </div>
+    );
+
+    return (
+        <div className="space-y-6 pb-24 animate-fade-in overflow-y-auto h-full no-scrollbar">
+            {/* Header Stats */}
+            <div className="bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg shadow-rose-900/50 border border-white/10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+                <Brain size={120} />
                 </div>
-                {!isLocked && (
-                  <div className="text-slate-600 group-hover:text-rose-500 group-hover:translate-x-1 transition-all">
-                    {isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}
-                  </div>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+                <h2 className="text-2xl font-bold mb-1 relative z-10">Dein 30-Min Plan</h2>
+                <p className="opacity-90 relative z-10">Konsistenz schlägt Intensität.</p>
+                <div className="mt-6 flex gap-4 relative z-10">
+                <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-3 flex-1 flex items-center gap-3 border border-white/10">
+                    <div className="bg-white/10 p-2 rounded-xl"><Clock className="text-white" size={18} /></div>
+                    <div><div className="text-[10px] uppercase tracking-wider opacity-75 font-bold">Heute</div><div className="font-bold text-sm">0 / 30 Min</div></div>
+                </div>
+                <div className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-3 flex-1 flex items-center gap-3 border border-white/10">
+                    <div className="bg-orange-500/20 p-2 rounded-xl"><Flame className="text-orange-400" size={18} fill="currentColor" /></div>
+                    <div><div className="text-[10px] uppercase tracking-wider opacity-75 font-bold">Streak</div><div className="font-bold text-sm">{streak} Tage</div></div>
+                </div>
+                </div>
+            </div>
+
+            {/* Dynamic Months from Manifest */}
+            {manifest.months.map((month) => (
+                <div key={month.id} className="space-y-4">
+                    <h3 className="font-bold text-slate-400 text-sm uppercase tracking-wider px-2 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"></span>
+                        {month.title}
+                    </h3>
+                    {month.lessons.map((lesson, idx) => {
+                        const isCompleted = completedLessons.includes(lesson.id);
+                        const isLocked = false; 
+                        const isPreview = lesson.id === 'day_30'; 
+                        
+                        return (
+                            <button
+                            key={lesson.id}
+                            onClick={() => !isLocked && startLesson(month.id, lesson)}
+                            disabled={isLocked || loadingLesson}
+                            className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
+                                ${isLocked 
+                                ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' 
+                                : isCompleted 
+                                    ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
+                                    : isPreview
+                                        ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50'
+                                        : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'
+                                }
+                            `}
+                            >
+                            <div className="p-4 flex items-center justify-between relative z-10">
+                                <div className="flex items-center gap-4">
+                                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg shrink-0 transition-colors
+                                    ${isCompleted 
+                                        ? 'bg-green-500 text-slate-900' 
+                                        : isLocked 
+                                            ? 'bg-slate-800 text-slate-600'
+                                            : isPreview
+                                                ? 'bg-yellow-500/20 text-yellow-500' 
+                                                : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(244,63,94,0.4)]'
+                                    }
+                                `}>
+                                    {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : idx + 1}
+                                </div>
+                                <div>
+                                    <div className="flex items-center gap-2 mb-1">
+                                    <h4 className={`font-bold ${isLocked ? 'text-slate-500' : 'text-slate-200 group-hover:text-white'}`}>{lesson.title}</h4>
+                                    {!isLocked && <span className={`text-[10px] font-bold px-2 py-0.5 border rounded-md ${isPreview ? 'bg-yellow-500/10 border-yellow-500/30 text-yellow-500' : 'bg-slate-700 border-slate-600 text-slate-300'}`}>{lesson.time}</span>}
+                                    </div>
+                                    <p className="text-xs text-slate-400 line-clamp-1 group-hover:text-slate-300">{lesson.description}</p>
+                                </div>
+                                </div>
+                                {!isLocked && (
+                                <div className="text-slate-600 group-hover:text-rose-500 group-hover:translate-x-1 transition-all">
+                                    {isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}
+                                </div>
+                                )}
+                            </div>
+                            </button>
+                        );
+                    })}
+                </div>
+            ))}
+        </div>
+    );
+  };
 
   const renderActiveLesson = () => {
-    // 1. REVIEW INTRO SCREEN
+    // REVIEW INTRO
     if (showReviewIntro) {
         return (
             <div className="flex flex-col h-full items-center justify-center p-6 text-center animate-fade-in">
@@ -1048,7 +496,7 @@ export default function JapaneseApp() {
     const taskId = task.id || task.kanji || task.romaji;
     const errorCount = mistakeStats[taskId] || 0;
 
-    // --- THEORY CARD (Intro) ---
+    // --- THEORY CARD ---
     if (taskType === 'theory') {
         return (
             <div className="flex flex-col h-full animate-fade-in">
@@ -1091,7 +539,7 @@ export default function JapaneseApp() {
         )
     }
 
-    // --- RENDER KANJI (Review Mode Special) ---
+    // --- KANJI REVIEW MODE ---
     if (taskType === 'kanji') {
         return (
             <div className="flex flex-col h-full animate-fade-in">
@@ -1165,7 +613,6 @@ export default function JapaneseApp() {
         {/* Lesson Content Area */}
         <div className="flex-1 flex flex-col justify-center items-center relative overflow-y-auto pb-32 no-scrollbar">
           
-          {/* Error Stats Badge (Standard Lesson) */}
           {isReviewingMistakes && (
              <div className="absolute top-0 right-4 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold text-slate-400 flex items-center gap-2 z-10 mb-4">
                 <History size={12} />
@@ -1173,7 +620,7 @@ export default function JapaneseApp() {
             </div>
           )}
 
-          {/* KANA TYPE LESSON (Updated to include 'choice' type) */}
+          {/* KANA TYPE LESSON */}
           {(taskType === 'kana' || taskType === 'choice') && (
             <div className="text-center w-full max-w-sm animate-fade-in">
               <div className="text-slate-400 mb-6 text-xs font-bold tracking-[0.2em] uppercase">Wie liest man das?</div>
@@ -1184,7 +631,6 @@ export default function JapaneseApp() {
               </div>
               
               <div className="grid grid-cols-2 gap-4 w-full">
-                {/* Generate 3 random incorrect choices + correct one */}
                 {(() => {
                     const pool = ['a', 'i', 'u', 'e', 'o', 'ka', 'ki', 'ku', 'ke', 'ko', 'sa', 'shi', 'su', 'se', 'so', 'ta', 'chi', 'tsu', 'te', 'to', 'na', 'ni', 'nu', 'ne', 'no', 'hallo', 'rot', 'blau', 'sushi', 'kamera'];
                     const wrong = pool.filter(p => p !== task.romaji).sort(() => 0.5 - Math.random()).slice(0, 3);
@@ -1274,7 +720,7 @@ export default function JapaneseApp() {
                  {userAnswer.length === 0 && <span className="text-slate-600 italic text-sm">Tippe auf die Wörter unten...</span>}
                </div>
 
-               {/* Word Bank - Using shuffledOptions (Memoized) */}
+               {/* Word Bank */}
                <div className="flex flex-wrap gap-3 justify-center">
                  {shuffledOptions.map((block, idx) => {
                    return (
@@ -1343,11 +789,6 @@ export default function JapaneseApp() {
                >
                  Überprüfen
                </button>
-               {isReviewingMistakes && (
-                   <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full py-3 rounded-xl border border-slate-700 text-slate-400 font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-95 transition-all">
-                        <Trash2 size={16} /> Kenne ich schon (Entfernen)
-                   </button>
-               )}
              </div>
           </div>
         )}
@@ -1487,126 +928,13 @@ export default function JapaneseApp() {
   };
 
   const renderDictionary = () => {
-    let allVocab = [];
-    CURRICULUM.forEach((lesson) => {
-        if(lesson.vocabulary) {
-            lesson.vocabulary.forEach(word => {
-                allVocab.push({
-                    ...word,
-                    lessonId: lesson.id,
-                    lessonTitle: lesson.title
-                });
-            });
-        }
-    });
-
-    const filteredVocab = allVocab.filter(word => {
-        const term = searchTerm.toLowerCase();
-        return word.jp.toLowerCase().includes(term) || 
-               word.romaji.toLowerCase().includes(term) || 
-               word.de.toLowerCase().includes(term);
-    });
-
-    const learnedVocab = filteredVocab.filter(w => completedLessons.includes(w.lessonId));
-    const unlearnedVocab = filteredVocab.filter(w => !completedLessons.includes(w.lessonId));
-
-    learnedVocab.sort((a, b) => {
-        const indexA = completedLessons.indexOf(a.lessonId);
-        const indexB = completedLessons.indexOf(b.lessonId);
-        return indexB - indexA;
-    });
-
-    const hasResults = learnedVocab.length > 0 || unlearnedVocab.length > 0;
-
+    // Flatten logic requires content loaded, if dynamic loading used dictionary logic needs update to fetch all.
+    // For now simple placeholder if using full dynamic fetch, or we keep vocab in manifest?
+    // Better: Dictionary only searches locally cached/known lessons or we need a global vocab file.
     return (
-        <div className="space-y-6 pb-24 animate-fade-in flex flex-col h-full overflow-hidden">
-            <div className="bg-slate-800 p-4 rounded-3xl border border-slate-700 shrink-0">
-                <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-xl font-bold text-white">Wörterbuch</h2>
-                    <div className="text-slate-400 text-xs flex items-center gap-1">
-                        <Library size={14} />
-                        <span>{learnedVocab.length} / {allVocab.length}</span>
-                    </div>
-                </div>
-                <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
-                    <input 
-                        type="text" 
-                        placeholder="Suchen (Deutsch, Romaji...)" 
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-600 rounded-xl py-3 pl-10 pr-4 text-slate-200 focus:outline-none focus:border-rose-500 transition-colors"
-                    />
-                </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1 no-scrollbar">
-                
-                {!hasResults && (
-                    <div className="text-center py-10 text-slate-500">
-                        Keine Wörter gefunden.
-                    </div>
-                )}
-
-                {learnedVocab.map((word, idx) => (
-                    <div key={`learned-${word.romaji}-${idx}`} className="bg-slate-800/60 border border-green-900/20 p-3 rounded-xl flex items-center justify-between group hover:bg-slate-800 transition-colors">
-                        <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-green-500/10 text-green-500 flex items-center justify-center shrink-0 border border-green-500/20">
-                                <Check size={14} strokeWidth={3} />
-                            </div>
-                            <div>
-                                <div className="flex items-baseline gap-2 flex-wrap">
-                                    <span className="text-lg font-bold text-white">{word.jp}</span>
-                                    {word.kanji && word.kanji !== word.jp && (
-                                        <span className="text-sm text-rose-300 opacity-80">({word.kanji})</span>
-                                    )}
-                                    <span className="text-xs font-bold text-rose-400 uppercase tracking-wide">{word.romaji}</span>
-                                </div>
-                                <div className="text-slate-400 text-xs whitespace-normal">{word.de}</div>
-                            </div>
-                        </div>
-                        <button 
-                            onClick={() => speak(word.jp)}
-                            className="p-2 text-slate-600 hover:text-white hover:bg-slate-700 rounded-full transition-colors"
-                        >
-                            <Volume2 size={18} />
-                        </button>
-                    </div>
-                ))}
-
-                {unlearnedVocab.length > 0 && (
-                     <div className="pt-4">
-                        <div className="flex items-center gap-2 mb-3 px-1">
-                            <div className="h-px bg-slate-800 flex-1"></div>
-                            <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest">Noch zu lernen</span>
-                            <div className="h-px bg-slate-800 flex-1"></div>
-                        </div>
-                        
-                        <div className="space-y-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-80 transition-all duration-500">
-                            {unlearnedVocab.map((word, idx) => (
-                                <div key={`unlearned-${idx}`} className="bg-slate-900/50 border border-slate-800 p-3 rounded-xl flex items-center justify-between">
-                                    <div className="flex items-center gap-3 w-full">
-                                        <div className="w-8 h-8 rounded-lg bg-slate-800 text-slate-600 flex items-center justify-center shrink-0 border border-slate-700">
-                                            <Lock size={12} />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-baseline gap-2 flex-wrap">
-                                                <span className="text-lg font-bold text-slate-400">{word.jp}</span>
-                                                <span className="text-xs font-bold text-slate-600 uppercase tracking-wide">{word.romaji}</span>
-                                            </div>
-                                            <div className="text-slate-600 text-xs flex flex-wrap items-center gap-1">
-                                                <span>{word.de}</span>
-                                                <span className="w-1 h-1 rounded-full bg-slate-700 shrink-0"></span>
-                                                <span className="text-[10px] text-slate-700">{word.lessonTitle}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                     </div>
-                )}
-            </div>
+        <div className="flex flex-col h-full items-center justify-center text-slate-500 gap-4 p-6 text-center">
+            <Library size={48} className="text-slate-700" />
+            <p>Wörterbuch ist in dieser Version noch in Arbeit (benötigt globale Vokabel-Daten).</p>
         </div>
     );
   };
@@ -1630,6 +958,12 @@ export default function JapaneseApp() {
 
       {/* Main Content Area */}
       <main className="flex-1 relative overflow-hidden">
+        {loadingLesson && (
+           <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center animate-fade-in">
+             <Loader2 className="animate-spin text-rose-500 mb-2" size={48} />
+             <span className="text-rose-400 font-bold">Lade Lektion...</span>
+           </div>
+        )}
         <div className="absolute inset-0 max-w-md mx-auto h-full flex flex-col p-4">
            {currentLesson || isReviewingMistakes ? (
               kanjiSession ? renderKanjiPractice() : renderActiveLesson()
