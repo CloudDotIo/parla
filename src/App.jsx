@@ -6,6 +6,44 @@ import {
   Loader2, Grid3X3 
 } from 'lucide-react';
 
+// --- PERSISTENCE HOOK (Speichert Daten im Browser) ---
+// Dieser Hook funktioniert genau wie useState, aber speichert den Wert
+// automatisch im LocalStorage des Browsers.
+function useLocalStorage(key, initialValue) {
+  // 1. Beim Start: Versuche Daten aus dem Speicher zu lesen
+  const [storedValue, setStoredValue] = useState(() => {
+    if (typeof window === "undefined") {
+      return initialValue;
+    }
+    try {
+      const item = window.localStorage.getItem(key);
+      // Wenn Daten da sind, parse sie (JSON), sonst nimm den Startwert
+      return item ? JSON.parse(item) : initialValue;
+    } catch (error) {
+      console.log(error);
+      return initialValue;
+    }
+  });
+
+  // 2. Wenn sich der Wert ändert: Schreibe ihn in den Speicher
+  const setValue = (value) => {
+    try {
+      // Erlaube auch Funktionen als Update (wie bei useState)
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      
+      setStoredValue(valueToStore);
+      
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return [storedValue, setValue];
+}
+
 // --- KANA MASTER CHART (Statische Struktur für die Tabelle) ---
 const KANA_ROWS = [
   { row: 'vowel', label: 'Vokale', chars: [{r:'a', h:'あ', k:'ア'}, {r:'i', h:'い', k:'イ'}, {r:'u', h:'う', k:'ウ'}, {r:'e', h:'え', k:'エ'}, {r:'o', h:'お', k:'オ'}] },
@@ -129,9 +167,14 @@ export default function JapaneseApp() {
   const { manifest, loadLessonContent, loading: contentLoading, error: manifestError } = useCurriculum();
   
   const [activeTab, setActiveTab] = useState('home');
-  const [completedLessons, setCompletedLessons] = useState([]);
-  const [xp, setXP] = useState(1250);
-  const [streak, setStreak] = useState(3);
+  
+  // --- PERSISTENT STATE (Gespeichert im Browser) ---
+  const [completedLessons, setCompletedLessons] = useLocalStorage('jap_completed_lessons', []);
+  const [xp, setXP] = useLocalStorage('jap_xp', 0);
+  const [streak, setStreak] = useLocalStorage('jap_streak', 1);
+  const [mistakeStats, setMistakeStats] = useLocalStorage('jap_mistake_stats', {});
+  // -----------------------------------------------
+
   const [currentLesson, setCurrentLesson] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [loadingLesson, setLoadingLesson] = useState(false);
@@ -143,7 +186,7 @@ export default function JapaneseApp() {
 
   // MISTAKE SYSTEM STATE
   const [mistakes, setMistakes] = useState([]); 
-  const [mistakeStats, setMistakeStats] = useState({}); 
+  // mistakeStats ist jetzt oben bei useLocalStorage
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]); 
   const [showReviewIntro, setShowReviewIntro] = useState(false); 
@@ -201,7 +244,6 @@ export default function JapaneseApp() {
       }
       
       // States setzen (Duplikate bei Vokabeln entfernen)
-      // Wir nutzen eine Map mit 'jp' als Key, damit doppelte Einträge fliegen
       const uniqueVocab = Array.from(new Map(allVocab.map(item => [item.jp, item])).values());
       setDictionary(uniqueVocab);
       
