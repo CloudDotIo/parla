@@ -44,7 +44,7 @@ const useCurriculum = () => {
 
   // 2. Inhalte dynamisch laden
   const loadLessonContent = async (monthId, lessonId) => {
-    // Cache Check: Haben wir die Daten für diesen Monat schon?
+    // Cache Check
     if (activeMonthData && activeMonthData.monthId === monthId) {
       return activeMonthData.lessons[lessonId];
     }
@@ -70,7 +70,7 @@ const useCurriculum = () => {
   return { manifest, loadLessonContent, loading, error };
 };
 
-// --- Statische Kanji Daten (Bleiben im Code für Performance) ---
+// --- Statische Kanji Daten ---
 const KANJI_DECKS = [
   {
     id: 'n5_numbers',
@@ -178,14 +178,18 @@ export default function JapaneseApp() {
           const data = await res.json();
           
           if (data.lessons) {
-            Object.values(data.lessons).forEach(lesson => {
+            // Wir nutzen Object.entries um auch die Key-ID (z.B. "day_1") zu haben
+            Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
+              
               // 1. Vokabeln sammeln (für Dictionary)
               if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
-                allVocab = [...allVocab, ...lesson.vocabulary];
+                // WICHTIG: Wir hängen die lessonId an, um später zu prüfen ob gelernt
+                const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
+                allVocab = [...allVocab, ...vocabWithSource];
               }
 
               // 2. Kana sammeln (nur wenn Lektion abgeschlossen!)
-              if (completedLessons.includes(lesson.id) && lesson.characters) {
+              if (completedLessons.includes(lessonId) && lesson.characters) {
                  const chars = lesson.characters.map(c => c.jp); // Wir speichern das japanische Zeichen
                  newUnlockedKana = [...newUnlockedKana, ...chars];
               }
@@ -196,7 +200,8 @@ export default function JapaneseApp() {
         }
       }
       
-      // States setzen
+      // States setzen (Duplikate bei Vokabeln entfernen)
+      // Wir nutzen eine Map mit 'jp' als Key, damit doppelte Einträge fliegen
       const uniqueVocab = Array.from(new Map(allVocab.map(item => [item.jp, item])).values());
       setDictionary(uniqueVocab);
       
@@ -1034,7 +1039,7 @@ export default function JapaneseApp() {
                                     onClick={() => speak(charData.h)}
                                     className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden
                                         ${locked 
-                                            ? 'bg-slate-900 border-slate-800 opacity-40 cursor-not-allowed' 
+                                            ? 'bg-slate-900 border-slate-800 cursor-not-allowed' 
                                             : 'bg-slate-800 border-slate-600 hover:border-purple-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]'
                                         }
                                     `}
@@ -1067,7 +1072,7 @@ export default function JapaneseApp() {
                                     onClick={() => speak(charData.k)}
                                     className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden
                                         ${locked 
-                                            ? 'bg-slate-900 border-slate-800 opacity-40 cursor-not-allowed' 
+                                            ? 'bg-slate-900 border-slate-800 cursor-not-allowed' 
                                             : 'bg-slate-800 border-slate-600 hover:border-blue-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]'
                                         }
                                     `}
@@ -1090,7 +1095,7 @@ export default function JapaneseApp() {
   };
 
   const renderDictionary = () => {
-    // Filter-Logik für die Suche
+    // 1. Filtern
     const filteredDictionary = dictionary.filter(word => {
       const search = searchTerm.toLowerCase();
       return (
@@ -1099,6 +1104,19 @@ export default function JapaneseApp() {
         word.jp.includes(search) ||
         (word.kanji && word.kanji.includes(search))
       );
+    });
+
+    // 2. Sortieren: Gelernt > Ungelernt, dann Alphabetisch
+    const sortedDictionary = filteredDictionary.sort((a, b) => {
+        const aLearned = completedLessons.includes(a.lessonId);
+        const bLearned = completedLessons.includes(b.lessonId);
+
+        // Zuerst nach Status (Gelernt oben)
+        if (aLearned && !bLearned) return -1;
+        if (!aLearned && bLearned) return 1;
+
+        // Dann alphabetisch nach Romaji
+        return a.romaji.localeCompare(b.romaji);
     });
 
     return (
@@ -1131,36 +1149,62 @@ export default function JapaneseApp() {
                </div>
             )}
 
-            {!dictLoading && filteredDictionary.length === 0 && (
+            {!dictLoading && sortedDictionary.length === 0 && (
                 <div className="text-center py-20 text-slate-500">
                     <p>Keine Wörter gefunden.</p>
                 </div>
             )}
 
-            {filteredDictionary.map((word, idx) => {
+            {sortedDictionary.map((word, idx) => {
                 const displayChar = word.kanji || word.jp;
+                // Prüfen ob gelernt
+                const isLearned = completedLessons.includes(word.lessonId);
+
                 return (
-                    <div key={idx} className="bg-slate-800/50 border border-slate-700/50 p-4 rounded-2xl flex items-center justify-between group hover:bg-slate-800 transition-colors">
+                    <div key={idx} className={`border p-4 rounded-2xl flex items-center justify-between group transition-colors
+                        ${isLearned 
+                            ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800' 
+                            : 'bg-slate-900/30 border-slate-800 opacity-60' // Style für ungelernte Wörter
+                        }
+                    `}>
                         <div className="flex items-center gap-4">
                             {/* Zeichen (Dynamische Größe) */}
-                            <div className={`w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center font-bold text-white border border-slate-700 shadow-sm shrink-0
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold border shadow-sm shrink-0
                                 ${displayChar.length > 2 ? 'text-xs break-all leading-tight p-1' : 'text-xl'}
+                                ${isLearned 
+                                    ? 'bg-slate-900 text-white border-slate-700' 
+                                    : 'bg-slate-900/50 text-slate-600 border-slate-800'
+                                }
                             `}>
                                 {displayChar}
                             </div>
                             
                             <div>
                                 <div className="flex items-baseline gap-2">
-                                    <span className="font-bold text-lg text-emerald-400">{word.romaji}</span>
-                                    {word.kanji && <span className="text-xs text-slate-500 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">{word.jp}</span>}
+                                    <span className={`font-bold text-lg ${isLearned ? 'text-emerald-400' : 'text-slate-500'}`}>
+                                        {word.romaji}
+                                    </span>
+                                    {word.kanji && (
+                                        <span className={`text-xs px-1.5 py-0.5 rounded border 
+                                            ${isLearned ? 'bg-slate-900 text-slate-500 border-slate-800' : 'bg-transparent text-slate-700 border-slate-800'}
+                                        `}>
+                                            {word.jp}
+                                        </span>
+                                    )}
                                 </div>
                                 <p className="text-slate-300 font-medium">{word.de}</p>
                             </div>
                         </div>
 
+                        {/* Audio Button */}
                         <button 
                             onClick={() => speak(word.jp)}
-                            className="p-3 rounded-full bg-slate-900 text-slate-500 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all active:scale-95"
+                            className={`p-3 rounded-full transition-all active:scale-95
+                                ${isLearned 
+                                    ? 'bg-slate-900 text-slate-500 hover:text-emerald-400 hover:bg-emerald-500/10' 
+                                    : 'bg-slate-900/50 text-slate-700 hover:text-slate-500'
+                                }
+                            `}
                         >
                             <Volume2 size={20} />
                         </button>
@@ -1170,7 +1214,7 @@ export default function JapaneseApp() {
             
             {!dictLoading && (
               <div className="text-center text-xs text-slate-600 mt-8 mb-4">
-                  {dictionary.length} Wörter in der Datenbank
+                  {dictionary.length} Wörter in der Datenbank ({sortedDictionary.filter(w => completedLessons.includes(w.lessonId)).length} gelernt)
               </div>
             )}
         </div>
