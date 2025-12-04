@@ -1,5 +1,25 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, Loader2 } from 'lucide-react';
+import { 
+  BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, 
+  RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, 
+  Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, 
+  Loader2, Grid3X3 
+} from 'lucide-react';
+
+// --- KANA MASTER CHART (Statische Struktur für die Tabelle) ---
+const KANA_ROWS = [
+  { row: 'vowel', label: 'Vokale', chars: [{r:'a', h:'あ', k:'ア'}, {r:'i', h:'い', k:'イ'}, {r:'u', h:'う', k:'ウ'}, {r:'e', h:'え', k:'エ'}, {r:'o', h:'お', k:'オ'}] },
+  { row: 'k', label: 'K-Reihe', chars: [{r:'ka', h:'か', k:'カ'}, {r:'ki', h:'き', k:'キ'}, {r:'ku', h:'く', k:'ク'}, {r:'ke', h:'け', k:'ケ'}, {r:'ko', h:'こ', k:'コ'}] },
+  { row: 's', label: 'S-Reihe', chars: [{r:'sa', h:'さ', k:'サ'}, {r:'shi', h:'し', k:'シ'}, {r:'su', h:'す', k:'ス'}, {r:'se', h:'せ', k:'セ'}, {r:'so', h:'そ', k:'ソ'}] },
+  { row: 't', label: 'T-Reihe', chars: [{r:'ta', h:'た', k:'タ'}, {r:'chi', h:'ち', k:'チ'}, {r:'tsu', h:'つ', k:'ツ'}, {r:'te', h:'て', k:'テ'}, {r:'to', h:'と', k:'ト'}] },
+  { row: 'n', label: 'N-Reihe', chars: [{r:'na', h:'な', k:'ナ'}, {r:'ni', h:'に', k:'ニ'}, {r:'nu', h:'ぬ', k:'ヌ'}, {r:'ne', h:'ね', k:'ネ'}, {r:'no', h:'の', k:'ノ'}] },
+  { row: 'h', label: 'H-Reihe', chars: [{r:'ha', h:'は', k:'ハ'}, {r:'hi', h:'ひ', k:'ヒ'}, {r:'fu', h:'ふ', k:'フ'}, {r:'he', h:'へ', k:'ヘ'}, {r:'ho', h:'ほ', k:'ホ'}] },
+  { row: 'm', label: 'M-Reihe', chars: [{r:'ma', h:'ま', k:'マ'}, {r:'mi', h:'み', k:'ミ'}, {r:'mu', h:'む', k:'ム'}, {r:'me', h:'め', k:'メ'}, {r:'mo', h:'も', k:'モ'}] },
+  { row: 'y', label: 'Y-Reihe', chars: [{r:'ya', h:'や', k:'ヤ'}, null, {r:'yu', h:'ゆ', k:'ユ'}, null, {r:'yo', h:'よ', k:'ヨ'}] },
+  { row: 'r', label: 'R-Reihe', chars: [{r:'ra', h:'ら', k:'ラ'}, {r:'ri', h:'り', k:'リ'}, {r:'ru', h:'る', k:'ル'}, {r:'re', h:'れ', k:'レ'}, {r:'ro', h:'ろ', k:'ロ'}] },
+  { row: 'w', label: 'W-Reihe', chars: [{r:'wa', h:'わ', k:'ワ'}, null, null, null, {r:'wo', h:'を', k:'ヲ'}] },
+  { row: 'n', label: 'N', chars: [{r:'n', h:'ん', k:'ン'}, null, null, null, null] },
+];
 
 // --- Hook für Daten-Management (Fetch Logik) ---
 const useCurriculum = () => {
@@ -116,6 +136,11 @@ export default function JapaneseApp() {
   const [searchTerm, setSearchTerm] = useState('');
   const [loadingLesson, setLoadingLesson] = useState(false);
   
+  // Data Loading States
+  const [dictionary, setDictionary] = useState([]); 
+  const [dictLoading, setDictLoading] = useState(false); 
+  const [unlockedKana, setUnlockedKana] = useState([]);
+
   // MISTAKE SYSTEM STATE
   const [mistakes, setMistakes] = useState([]); 
   const [mistakeStats, setMistakeStats] = useState({}); 
@@ -133,6 +158,56 @@ export default function JapaneseApp() {
   const [kanjiSession, setKanjiSession] = useState(null); 
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
+
+  // --- DATEN LADE-LOGIK (Wörterbuch & Kana) ---
+  useEffect(() => {
+    const fetchData = async () => {
+      // Wir laden Daten, wenn wir im Dictionary ODER im Kana Tab sind
+      if ((activeTab !== 'dictionary' && activeTab !== 'kana_table') || !manifest) return;
+      
+      // Kleiner Check um nicht ständig neu zu laden, wenn schon Daten da sind
+      if (dictionary.length > 0 && unlockedKana.length > 0) return;
+
+      setDictLoading(true);
+      let allVocab = [];
+      let newUnlockedKana = [];
+      
+      for (const month of manifest.months) {
+        try {
+          const res = await fetch(month.contentFile || `/data/${month.id}.json`);
+          const data = await res.json();
+          
+          if (data.lessons) {
+            Object.values(data.lessons).forEach(lesson => {
+              // 1. Vokabeln sammeln (für Dictionary)
+              if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
+                allVocab = [...allVocab, ...lesson.vocabulary];
+              }
+
+              // 2. Kana sammeln (nur wenn Lektion abgeschlossen!)
+              if (completedLessons.includes(lesson.id) && lesson.characters) {
+                 const chars = lesson.characters.map(c => c.jp); // Wir speichern das japanische Zeichen
+                 newUnlockedKana = [...newUnlockedKana, ...chars];
+              }
+            });
+          }
+        } catch (err) {
+          console.error("Fehler beim Laden:", err);
+        }
+      }
+      
+      // States setzen
+      const uniqueVocab = Array.from(new Map(allVocab.map(item => [item.jp, item])).values());
+      setDictionary(uniqueVocab);
+      
+      // Kana deduplizieren
+      setUnlockedKana([...new Set(newUnlockedKana)]);
+      
+      setDictLoading(false);
+    };
+
+    fetchData();
+  }, [activeTab, manifest, completedLessons]);
 
   // --- MISTAKE LOGIC ---
   const addMistake = (type, data) => {
@@ -927,15 +1002,179 @@ export default function JapaneseApp() {
     );
   };
 
-  const renderDictionary = () => {
-    // Flatten logic requires content loaded, if dynamic loading used dictionary logic needs update to fetch all.
-    // For now simple placeholder if using full dynamic fetch, or we keep vocab in manifest?
-    // Better: Dictionary only searches locally cached/known lessons or we need a global vocab file.
+  const renderKanaReference = () => {
+    // Helper zum Checken, ob ein Zeichen bekannt ist
+    const isUnlocked = (char) => unlockedKana.includes(char);
+
     return (
-        <div className="flex flex-col h-full items-center justify-center text-slate-500 gap-4 p-6 text-center">
-            <Library size={48} className="text-slate-700" />
-            <p>Wörterbuch ist in dieser Version noch in Arbeit (benötigt globale Vokabel-Daten).</p>
+      <div className="flex flex-col h-full animate-fade-in pb-24 bg-slate-950">
+        <div className="p-6 bg-slate-900 border-b border-slate-800 sticky top-0 z-10 shadow-md">
+            <h2 className="text-2xl font-bold text-white mb-1 flex items-center gap-3">
+              <Grid3X3 className="text-purple-400" /> 
+              Kana Tabelle
+            </h2>
+            <p className="text-sm text-slate-400">Deine Sammlung. Klicke für Audio.</p>
         </div>
+
+        <div className="flex-1 overflow-y-auto p-4 no-scrollbar">
+           {/* HIRAGANA SECTION */}
+           <div className="mb-8">
+             <h3 className="text-purple-400 font-bold uppercase tracking-widest text-xs mb-4 border-b border-purple-500/20 pb-2">Hiragana</h3>
+             <div className="grid grid-cols-5 gap-2">
+                {KANA_ROWS.map((rowData, i) => (
+                    <React.Fragment key={i}>
+                        {rowData.chars.map((charData, j) => {
+                            if (!charData) return <div key={`${i}-${j}`} className="aspect-square"></div>; // Leeres Feld
+                            const locked = !isUnlocked(charData.h);
+                            
+                            return (
+                                <button
+                                    key={charData.h}
+                                    disabled={locked}
+                                    onClick={() => speak(charData.h)}
+                                    className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden
+                                        ${locked 
+                                            ? 'bg-slate-900 border-slate-800 opacity-40 cursor-not-allowed' 
+                                            : 'bg-slate-800 border-slate-600 hover:border-purple-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]'
+                                        }
+                                    `}
+                                >
+                                    <span className={`text-xl font-bold mb-1 ${locked ? 'text-slate-600' : 'text-white'}`}>{charData.h}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-500">{charData.r}</span>
+                                    {!locked && <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-purple-500 rounded-full"></div>}
+                                </button>
+                            );
+                        })}
+                    </React.Fragment>
+                ))}
+             </div>
+           </div>
+
+           {/* KATAKANA SECTION */}
+           <div>
+             <h3 className="text-blue-400 font-bold uppercase tracking-widest text-xs mb-4 border-b border-blue-500/20 pb-2">Katakana</h3>
+             <div className="grid grid-cols-5 gap-2">
+                {KANA_ROWS.map((rowData, i) => (
+                    <React.Fragment key={i}>
+                        {rowData.chars.map((charData, j) => {
+                            if (!charData) return <div key={`k-${i}-${j}`} className="aspect-square"></div>;
+                            const locked = !isUnlocked(charData.k);
+                            
+                            return (
+                                <button
+                                    key={charData.k}
+                                    disabled={locked}
+                                    onClick={() => speak(charData.k)}
+                                    className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden
+                                        ${locked 
+                                            ? 'bg-slate-900 border-slate-800 opacity-40 cursor-not-allowed' 
+                                            : 'bg-slate-800 border-slate-600 hover:border-blue-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+                                        }
+                                    `}
+                                >
+                                    <span className={`text-xl font-bold mb-1 ${locked ? 'text-slate-600' : 'text-white'}`}>{charData.k}</span>
+                                    <span className="text-[10px] uppercase font-bold text-slate-500">{charData.r}</span>
+                                    {!locked && <div className="absolute top-1 right-1 w-1.5 h-1.5 bg-blue-500 rounded-full"></div>}
+                                </button>
+                            );
+                        })}
+                    </React.Fragment>
+                ))}
+             </div>
+           </div>
+           
+           <div className="h-8"></div> {/* Spacer bottom */}
+        </div>
+      </div>
+    );
+  };
+
+  const renderDictionary = () => {
+    // Filter-Logik für die Suche
+    const filteredDictionary = dictionary.filter(word => {
+      const search = searchTerm.toLowerCase();
+      return (
+        word.romaji.toLowerCase().includes(search) ||
+        word.de.toLowerCase().includes(search) ||
+        word.jp.includes(search) ||
+        (word.kanji && word.kanji.includes(search))
+      );
+    });
+
+    return (
+      <div className="flex flex-col h-full animate-fade-in pb-24">
+        {/* Header mit Suchfeld */}
+        <div className="p-6 bg-slate-900 border-b border-slate-800 sticky top-0 z-10">
+            <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+              <Library className="text-emerald-400" /> 
+              Wörterbuch
+            </h2>
+            <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={20} />
+                <input 
+                  type="text" 
+                  placeholder="Suche (Deutsch, Japanisch, Romaji)..." 
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full bg-slate-800 text-white pl-12 pr-4 py-4 rounded-2xl border border-slate-700 focus:border-emerald-500 focus:outline-none transition-all placeholder:text-slate-600 font-medium"
+                />
+            </div>
+        </div>
+
+        {/* Liste der Wörter */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
+            
+            {dictLoading && (
+               <div className="flex flex-col items-center justify-center py-20 text-slate-500">
+                  <Loader2 className="animate-spin mb-4 text-emerald-500" size={32} />
+                  <p>Sammle Wörter aus allen Lektionen...</p>
+               </div>
+            )}
+
+            {!dictLoading && filteredDictionary.length === 0 && (
+                <div className="text-center py-20 text-slate-500">
+                    <p>Keine Wörter gefunden.</p>
+                </div>
+            )}
+
+            {filteredDictionary.map((word, idx) => {
+                const displayChar = word.kanji || word.jp;
+                return (
+                    <div key={idx} className="bg-slate-800/50 border border-slate-700/50 p-4 rounded-2xl flex items-center justify-between group hover:bg-slate-800 transition-colors">
+                        <div className="flex items-center gap-4">
+                            {/* Zeichen (Dynamische Größe) */}
+                            <div className={`w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center font-bold text-white border border-slate-700 shadow-sm shrink-0
+                                ${displayChar.length > 2 ? 'text-xs break-all leading-tight p-1' : 'text-xl'}
+                            `}>
+                                {displayChar}
+                            </div>
+                            
+                            <div>
+                                <div className="flex items-baseline gap-2">
+                                    <span className="font-bold text-lg text-emerald-400">{word.romaji}</span>
+                                    {word.kanji && <span className="text-xs text-slate-500 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">{word.jp}</span>}
+                                </div>
+                                <p className="text-slate-300 font-medium">{word.de}</p>
+                            </div>
+                        </div>
+
+                        <button 
+                            onClick={() => speak(word.jp)}
+                            className="p-3 rounded-full bg-slate-900 text-slate-500 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all active:scale-95"
+                        >
+                            <Volume2 size={20} />
+                        </button>
+                    </div>
+                )
+            })}
+            
+            {!dictLoading && (
+              <div className="text-center text-xs text-slate-600 mt-8 mb-4">
+                  {dictionary.length} Wörter in der Datenbank
+              </div>
+            )}
+        </div>
+      </div>
     );
   };
 
@@ -970,6 +1209,7 @@ export default function JapaneseApp() {
            ) : (
               // TAB NAVIGATION CONTENT
               activeTab === 'home' ? renderHome() :
+              activeTab === 'kana_table' ? renderKanaReference() :
               activeTab === 'kanji' ? renderKanjiPractice() :
               activeTab === 'dictionary' ? renderDictionary() :
               <div className="flex items-center justify-center h-full text-slate-500">Coming Soon</div>
@@ -980,9 +1220,10 @@ export default function JapaneseApp() {
       {/* Bottom Navigation */}
       {!currentLesson && !kanjiSession && !isReviewingMistakes && (
         <nav className="shrink-0 border-t border-slate-800 bg-slate-900/80 backdrop-blur-xl p-2 pb-6 z-50">
-          <div className="max-w-md mx-auto grid grid-cols-4 gap-1">
+          <div className="max-w-md mx-auto grid grid-cols-5 gap-1">
             {[
               { id: 'home', icon: Home, label: 'Lernen' },
+              { id: 'kana_table', icon: Grid3X3, label: 'Kana' },
               { id: 'kanji', icon: Stamp, label: 'Kanji' },
               { id: 'dictionary', icon: Library, label: 'Lexikon' },
               { id: 'profile', icon: Trophy, label: 'Profil' },
