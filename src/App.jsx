@@ -3,21 +3,17 @@ import {
   BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, 
   RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, 
   Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, 
-  Loader2, Grid3X3 
+  Loader2, Grid3X3, Settings, BarChart3, RotateCcw
 } from 'lucide-react';
 
 // --- PERSISTENCE HOOK (Speichert Daten im Browser) ---
-// Dieser Hook funktioniert genau wie useState, aber speichert den Wert
-// automatisch im LocalStorage des Browsers.
 function useLocalStorage(key, initialValue) {
-  // 1. Beim Start: Versuche Daten aus dem Speicher zu lesen
   const [storedValue, setStoredValue] = useState(() => {
     if (typeof window === "undefined") {
       return initialValue;
     }
     try {
       const item = window.localStorage.getItem(key);
-      // Wenn Daten da sind, parse sie (JSON), sonst nimm den Startwert
       return item ? JSON.parse(item) : initialValue;
     } catch (error) {
       console.log(error);
@@ -25,14 +21,10 @@ function useLocalStorage(key, initialValue) {
     }
   });
 
-  // 2. Wenn sich der Wert ändert: Schreibe ihn in den Speicher
   const setValue = (value) => {
     try {
-      // Erlaube auch Funktionen als Update (wie bei useState)
       const valueToStore = value instanceof Function ? value(storedValue) : value;
-      
       setStoredValue(valueToStore);
-      
       if (typeof window !== "undefined") {
         window.localStorage.setItem(key, JSON.stringify(valueToStore));
       }
@@ -44,7 +36,7 @@ function useLocalStorage(key, initialValue) {
   return [storedValue, setValue];
 }
 
-// --- KANA MASTER CHART (Statische Struktur für die Tabelle) ---
+// --- KANA MASTER CHART ---
 const KANA_ROWS = [
   { row: 'vowel', label: 'Vokale', chars: [{r:'a', h:'あ', k:'ア'}, {r:'i', h:'い', k:'イ'}, {r:'u', h:'う', k:'ウ'}, {r:'e', h:'え', k:'エ'}, {r:'o', h:'お', k:'オ'}] },
   { row: 'k', label: 'K-Reihe', chars: [{r:'ka', h:'か', k:'カ'}, {r:'ki', h:'き', k:'キ'}, {r:'ku', h:'く', k:'ク'}, {r:'ke', h:'け', k:'ケ'}, {r:'ko', h:'こ', k:'コ'}] },
@@ -59,14 +51,13 @@ const KANA_ROWS = [
   { row: 'n', label: 'N', chars: [{r:'n', h:'ん', k:'ン'}, null, null, null, null] },
 ];
 
-// --- Hook für Daten-Management (Fetch Logik) ---
+// --- Hook: Curriculum (Lektionen) ---
 const useCurriculum = () => {
   const [manifest, setManifest] = useState(null);
   const [activeMonthData, setActiveMonthData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // 1. Manifest laden beim Start
   useEffect(() => {
     fetch('/data/curriculum_manifest.json')
       .then(res => {
@@ -80,23 +71,17 @@ const useCurriculum = () => {
       });
   }, []);
 
-  // 2. Inhalte dynamisch laden
   const loadLessonContent = async (monthId, lessonId) => {
-    // Cache Check
     if (activeMonthData && activeMonthData.monthId === monthId) {
       return activeMonthData.lessons[lessonId];
     }
-
     setLoading(true);
     try {
       const response = await fetch(`/data/${monthId}.json`);
       if (!response.ok) throw new Error(`Daten für ${monthId} nicht gefunden`);
-      
       const data = await response.json();
-      
-      setActiveMonthData(data); // Im State cachen
+      setActiveMonthData(data);
       setLoading(false);
-      
       return data.lessons[lessonId];
     } catch (error) {
       console.error("Ladefehler:", error);
@@ -108,50 +93,44 @@ const useCurriculum = () => {
   return { manifest, loadLessonContent, loading, error };
 };
 
-// --- Statische Kanji Daten ---
-const KANJI_DECKS = [
-  {
-    id: 'n5_numbers',
-    title: 'JLPT N5: Zahlen',
-    description: 'Eins bis Zehn & Hundert. Absolut essenziell.',
-    cards: [
-      { id: 'k_1', kanji: '一', onyomi: 'イチ (ichi)', kunyomi: 'ひと (hito)', meaning: 'Eins', examples: '一つ (Hitotsu - 1 Ding)' },
-      { id: 'k_2', kanji: '二', onyomi: 'ニ (ni)', kunyomi: 'ふた (futa)', meaning: 'Zwei', examples: '二月 (Nigatsu - Februar)' },
-      { id: 'k_3', kanji: '三', onyomi: 'サン (san)', kunyomi: 'みっ (mi)', meaning: 'Drei', examples: '三日 (Mikka - 3. Tag)' },
-      { id: 'k_4', kanji: '四', onyomi: 'シ (shi)', kunyomi: 'よん (yon)', meaning: 'Vier', examples: '四年 (Yonen - 4 Jahre)' },
-      { id: 'k_5', kanji: '五', onyomi: 'ゴ (go)', kunyomi: 'いつ (itsu)', meaning: 'Fünf', examples: '五円 (Goen - 5 Yen)' },
-      { id: 'k_6', kanji: '六', onyomi: 'ロク (roku)', kunyomi: 'むっ (mu)', meaning: 'Sechs', examples: '六本 (Roppon - 6 Stifte)' },
-      { id: 'k_7', kanji: '七', onyomi: 'シチ (shichi)', kunyomi: 'なな (nana)', meaning: 'Sieben', examples: '七月 (Shichigatsu - Juli)' },
-      { id: 'k_8', kanji: '八', onyomi: 'ハチ (hachi)', kunyomi: 'やっ (ya)', meaning: 'Acht', examples: '八百屋 (Yaoya - Gemüseladen)' },
-      { id: 'k_9', kanji: '九', onyomi: 'キュウ (kyuu)', kunyomi: 'ここの (kokono)', meaning: 'Neun', examples: '九時 (Kuji - 9 Uhr)' },
-      { id: 'k_10', kanji: '十', onyomi: 'ジュウ (juu)', kunyomi: 'とお (too)', meaning: 'Zehn', examples: '十分 (Juppun - 10 Min)' },
-    ]
-  },
-  {
-    id: 'n5_time',
-    title: 'JLPT N5: Zeit',
-    description: 'Tag, Monat, Jahr, Zeitspanne.',
-    cards: [
-      { id: 'k_day', kanji: '日', onyomi: 'ニチ (nichi)', kunyomi: 'ひ (hi)', meaning: 'Tag / Sonne', examples: '日曜日 (Nichiyoubi - Sonntag)' },
-      { id: 'k_month', kanji: '月', onyomi: 'ガツ (gatsu)', kunyomi: 'つき (tsuki)', meaning: 'Monat / Mond', examples: '一月 (Ichigatsu - Januar)' },
-      { id: 'k_year', kanji: '年', onyomi: 'ネン (nen)', kunyomi: 'とし (toshi)', meaning: 'Jahr', examples: '去年 (Kyonen - Letztes Jahr)' },
-      { id: 'k_time', kanji: '時', onyomi: 'ジ (ji)', kunyomi: 'とき (toki)', meaning: 'Zeit / Uhr', examples: '時間 (Jikan - Zeitspanne)' },
-      { id: 'k_min', kanji: '分', onyomi: 'フン (fun)', kunyomi: 'わ (wa)', meaning: 'Minute / Teil', examples: '半分 (Hanbun - Hälfte)' },
-    ]
-  },
-  {
-    id: 'n5_nature',
-    title: 'JLPT N5: Natur',
-    description: 'Elemente: Feuer, Wasser, Baum, Berg.',
-    cards: [
-      { id: 'k_tree', kanji: '木', onyomi: 'モク (moku)', kunyomi: 'き (ki)', meaning: 'Baum / Holz', examples: '木曜日 (Mokuyoubi - Donnerstag)' },
-      { id: 'k_mtn', kanji: '山', onyomi: 'サン (san)', kunyomi: 'やま (yama)', meaning: 'Berg', examples: '富士山 (Fujisan - Mt. Fuji)' },
-      { id: 'k_river', kanji: '川', onyomi: 'セン (sen)', kunyomi: 'かわ (kawa)', meaning: 'Fluss', examples: '川口 (Kawaguchi - Ortsname)' },
-      { id: 'k_rice', kanji: '田', onyomi: 'デン (den)', kunyomi: 'た (ta)', meaning: 'Reisfeld', examples: '田中 (Tanaka - Name)' },
-      { id: 'k_person', kanji: '人', onyomi: 'ジン (jin)', kunyomi: 'ひと (hito)', meaning: 'Mensch', examples: '日本人 (Nihonjin - Japaner)' },
-    ]
-  }
-];
+// --- Hook: Kanji Decks (Dynamisch laden) ---
+const useKanji = () => {
+  const [decks, setDecks] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  // 1. Liste der Decks laden
+  useEffect(() => {
+    fetch('/data/kanji_manifest.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Kanji Manifest nicht gefunden');
+        return res.json();
+      })
+      .then(data => setDecks(data))
+      .catch(err => {
+        console.error("Fehler:", err);
+        setError(err.message);
+      });
+  }, []);
+
+  // 2. Einzelnes Deck laden
+  const loadDeckContent = async (filename) => {
+    setLoading(true);
+    try {
+      const res = await fetch(filename);
+      if (!res.ok) throw new Error('Deck Datei nicht gefunden');
+      const data = await res.json();
+      setLoading(false);
+      return data.cards;
+    } catch (err) {
+      console.error("Deck Ladefehler:", err);
+      setLoading(false);
+      return null;
+    }
+  };
+
+  return { decks, loadDeckContent, loading, error };
+};
 
 const speak = (text) => {
   if (!window.speechSynthesis) return;
@@ -164,28 +143,30 @@ const speak = (text) => {
 // --- Main App ---
 
 export default function JapaneseApp() {
+  // Hooks initialisieren
   const { manifest, loadLessonContent, loading: contentLoading, error: manifestError } = useCurriculum();
+  const { decks: kanjiDecks, loadDeckContent, loading: kanjiLoading } = useKanji();
+  
   const [activeTab, setActiveTab] = useState('home');
   
-  // --- PERSISTENT STATE (Gespeichert im Browser) ---
+  // --- PERSISTENT STATE ---
   const [completedLessons, setCompletedLessons] = useLocalStorage('jap_completed_lessons', []);
   const [xp, setXP] = useLocalStorage('jap_xp', 0);
   const [streak, setStreak] = useLocalStorage('jap_streak', 1);
   const [mistakeStats, setMistakeStats] = useLocalStorage('jap_mistake_stats', {});
-  // -----------------------------------------------
+  // -------------------------
 
   const [currentLesson, setCurrentLesson] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [loadingLesson, setLoadingLesson] = useState(false);
 
-  // Data Loading States
+  // Data Loading States (Dictionary & Kana)
   const [dictionary, setDictionary] = useState([]); 
   const [dictLoading, setDictLoading] = useState(false); 
   const [unlockedKana, setUnlockedKana] = useState([]);
 
   // MISTAKE SYSTEM STATE
   const [mistakes, setMistakes] = useState([]);
-  // mistakeStats ist jetzt oben bei useLocalStorage
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]);
   const [showReviewIntro, setShowReviewIntro] = useState(false); 
@@ -206,8 +187,6 @@ export default function JapaneseApp() {
     const fetchData = async () => {
       // Wir laden Daten, wenn wir im Dictionary ODER im Kana Tab sind
       if ((activeTab !== 'dictionary' && activeTab !== 'kana_table') || !manifest) return;
-      
-      // Kleiner Check um nicht ständig neu zu laden, wenn schon Daten da sind
       if (dictionary.length > 0 && unlockedKana.length > 0) return;
 
       setDictLoading(true);
@@ -220,20 +199,15 @@ export default function JapaneseApp() {
           const data = await res.json();
           
           if (data.lessons) {
-            // Wir nutzen Object.entries um auch die Key-ID (z.B. "day_1") zu haben
             Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
-              
-              // 1. Vokabeln sammeln (für Dictionary)
+              // 1. Vokabeln sammeln
               if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
-                 // WICHTIG: Wir hängen die lessonId an, um später zu prüfen ob gelernt
                 const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
                 allVocab = [...allVocab, ...vocabWithSource];
               }
-
-              // 2. Kana sammeln (nur wenn Lektion abgeschlossen!)
+              // 2. Kana sammeln
               if (completedLessons.includes(lessonId) && lesson.characters) {
                  const chars = lesson.characters.map(c => c.jp);
-                 // Wir speichern das japanische Zeichen
                  newUnlockedKana = [...newUnlockedKana, ...chars];
               }
             });
@@ -243,13 +217,9 @@ export default function JapaneseApp() {
         }
       }
       
-      // States setzen (Duplikate bei Vokabeln entfernen)
       const uniqueVocab = Array.from(new Map(allVocab.map(item => [item.jp, item])).values());
       setDictionary(uniqueVocab);
-      
-      // Kana deduplizieren
       setUnlockedKana([...new Set(newUnlockedKana)]);
-      
       setDictLoading(false);
     };
 
@@ -286,8 +256,19 @@ export default function JapaneseApp() {
       setIsFlipped(false);
   };
 
+  // --- ACCOUNT RESET ---
+  const handleResetProgress = () => {
+      if (window.confirm("Bist du sicher? Dein gesamter Fortschritt (XP, Lektionen, Fehler) wird unwiderruflich gelöscht.")) {
+          setCompletedLessons([]);
+          setXP(0);
+          setStreak(1);
+          setMistakeStats({});
+          setMistakes([]);
+          alert("Alles auf Anfang! Viel Erfolg beim Neustart.");
+      }
+  };
+
   // --- Logic ---
-  
   const currentTask = useMemo(() => {
     if (!currentLesson && !isReviewingMistakes) return null;
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
@@ -306,16 +287,14 @@ export default function JapaneseApp() {
 
   const startLesson = async (monthId, lessonMeta) => {
     setLoadingLesson(true);
-    // Daten via Fetch laden
     const lessonData = await loadLessonContent(monthId, lessonMeta.id);
     setLoadingLesson(false);
 
     if (!lessonData) {
-        alert("Fehler beim Laden der Lektion. Stelle sicher, dass die JSON-Dateien im public/data Ordner sind.");
+        alert("Fehler beim Laden der Lektion.");
         return;
     }
 
-    // Merge metadata with content
     const fullLesson = { ...lessonMeta, ...lessonData };
 
     // Smart Shuffle logic
@@ -342,7 +321,6 @@ export default function JapaneseApp() {
       return result;
     };
 
-    // Process content
     let processedContent = [];
     let practiceBlock = [];
 
@@ -384,20 +362,16 @@ export default function JapaneseApp() {
   };
 
   const completeLesson = () => {
-    // Nur speichern, wenn wir in einer normalen Lektion sind (currentLesson existiert)
     if (currentLesson && !completedLessons.includes(currentLesson.id)) {
       setCompletedLessons([...completedLessons, currentLesson.id]);
       setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
     }
-    
-    // Alles zurücksetzen
     exitLesson();
   };
 
   const handleKanaChoice = (choice) => {
     if (!currentTask) return;
     const correct = choice === currentTask.romaji;
-
     if (correct) {
       setFeedback('correct');
       speak(currentTask.char);
@@ -424,7 +398,6 @@ export default function JapaneseApp() {
   const checkSentence = () => {
     if (!currentTask) return;
     const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(currentTask.solution);
-
     if (isCorrect) {
       setFeedback('correct');
       speak(currentTask.japanese);
@@ -437,7 +410,6 @@ export default function JapaneseApp() {
 
   const nextTask = () => {
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
-
     if (lessonIndex < sourceArray.length - 1) {
       setLessonIndex(lessonIndex + 1);
       setUserAnswer([]);
@@ -456,16 +428,19 @@ export default function JapaneseApp() {
     }
   };
 
-  const startKanjiSession = (deck) => {
-      const shuffledQueue = [...deck.cards].sort(() => 0.5 - Math.random());
-      setKanjiSession({ deckId: deck.id, title: deck.title, queue: shuffledQueue });
-      setCurrentKanjiIndex(0);
-      setIsKanjiFlipped(false);
+  // --- KANJI LOGIC ---
+  const startKanjiSession = async (deckMeta) => {
+      const cards = await loadDeckContent(deckMeta.file);
+      if (cards) {
+          const shuffledQueue = [...cards].sort(() => 0.5 - Math.random());
+          setKanjiSession({ deckId: deckMeta.id, title: deckMeta.title, queue: shuffledQueue });
+          setCurrentKanjiIndex(0);
+          setIsKanjiFlipped(false);
+      }
   };
 
   const handleKanjiResponse = (difficulty) => {
       setIsKanjiFlipped(false);
-
       setTimeout(() => {
           const currentCard = kanjiSession.queue[currentKanjiIndex];
           let newQueue = [...kanjiSession.queue];
@@ -649,7 +624,6 @@ export default function JapaneseApp() {
                             ))}
                         </div>
                         
-                        {/* NEW: Show characters if this lesson introduces them */}
                         {currentLesson.characters && currentLesson.characters.length > 0 && (
                             <div className="mt-8">
                                 <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Neue Zeichen</h3>
@@ -955,20 +929,25 @@ export default function JapaneseApp() {
              </div>
           </div>
 
+          {/* DECK LISTE (Dynamisch) */}
           <div className="space-y-3">
-            {KANJI_DECKS.map((deck) => (
+            {kanjiDecks.map((deck) => (
               <button 
                 key={deck.id}
                 onClick={() => startKanjiSession(deck)}
-                className="w-full bg-slate-800 p-5 rounded-2xl border border-slate-700 text-left hover:bg-slate-750 hover:border-blue-500/50 transition-all group shadow-sm active:scale-[0.98]"
+                disabled={kanjiLoading}
+                className="w-full bg-slate-800 p-5 rounded-2xl border border-slate-700 text-left hover:bg-slate-750 hover:border-blue-500/50 transition-all group shadow-sm active:scale-[0.98] relative"
               >
+                {kanjiLoading && <div className="absolute top-2 right-2"><Loader2 className="animate-spin text-slate-500" size={16}/></div>}
+                
                 <div className="flex justify-between items-center mb-2">
                   <h3 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors">{deck.title}</h3>
-                  <div className="bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-slate-400">{deck.cards.length} Karten</div>
+                  <div className="bg-slate-900 px-3 py-1 rounded-full text-xs font-bold text-slate-400">{deck.cardCount} Karten</div>
                 </div>
                 <p className="text-sm text-slate-400">{deck.description}</p>
               </button>
             ))}
+            {kanjiDecks.length === 0 && <div className="text-center text-slate-500 py-10">Lade Decks...</div>}
           </div>
         </div>
       );
@@ -1274,6 +1253,139 @@ export default function JapaneseApp() {
     );
   };
 
+  // --- NEUER PROFIL TAB ---
+  const renderProfile = () => {
+      // Statistiken berechnen
+      const totalDays = 30; // Aktuell hardcoded im Plan
+      const completedCount = completedLessons.length;
+      const progressPercent = Math.min(100, Math.round((completedCount / totalDays) * 100));
+      
+      // Fehleranalyse (Top 5 Fehler)
+      const topMistakes = Object.entries(mistakeStats)
+          .sort(([, a], [, b]) => b - a)
+          .slice(0, 5);
+
+      return (
+          <div className="flex flex-col h-full animate-fade-in pb-24 overflow-y-auto no-scrollbar">
+              {/* Header */}
+              <div className="bg-gradient-to-br from-violet-600 to-fuchsia-600 p-8 rounded-b-3xl shadow-xl border-b border-white/10 relative overflow-hidden mb-6">
+                  <div className="absolute top-0 right-0 p-4 opacity-20 pointer-events-none">
+                      <Trophy size={140} />
+                  </div>
+                  <div className="relative z-10">
+                      <div className="text-violet-200 font-bold uppercase tracking-widest text-xs mb-2">Dein Profil</div>
+                      <h2 className="text-3xl font-bold text-white mb-1">Fortschritt</h2>
+                      <p className="text-violet-100 opacity-90">Bleib dran, du machst das super!</p>
+                  </div>
+              </div>
+
+              <div className="px-6 space-y-6">
+                  {/* Main Stats Grid */}
+                  <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700 flex flex-col items-center justify-center text-center gap-2">
+                          <div className="bg-yellow-500/20 p-3 rounded-full text-yellow-500 mb-1">
+                              <Star size={24} fill="currentColor" />
+                          </div>
+                          <div>
+                              <div className="text-2xl font-bold text-white">{xp}</div>
+                              <div className="text-xs text-slate-400 font-bold uppercase">Gesamt XP</div>
+                          </div>
+                      </div>
+                      <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700 flex flex-col items-center justify-center text-center gap-2">
+                          <div className="bg-orange-500/20 p-3 rounded-full text-orange-500 mb-1">
+                              <Flame size={24} fill="currentColor" />
+                          </div>
+                          <div>
+                              <div className="text-2xl font-bold text-white">{streak}</div>
+                              <div className="text-xs text-slate-400 font-bold uppercase">Tage Streak</div>
+                          </div>
+                      </div>
+                  </div>
+
+                  {/* Lesson Progress */}
+                  <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                      <div className="flex justify-between items-end mb-4">
+                          <div>
+                              <h3 className="font-bold text-white text-lg flex items-center gap-2">
+                                  <BookOpen size={20} className="text-blue-400"/> 
+                                  Lernplan
+                              </h3>
+                              <p className="text-xs text-slate-400">30 Tage Challenge</p>
+                          </div>
+                          <div className="text-right">
+                              <div className="text-2xl font-bold text-blue-400">{progressPercent}%</div>
+                          </div>
+                      </div>
+                      <div className="w-full bg-slate-900 rounded-full h-4 overflow-hidden border border-slate-700">
+                          <div 
+                              className="bg-blue-500 h-full rounded-full transition-all duration-1000 ease-out relative" 
+                              style={{ width: `${progressPercent}%` }}
+                          >
+                              <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                          </div>
+                      </div>
+                      <div className="mt-3 text-right text-xs text-slate-500 font-mono">
+                          {completedCount} von {totalDays} Lektionen abgeschlossen
+                      </div>
+                  </div>
+
+                  {/* Weakness Analyzer */}
+                  {topMistakes.length > 0 && (
+                      <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                          <h3 className="font-bold text-white text-lg flex items-center gap-2 mb-4">
+                              <BarChart3 size={20} className="text-rose-400"/> 
+                              Häufigste Fehler
+                          </h3>
+                          <div className="space-y-4">
+                              {topMistakes.map(([id, count], idx) => (
+                                  <div key={id} className="relative">
+                                      <div className="flex justify-between text-sm mb-1">
+                                          <span className="font-bold text-slate-300 truncate max-w-[200px]">
+                                              {/* Versuch, den ID-String etwas lesbarer zu machen falls möglich */}
+                                              {id.startsWith('t') ? `Aufgabe ${id}` : id}
+                                          </span>
+                                          <span className="text-rose-400 font-bold">{count}x falsch</span>
+                                      </div>
+                                      <div className="w-full bg-slate-900 rounded-full h-2">
+                                          <div 
+                                              className="bg-rose-500 h-2 rounded-full" 
+                                              style={{ width: `${Math.min(100, count * 10)}%` }} // Skalierung für Visualisierung
+                                          ></div>
+                                      </div>
+                                  </div>
+                              ))}
+                          </div>
+                          <div className="mt-4 p-3 bg-rose-500/10 rounded-xl text-xs text-rose-300 flex gap-2 items-start border border-rose-500/20">
+                              <Info size={14} className="shrink-0 mt-0.5"/>
+                              Diese Begriffe bereiten dir Schwierigkeiten. Wir werden sie in zukünftigen Wiederholungen öfter abfragen.
+                          </div>
+                      </div>
+                  )}
+
+                  {/* Danger Zone / Settings */}
+                  <div className="pt-8">
+                      <div className="text-xs font-bold text-slate-600 uppercase tracking-widest mb-4 ml-2">Einstellungen</div>
+                      <button 
+                          onClick={handleResetProgress}
+                          className="w-full bg-slate-900 border border-red-900/50 p-4 rounded-2xl flex items-center gap-4 text-red-400 hover:bg-red-900/10 hover:border-red-500/50 transition-all group"
+                      >
+                          <div className="bg-red-500/10 p-3 rounded-full group-hover:bg-red-500 group-hover:text-white transition-colors">
+                              <RotateCcw size={20} />
+                          </div>
+                          <div className="text-left">
+                              <div className="font-bold">Fortschritt zurücksetzen</div>
+                              <div className="text-xs opacity-70">Löscht alle XP, Lektionen und Statistiken.</div>
+                          </div>
+                      </button>
+                      <div className="text-center text-[10px] text-slate-700 mt-8 font-mono">
+                          Build v0.5.2 • Made with ❤️
+                      </div>
+                  </div>
+              </div>
+          </div>
+      );
+  };
+
   return (
     <div className="flex flex-col h-screen bg-slate-950 font-sans text-slate-200 select-none overflow-hidden">
       <style>{`
@@ -1308,6 +1420,7 @@ export default function JapaneseApp() {
               activeTab === 'kana_table' ? renderKanaReference() :
               activeTab === 'kanji' ? renderKanjiPractice() :
               activeTab === 'dictionary' ? renderDictionary() :
+              activeTab === 'profile' ? renderProfile() : 
               <div className="flex items-center justify-center h-full text-slate-500">Coming Soon</div>
            )}
         </div>
