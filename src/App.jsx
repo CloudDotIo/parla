@@ -3,7 +3,7 @@ import {
   BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, 
   RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, 
   Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, 
-  Loader2, Grid3X3, Settings, BarChart3, RotateCcw
+  Loader2, Grid3X3, Settings, BarChart3, RotateCcw, PartyPopper
 } from 'lucide-react';
 
 // --- PERSISTENCE HOOK (Speichert Daten im Browser) ---
@@ -1265,6 +1265,19 @@ export default function JapaneseApp() {
           .sort(([, a], [, b]) => b - a)
           .slice(0, 5);
 
+      // --- DYNAMISCHER SKILL TEXT ---
+      const getSkillLevel = () => {
+        const count = completedLessons.length;
+        if (count >= 29) return { title: "N5 Anwärter", desc: "Du kannst dich vorstellen, über Hobbys sprechen und grundlegende Kanji lesen." };
+        if (count >= 22) return { title: "Fortgeschrittener Anfänger", desc: "Du kannst Wünsche äußern ('Ich will...') und Leute höflich um etwas bitten." };
+        if (count >= 15) return { title: "Tourist", desc: "Du kannst nach der Uhrzeit fragen, Preise verstehen und im Supermarkt einkaufen." };
+        if (count >= 8)  return { title: "Beobachter", desc: "Du kannst Dinge und Orte beschreiben: 'Das ist lecker', 'Dort ist ein Hund'." };
+        if (count >= 3)  return { title: "Neuling", desc: "Du kannst einfache Sätze bilden: 'Ich bin Student', 'Ich esse Sushi'." };
+        return { title: "Reisender", desc: "Du stehst ganz am Anfang. Deine Reise beginnt mit den ersten Hiragana." };
+      };
+      
+      const skill = getSkillLevel();
+
       return (
           <div className="flex flex-col h-full animate-fade-in pb-24 overflow-y-auto no-scrollbar">
               {/* Header */}
@@ -1280,6 +1293,22 @@ export default function JapaneseApp() {
               </div>
 
               <div className="px-6 space-y-6">
+                  
+                  {/* Skill Card (NEU) */}
+                  <div className="bg-gradient-to-r from-slate-800 to-slate-900 p-6 rounded-2xl border border-slate-700 relative overflow-hidden group">
+                      <div className="absolute -right-6 -top-6 bg-emerald-500/10 w-24 h-24 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-colors"></div>
+                      <div className="flex items-start gap-4 relative z-10">
+                          <div className="bg-emerald-500/20 p-3 rounded-xl text-emerald-400 shrink-0">
+                              <Sparkles size={24} />
+                          </div>
+                          <div>
+                              <div className="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1">Aktuelles Level</div>
+                              <h3 className="text-xl font-bold text-white mb-2">{skill.title}</h3>
+                              <p className="text-sm text-slate-400 leading-relaxed italic">"{skill.desc}"</p>
+                          </div>
+                      </div>
+                  </div>
+
                   {/* Main Stats Grid */}
                   <div className="grid grid-cols-2 gap-4">
                       <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700 flex flex-col items-center justify-center text-center gap-2">
