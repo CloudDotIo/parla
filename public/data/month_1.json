@@ -37,19 +37,58 @@
       ]
     },
     "day_3": {
-       "vocabulary": [
-        { "jp": "いち", "kanji": "一", "romaji": "ichi", "de": "Eins" }, { "jp": "に", "kanji": "二", "romaji": "ni", "de": "Zwei" },
-        { "jp": "さん", "kanji": "三", "romaji": "san", "de": "Drei" }, { "jp": "じゅう", "kanji": "十", "romaji": "juu", "de": "Zehn" },
+      "vocabulary": [
+        { "jp": "いち", "kanji": "一", "romaji": "ichi", "de": "Eins" }, 
+        { "jp": "に", "kanji": "二", "romaji": "ni", "de": "Zwei" },
+        { "jp": "さん", "kanji": "三", "romaji": "san", "de": "Drei" }, 
+        { "jp": "じゅう", "kanji": "十", "romaji": "juu", "de": "Zehn" },
         { "jp": "ひゃく", "kanji": "百", "romaji": "hyaku", "de": "Hundert" },
         { "jp": "えん", "kanji": "円", "romaji": "en", "de": "Yen (Währung)" }
       ],
       "content": [
-        { "id": "t3_theory", "type": "theory", "title": "Geld & Zahlen", "text": ["In Japan bezahlt man mit Yen (En).", "100 Yen sind etwa 0,60€.", "Zahlen werden logisch zusammengesetzt: 2 (ni) + 10 (juu) = 20 (nijuu)."] },
-        { "front": "いち", "back": "Ichi (1)", "reading": "いち", "difficulty": 1 },
-        { "front": "に", "back": "Ni (2)", "reading": "に", "difficulty": 1 },
-        { "front": "さん", "back": "San (3)", "reading": "さん", "difficulty": 1 },
-        { "question": "100 Yen.", "japanese": "ひゃく えん", "romaji": "Hyaku en", "blocks": ["ひゃく", "えん", "です", "いち"], "solution": ["ひゃく", "えん"], "meaning": "100 Yen.", "difficulty": 3 },
-        { "question": "300 Yen bitte.", "japanese": "さんびゃく えん ください", "romaji": "Sanbyaku en kudasai", "blocks": ["さんびゃく", "えん", "ください", "を", "に"], "solution": ["さんびゃく", "えん", "ください"], "meaning": "300 Yen please.", "difficulty": 4 }
+        { 
+          "id": "t3_theory", 
+          "type": "theory", 
+          "title": "Das Lego-Prinzip", 
+          "text": [
+            "Japanische Zahlen sind wie Lego-Steine.", 
+            "Für 12 sagst du 'Zehn-Zwei' (Juu-Ni).", 
+            "Für 200 sagst du 'Zwei-Hundert' (Ni-Hyaku).",
+            "Du musst nur die Bausteine kombinieren!"
+          ] 
+        },
+        { "id": "t3_ichi", "front": "いち", "back": "Ichi (1)", "reading": "いち", "difficulty": 1 },
+        { "id": "t3_juu", "front": "じゅう", "back": "Juu (10)", "reading": "じゅう", "difficulty": 1 },
+        { 
+          "id": "t3_logic_12", 
+          "question": "Baue die Zahl 12 (10 + 2).", 
+          "japanese": "じゅう に", 
+          "romaji": "Juu ni", 
+          "blocks": ["じゅう", "に", "いち", "さん"], 
+          "solution": ["じゅう", "に"], 
+          "meaning": "Twelve (10 + 2)", 
+          "difficulty": 2 
+        },
+        { 
+          "id": "t3_logic_200", 
+          "question": "200 Yen (2 + 100 + Yen).", 
+          "japanese": "に ひゃく えん", 
+          "romaji": "Ni hyaku en", 
+          "blocks": ["に", "ひゃく", "えん", "さん", "じゅう"], 
+          "solution": ["に", "ひゃく", "えん"], 
+          "meaning": "200 Yen", 
+          "difficulty": 3 
+        },
+        { 
+          "id": "t3_sentence", 
+          "question": "Das sind 100 Yen.", 
+          "japanese": "これ は ひゃく えん です", 
+          "romaji": "Kore wa hyaku en desu", 
+          "blocks": ["これ", "は", "ひゃく", "えん", "です", "ください"], 
+          "solution": ["これ", "は", "ひゃく", "えん", "です"], 
+          "meaning": "This is 100 Yen.", 
+          "difficulty": 4 
+        }
       ]
     },
     "day_4": {
