@@ -8,32 +8,36 @@
         { "jp": "さ", "romaji": "sa", "type": "hiragana" }, { "jp": "し", "romaji": "shi", "type": "hiragana" }, { "jp": "す", "romaji": "su", "type": "hiragana" }, { "jp": "せ", "romaji": "se", "type": "hiragana" }, { "jp": "そ", "romaji": "so", "type": "hiragana" }
       ],
       "vocabulary": [
-        { "jp": "はい", "kanji": "", "romaji": "hai", "de": "Ja" },
-        { "jp": "いいえ", "kanji": "", "romaji": "iie", "de": "Nein" },
-        { "jp": "ありがとう", "kanji": "", "romaji": "arigatou", "de": "Danke" },
-        { "jp": "すみません", "kanji": "", "romaji": "sumimasen", "de": "Entschuldigung" }
+        { "jp": "あか", "kanji": "赤", "romaji": "aka", "de": "Rot" }, { "jp": "あお", "kanji": "青", "romaji": "ao", "de": "Blau" },
+        { "jp": "かお", "kanji": "顔", "romaji": "kao", "de": "Gesicht" }, { "jp": "すし", "kanji": "寿司", "romaji": "sushi", "de": "Sushi" }
       ],
       "content": [
-        { "id": "t1_intro", "type": "theory", "title": "Willkommen!", "text": ["Lerne Japanisch für die echte Welt.", "Wir starten mit den Basics: Lesen (Hiragana) und Höflichkeit.", "Sumimasen (Entschuldigung) ist das wichtigste Wort in Japan!"] },
+        { "id": "t1_intro", "type": "theory", "title": "Das Fundament", "text": ["Willkommen! Japanisch hat drei Schriften.", "Wir starten mit Hiragana: Die runden, grammatikalischen Buchstaben.", "Heute lernen wir die ersten drei Reihen: A, K, S."] },
         { "id": "t1_a", "char": "あ", "romaji": "a", "type": "choice", "difficulty": 1 }, { "id": "t1_i", "char": "い", "romaji": "i", "type": "choice", "difficulty": 1 }, { "id": "t1_u", "char": "う", "romaji": "u", "type": "choice", "difficulty": 1 }, { "id": "t1_e", "char": "え", "romaji": "e", "type": "choice", "difficulty": 1 }, { "id": "t1_o", "char": "お", "romaji": "o", "type": "choice", "difficulty": 1 },
+        { "id": "t1_k_theory", "type": "theory", "title": "Die K-Reihe", "text": ["Einfach ein 'K' vor die Vokale setzen.", "Ka, Ki, Ku, Ke, Ko."] },
         { "id": "t1_ka", "char": "か", "romaji": "ka", "type": "choice", "difficulty": 1 }, { "id": "t1_ki", "char": "き", "romaji": "ki", "type": "choice", "difficulty": 1 }, { "id": "t1_ku", "char": "く", "romaji": "ku", "type": "choice", "difficulty": 1 }, { "id": "t1_ke", "char": "け", "romaji": "ke", "type": "choice", "difficulty": 1 }, { "id": "t1_ko", "char": "こ", "romaji": "ko", "type": "choice", "difficulty": 1 },
+        { "id": "t1_s_theory", "type": "theory", "title": "Die S-Reihe", "text": ["Achtung: Es heißt Sa, SHI, Su, Se, So.", "Nicht 'Si', sondern 'Shi' (wie in Schinken)."] },
         { "id": "t1_sa", "char": "さ", "romaji": "sa", "type": "choice", "difficulty": 1 }, { "id": "t1_shi", "char": "し", "romaji": "shi", "type": "choice", "difficulty": 1 }, { "id": "t1_su", "char": "す", "romaji": "su", "type": "choice", "difficulty": 1 }, { "id": "t1_se", "char": "せ", "romaji": "se", "type": "choice", "difficulty": 1 }, { "id": "t1_so", "char": "そ", "romaji": "so", "type": "choice", "difficulty": 1 },
-        { "id": "t1_hai", "char": "はい", "romaji": "hai", "type": "choice", "hint": "Ja", "difficulty": 2 },
-        { "id": "t1_arigatou", "char": "ありがとう", "romaji": "arigatou", "type": "choice", "hint": "Danke", "difficulty": 2 }
+        { "id": "t1_aka", "char": "あか", "romaji": "aka", "type": "choice", "hint": "Rot", "difficulty": 2 },
+        { "id": "t1_ao", "char": "あお", "romaji": "ao", "type": "choice", "hint": "Blau", "difficulty": 2 },
+        { "id": "t1_kao", "char": "かお", "romaji": "kao", "type": "choice", "hint": "Gesicht", "difficulty": 2 },
+        { "id": "t1_sushi", "char": "すし", "romaji": "sushi", "type": "choice", "hint": "Sushi", "difficulty": 2 }
       ]
     },
     "day_2": {
       "vocabulary": [
-        { "jp": "これ", "kanji": "", "romaji": "kore", "de": "Das hier" },
-        { "jp": "ください", "kanji": "", "romaji": "kudasai", "de": "Bitte (geben Sie mir)" },
-        { "jp": "みず", "kanji": "水", "romaji": "mizu", "de": "Wasser" },
-        { "jp": "すし", "kanji": "寿司", "romaji": "sushi", "de": "Sushi" }
+        { "jp": "わたし", "kanji": "私", "romaji": "watashi", "de": "Ich" }, { "jp": "がくせい", "kanji": "学生", "romaji": "gakusei", "de": "Student" },
+        { "jp": "せんせい", "kanji": "先生", "romaji": "sensei", "de": "Lehrer" }, { "jp": "これ", "kanji": "", "romaji": "kore", "de": "Das hier" },
+        { "jp": "にほん", "kanji": "日本", "romaji": "nihon", "de": "Japan" }, { "jp": "あなた", "kanji": "", "romaji": "anata", "de": "Du" },
+        { "jp": "アメリカじん", "kanji": "アメリカ人", "romaji": "amerikajin", "de": "Amerikaner" }
       ],
       "content": [
-        { "id": "t2_theory", "type": "theory", "title": "Die magische Formel", "text": ["Vergiss komplizierte Sätze. Um etwas zu bestellen, brauchst du nur:", "Ding + o + kudasai (Das bitte).", "'o' (geschrieben を) zeigt an, WAS du haben willst."] },
-        { "id": "t2_kore", "question": "Das hier bitte.", "japanese": "これ を ください", "romaji": "Kore o kudasai", "blocks": ["これ", "を", "ください", "です", "あ"], "solution": ["これ", "を", "ください"], "meaning": "This one please.", "difficulty": 3 },
-        { "id": "t2_water", "question": "Wasser bitte.", "japanese": "みず を ください", "romaji": "Mizu o kudasai", "blocks": ["みず", "を", "ください", "これ", "はい"], "solution": ["みず", "を", "ください"], "meaning": "Water please.", "difficulty": 3 },
-        { "id": "t2_sushi", "question": "Sushi bitte.", "japanese": "すし を ください", "romaji": "Sushi o kudasai", "blocks": ["すし", "を", "ください", "みず", "ありがとう"], "solution": ["すし", "を", "ください"], "meaning": "Sushi please.", "difficulty": 3 }
+        { "id": "t2_theory", "type": "theory", "title": "Der Satzbau (A ist B)", "text": ["Das Verb kommt im Japanischen immer am ENDE.", "Muster: A wa B desu.", "'Wa' markiert das Thema (Über wen sprechen wir?).", "'Desu' heißt 'sein/ist'."] },
+        { "id": "t2_student", "question": "Ich bin Student.", "japanese": "わたし は がくせい です", "romaji": "Watashi wa gakusei desu", "blocks": ["わたし", "は", "がくせい", "です", "いぬ", "アメリカ"], "solution": ["わたし", "は", "がくせい", "です"], "meaning": "I am a student", "difficulty": 3 },
+        { "id": "t2_japan", "question": "Das ist Japan.", "japanese": "これ は にほん です", "romaji": "Kore wa Nihon desu", "blocks": ["これ", "は", "にほん", "です", "それ", "あ"], "solution": ["これ", "は", "にほん", "です"], "meaning": "This is Japan", "difficulty": 3 },
+        { "id": "t2_neg_theory", "type": "theory", "title": "Verneinung & Fragen", "text": ["Um 'nicht' zu sagen, tausche 'desu' gegen 'ja arimasen'.", "Um eine Frage zu stellen, hänge einfach 'ka' ans Satzende."] },
+        { "id": "t2_teacher", "question": "Ich bin kein Lehrer.", "japanese": "わたし は せんせい じゃありません", "romaji": "Watashi wa sensei ja arimasen", "blocks": ["わたし", "は", "せんせい", "じゃありません", "です", "がくせい"], "solution": ["わたし", "は", "せんせい", "じゃありません"], "meaning": "I am not a teacher", "difficulty": 4 },
+        { "id": "t2_american", "question": "Bist du Amerikaner?", "japanese": "あなた は アメリカじん です か", "romaji": "Anata wa amerikajin desu ka", "blocks": ["あなた", "は", "アメリカじん", "です", "か", "にほん"], "solution": ["あなた", "は", "アメリカじん", "です", "か"], "meaning": "Are you American?", "difficulty": 4 }
       ]
     },
     "day_3": {
@@ -93,25 +97,35 @@
     },
     "day_4": {
       "vocabulary": [
-        { "jp": "いくら", "kanji": "", "romaji": "ikura", "de": "Wieviel (Preis)" },
-        { "jp": "ですか", "kanji": "", "romaji": "desu ka", "de": "Ist es? (Frage)" }
+        { "jp": "たべます", "kanji": "食べます", "romaji": "tabemasu", "de": "Essen" }, { "jp": "のみます", "kanji": "飲みます", "romaji": "nomimasu", "de": "Trinken" },
+        { "jp": "みます", "kanji": "見ます", "romaji": "mimasu", "de": "Sehen" }, { "jp": "べんきょうします", "kanji": "勉強します", "romaji": "benkyoushimasu", "de": "Lernen" },
+        { "jp": "コーヒー", "kanji": "珈琲", "romaji": "koohii", "de": "Kaffee" }, { "jp": "えいが", "kanji": "映画", "romaji": "eiga", "de": "Film" },
+        { "jp": "にほんご", "kanji": "日本語", "romaji": "nihongo", "de": "Japanisch" }
       ],
       "content": [
-        { "id": "t4_theory", "type": "theory", "title": "Die Frage-Partikel", "text": ["Im Japanischen gibt es kein Fragezeichen '?'.", "Stattdessen setzt man 'ka' ans Ende des Satzes.", "'Desu' (es ist) wird zu 'Desu ka' (Ist es?)."] },
-        { "id": "t4_how_much", "question": "Wieviel kostet das?", "japanese": "これ は いくら です か", "romaji": "Kore wa ikura desu ka", "blocks": ["これ", "は", "いくら", "です", "か", "を"], "solution": ["これ", "は", "いくら", "です", "か"], "meaning": "How much is this?", "difficulty": 3 },
-        { "id": "t4_water_price", "question": "Wieviel kostet das Wasser?", "japanese": "みず は いくら です か", "romaji": "Mizu wa ikura desu ka", "blocks": ["みず", "は", "いくら", "です", "か", "これ"], "solution": ["みず", "は", "いくら", "です", "か"], "meaning": "How much is the water?", "difficulty": 4 }
+        { "id": "t4_theory", "type": "theory", "title": "Die Masu-Form", "text": ["Verben beenden den Satz. Höfliche Verben enden immer auf '-masu'.", "Um 'NICHT' zu sagen, ändere '-masu' zu '-masen'."] },
+        { "id": "t4_obj_theory", "type": "theory", "title": "Objekte markieren (o)", "text": ["Wen oder was isst du?", "Das Objekt wird mit dem Partikel 'o' (geschrieben を) markiert.", "Sushi o tabemasu = (Ich) esse Sushi."] },
+        { "id": "t4_sushi", "question": "Ich esse Sushi.", "japanese": "わたし は すし を たべます", "romaji": "Watashi wa sushi o tabemasu", "blocks": ["わたし", "は", "すし", "を", "たべます", "のみます"], "solution": ["わたし", "は", "すし", "を", "たべます"], "meaning": "I eat sushi", "difficulty": 3 },
+        { "id": "t4_coffee", "question": "Ich trinke keinen Kaffee.", "japanese": "わたし は コーヒー を のみません", "romaji": "Watashi wa koohii o nomimasen", "blocks": ["わたし", "は", "コーヒー", "を", "のみません", "のみます", "みず"], "solution": ["わたし", "は", "コーヒー", "を", "のみません"], "meaning": "I do not drink coffee", "difficulty": 4 },
+        { "id": "t4_movie", "question": "Ich sehe einen Film.", "japanese": "わたし は えいが を みます", "romaji": "Watashi wa eiga o mimasu", "blocks": ["わたし", "は", "えいが", "を", "みます", "たべます", "本"], "solution": ["わたし", "は", "えいが", "を", "みます"], "meaning": "I watch a movie", "difficulty": 3 },
+        { "id": "t4_study", "question": "Ich lerne Japanisch.", "japanese": "わたし は にほんご を べんきょうします", "romaji": "Watashi wa nihongo o benkyoushimasu", "blocks": ["わたし", "は", "にほんご", "を", "べんきょうします", "みます", "えいご"], "solution": ["わたし", "は", "にほんご", "を", "べんきょうします"], "meaning": "I study Japanese", "difficulty": 3 }
       ]
     },
     "day_5": {
       "vocabulary": [
-        { "jp": "どこ", "kanji": "", "romaji": "doko", "de": "Wo" },
-        { "jp": "トイレ", "kanji": "", "romaji": "toire", "de": "Toilette" },
-        { "jp": "えき", "kanji": "駅", "romaji": "eki", "de": "Bahnhof" }
+        { "jp": "きょう", "kanji": "今日", "romaji": "kyou", "de": "Heute" }, { "jp": "いきます", "kanji": "行きます", "romaji": "ikimasu", "de": "Gehen" },
+        { "jp": "うち", "kanji": "家", "romaji": "uchi", "de": "Zuhause" }, { "jp": "ともだち", "kanji": "友達", "romaji": "tomodachi", "de": "Freund" },
+        { "jp": "はなします", "kanji": "話します", "romaji": "hanashimasu", "de": "Sprechen" }
       ],
       "content": [
-        { "id": "t5_theory", "type": "theory", "title": "Navigation", "text": ["Wenn du etwas suchst, nutze: [Ort] wa doko desu ka?", "'wa' markiert das Thema (Was suchen wir?).", "'doko' heißt wo."] },
-        { "id": "t5_toilet", "question": "Wo ist die Toilette?", "japanese": "トイレ は どこ です か", "romaji": "Toire wa doko desu ka", "blocks": ["トイレ", "は", "どこ", "です", "か", "を"], "solution": ["トイレ", "は", "どこ", "です", "か"], "meaning": "Where is the toilet?", "difficulty": 3 },
-        { "id": "t5_station", "question": "Wo ist der Bahnhof?", "japanese": "えき は どこ です か", "romaji": "Eki wa doko desu ka", "blocks": ["えき", "は", "どこ", "です", "か", "トイレ"], "solution": ["えき", "は", "どこ", "です", "か"], "meaning": "Where is the station?", "difficulty": 3 }
+        { "id": "t5_ni_theory", "type": "theory", "title": "Wohin? (Ni)", "text": ["Wenn du dich bewegst (gehen, kommen), markiert 'ni' das Ziel.", "Japan ni ikimasu = Ich gehe NACH Japan."] },
+        { "id": "t5_go_jp", "question": "Ich gehe heute nach Japan.", "japanese": "わたし は きょう にほん に いきます", "romaji": "Watashi wa kyou nihon ni ikimasu", "blocks": ["わたし", "は", "きょう", "にほん", "に", "いきます", "あした", "を"], "solution": ["わたし", "は", "きょう", "にほん", "に", "いきます"], "meaning": "I go to Japan today", "difficulty": 4 },
+        
+        { "id": "t5_de_theory", "type": "theory", "title": "Wo passiert es? (De)", "text": ["Wenn du eine Handlung an einem Ort ausführst (essen, lesen), markiert 'de' den Ort.", "Uchi de tabemasu = Ich esse ZU Hause."] },
+        { "id": "t5_eat_home", "question": "Ich esse zu Hause.", "japanese": "わたし は うち で たべます", "romaji": "Watashi wa uchi de tabemasu", "blocks": ["わたし", "は", "うち", "で", "たべます", "に", "いきます"], "solution": ["わたし", "は", "うち", "で", "たべます"], "meaning": "I eat at home", "difficulty": 4 },
+        
+        { "id": "t5_to_theory", "type": "theory", "title": "Mit wem? (To)", "text": ["'To' bedeutet 'und' oder 'mit'.", "Tomodachi to = Mit einem Freund."] },
+        { "id": "t5_speak_friend", "question": "Ich spreche mit einem Freund.", "japanese": "わたし は ともだち と はなします", "romaji": "Watashi wa tomodachi to hanashimasu", "blocks": ["わたし", "は", "ともだち", "と", "はなします", "で", "みます"], "solution": ["わたし", "は", "ともだち", "と", "はなします"], "meaning": "I speak with a friend", "difficulty": 3 }
       ]
     },
     "day_6": {
@@ -120,28 +134,25 @@
         { "jp": "キ", "romaji": "ki", "type": "katakana" }, { "jp": "サ", "romaji": "sa", "type": "katakana" }, { "jp": "シ", "romaji": "shi", "type": "katakana" }
       ],
       "vocabulary": [
-        { "jp": "コーヒー", "kanji": "", "romaji": "koohii", "de": "Kaffee" }, 
-        { "jp": "ケーキ", "kanji": "", "romaji": "keeki", "de": "Kuchen" }
+        { "jp": "カメラ", "kanji": "", "romaji": "kamera", "de": "Kamera" }, { "jp": "スキー", "kanji": "", "romaji": "sukii", "de": "Ski" }
       ],
       "content": [
-        { "id": "t6_theory", "type": "theory", "title": "Katakana im Menü", "text": ["Fremdwörter (wie Coffee) werden in Katakana geschrieben.", "Das ist super nützlich, um Speisekarten zu lesen!"] },
+        { "id": "t6_intro", "type": "theory", "title": "Katakana Intro", "text": ["Hiragana ist für japanische Wörter.", "Katakana (eckiger) ist für Fremdwörter (Kamera, Ski, Computer).", "Wir lernen heute die gleichen Laute wie in Tag 1, nur in 'eckig'."] },
         { "id": "t6_a", "char": "ア", "romaji": "a", "type": "choice", "difficulty": 1 }, { "id": "t6_i", "char": "イ", "romaji": "i", "type": "choice", "difficulty": 1 },
-        { "id": "t6_ka", "char": "カ", "romaji": "ka", "type": "choice", "difficulty": 1 },
-        { "id": "t6_coffee", "char": "コーヒー", "romaji": "koohii", "type": "choice", "hint": "Kaffee", "difficulty": 2 },
-        { "question": "Kaffee bitte.", "japanese": "コーヒー を ください", "romaji": "Koohii o kudasai", "blocks": ["コーヒー", "を", "ください", "ケーキ"], "solution": ["コーヒー", "を", "ください"], "meaning": "Coffee please.", "difficulty": 3 }
+        { "id": "t6_ka", "char": "カ", "romaji": "ka", "type": "choice", "difficulty": 1 }, { "id": "t6_ki", "char": "キ", "romaji": "ki", "type": "choice", "difficulty": 1 },
+        { "id": "t6_sa", "char": "サ", "romaji": "sa", "type": "choice", "difficulty": 1 }, { "id": "t6_shi", "char": "シ", "romaji": "shi", "type": "choice", "difficulty": 1 },
+        { "id": "t6_camera", "char": "カメラ", "romaji": "kamera", "type": "choice", "hint": "Kamera", "difficulty": 2 },
+        { "id": "t6_ski", "char": "スキー", "romaji": "sukii", "type": "choice", "hint": "Ski", "difficulty": 2 }
       ]
     },
     "day_7": {
-      "type": "boss",
       "vocabulary": [
-        { "jp": "コンビニ", "kanji": "", "romaji": "konbini", "de": "Supermarkt (Convenience Store)" }
+        { "jp": "とうきょう", "kanji": "東京", "romaji": "toukyou", "de": "Tokio" }, { "jp": "そして", "kanji": "", "romaji": "soshite", "de": "Und dann" }
       ],
       "content": [
-        { "id": "t7_intro", "type": "theory", "title": "Boss: Der Einkauf", "text": ["Du bist in einem japanischen 'Konbini' (Supermarkt).", "Du hast Durst.", "Wende alles an, was du gelernt hast!"] },
-        { "id": "t7_step1", "question": "Entschuldigung! (Um Aufmerksamkeit zu bekommen)", "japanese": "すみません", "romaji": "Sumimasen", "blocks": ["すみません", "ありがとう", "はい"], "solution": ["すみません"], "meaning": "Excuse me.", "difficulty": 2 },
-        { "id": "t7_step2", "question": "Wo ist das Wasser?", "japanese": "みず は どこ です か", "romaji": "Mizu wa doko desu ka", "blocks": ["みず", "は", "どこ", "です", "か", "ください"], "solution": ["みず", "は", "どこ", "です", "か"], "meaning": "Where is the water?", "difficulty": 4 },
-        { "id": "t7_step3", "question": "Das hier bitte (zur Kasse bringen).", "japanese": "これ を ください", "romaji": "Kore o kudasai", "blocks": ["これ", "を", "ください", "は", "か"], "solution": ["これ", "を", "ください"], "meaning": "This one please.", "difficulty": 3 },
-        { "id": "t7_step4", "question": "Danke!", "japanese": "ありがとう", "romaji": "Arigatou", "blocks": ["ありがとう", "すみません", "いいえ"], "solution": ["ありがとう"], "meaning": "Thank you.", "difficulty": 1 }
+        { "id": "t7_intro", "type": "theory", "title": "Erste Prüfung", "text": ["Woche 1 ist geschafft!", "In dieser 'Boss-Challenge' kombinieren wir Sätze.", "'Soshite' ist ein nützliches Wort um Sätze zu verbinden (Und dann...)."] },
+        { "id": "t7_sushi", "question": "Das Sushi ist lecker.", "japanese": "すし は おいしい です", "romaji": "Sushi wa oishii desu", "blocks": ["すし", "は", "おいしい", "です", "まずい"], "solution": ["すし", "は", "おいしい", "です"], "meaning": "Sushi is delicious", "difficulty": 3 },
+        { "id": "t7_combo", "question": "Ich gehe nach Tokio und esse Sushi.", "japanese": "とうきょう に いきます。 そして すし を たべます。", "romaji": "Toukyou ni ikimasu. Soshite sushi o tabemasu.", "blocks": ["とうきょう", "に", "いきます", "そして", "すし", "を", "たべます", "が", "か"], "solution": ["とうきょう", "に", "いきます", "そして", "すし", "を", "たべます"], "meaning": "I go to Tokyo. And then I eat Sushi.", "difficulty": 5 }
       ]
     },
     "day_8": {
@@ -155,7 +166,7 @@
         { "jp": "ねこ", "kanji": "猫", "romaji": "neko", "de": "Katze" }, { "jp": "とり", "kanji": "鳥", "romaji": "tori", "de": "Vogel" }
       ],
       "content": [
-        { "id": "t8_intro", "type": "theory", "title": "Neue Buchstaben", "text": ["Achtung: 'Chi' und 'Tsu' (in der T-Reihe) und 'Fu' (in der H-Reihe) sind Ausnahmen in der Aussprache."] },
+        { "id": "t8_theory", "type": "theory", "title": "Aussprache-Fallen", "text": ["Die T-Reihe ist trickreich: Ta, CHI, TSU, Te, To.", "Die H-Reihe hat auch eine Ausnahme: Ha, Hi, FU, He, Ho.", "Merk dir: Chi (wie China), Tsu (wie Tsunami), Fu (gehaucht)."] },
         { "char": "た", "romaji": "ta", "type": "choice", "difficulty": 1 }, { "char": "ち", "romaji": "chi", "type": "choice", "difficulty": 1 }, { "char": "つ", "romaji": "tsu", "type": "choice", "difficulty": 1 }, { "char": "て", "romaji": "te", "type": "choice", "difficulty": 1 }, { "char": "と", "romaji": "to", "type": "choice", "difficulty": 1 },
         { "char": "な", "romaji": "na", "type": "choice", "difficulty": 1 }, { "char": "に", "romaji": "ni", "type": "choice", "difficulty": 1 }, { "char": "ぬ", "romaji": "nu", "type": "choice", "difficulty": 1 }, { "char": "ね", "romaji": "ne", "type": "choice", "difficulty": 1 }, { "char": "の", "romaji": "no", "type": "choice", "difficulty": 1 },
         { "char": "は", "romaji": "ha", "type": "choice", "difficulty": 1 }, { "char": "ひ", "romaji": "hi", "type": "choice", "difficulty": 1 }, { "char": "ふ", "romaji": "fu", "type": "choice", "difficulty": 1 }, { "char": "へ", "romaji": "he", "type": "choice", "difficulty": 1 }, { "char": "ほ", "romaji": "ho", "type": "choice", "difficulty": 1 },
@@ -170,7 +181,7 @@
         { "jp": "ほん", "kanji": "本", "romaji": "hon", "de": "Buch" }
       ],
       "content": [
-        { "id": "t9_theory", "type": "theory", "title": "Ko-So-A-Do", "text": ["Kore: Gegenstand ist beim Sprecher.", "Sore: Gegenstand ist beim Hörer.", "Are: Gegenstand ist weit weg von beiden."] },
+        { "id": "t9_theory", "type": "theory", "title": "Zeigewörter (Ko-So-A)", "text": ["KO-re: Das hier bei mir (Nah).", "SO-re: Das da bei dir (Mittel).", "A-re: Das dort drüben, weg von uns beiden (Fern)."] },
         { "question": "Das (hier) ist ein Buch.", "japanese": "これ は ほん です", "romaji": "Kore wa hon desu", "blocks": ["これ", "は", "ほん", "です", "それ", "あれ"], "solution": ["これ", "は", "ほん", "です"], "meaning": "This is a book.", "difficulty": 3 },
         { "question": "Das da (bei dir) ist Sushi.", "japanese": "それ は すし です", "romaji": "Sore wa sushi desu", "blocks": ["それ", "は", "すし", "です", "これ", "あれ"], "solution": ["それ", "は", "すし", "です"], "meaning": "That is sushi.", "difficulty": 3 },
         { "question": "Ist das dort drüben Japan?", "japanese": "あれ は にほん です か", "romaji": "Are wa nihon desu ka", "blocks": ["あれ", "は", "にほん", "です", "か", "それ"], "solution": ["あれ", "は", "にほん", "です", "か"], "meaning": "Is that over there Japan?", "difficulty": 4 }
@@ -182,7 +193,7 @@
         { "jp": "しずか", "kanji": "静か", "romaji": "shizuka", "de": "Ruhig" }, { "jp": "すき", "kanji": "好き", "romaji": "suki", "de": "Mögen (Lieben)" }
       ],
       "content": [
-        { "id": "t10_theory", "type": "theory", "title": "Na-Adjektive", "text": ["Nicht alle Adjektive enden auf 'i'.", "Na-Adjektive verhalten sich grammatikalisch eher wie Nomen.", "Wenn sie ein Nomen beschreiben, kommt ein 'na' dazwischen: 'Shizuka na heya' (Ruhiger Raum)."] },
+        { "id": "t10_theory", "type": "theory", "title": "Na-Adjektive", "text": ["Es gibt zwei Arten von Adjektiven.", "Gruppe 2: Na-Adjektive.", "Sie heißen so, weil man ein 'na' braucht, um sie mit einem Nomen zu verbinden.", "Beispiel: Shizuka NA heya (Ruhiger Raum)."] },
         { "front": "げんき", "back": "Genki (Gesund)", "reading": "げんき", "difficulty": 2 },
         { "front": "きれい", "back": "Kirei (Schön)", "reading": "きれい", "difficulty": 2 },
         { "front": "しずか", "back": "Shizuka (Ruhig)", "reading": "しずか", "difficulty": 2 },
@@ -194,7 +205,7 @@
         { "jp": "きのう", "kanji": "昨日", "romaji": "kinou", "de": "Gestern" }, { "jp": "でした", "kanji": "", "romaji": "deshita", "de": "War (Vergangenheit)" }
       ],
       "content": [
-        { "id": "t11_theory", "type": "theory", "title": "Vergangenheit", "text": ["Aus 'desu' wird in der Vergangenheit 'deshita'.", "Aus 'ja arimasen' wird 'ja arimasen deshita'."] },
+        { "id": "t11_theory", "type": "theory", "title": "Vergangenheit (Nomen)", "text": ["In der Vergangenheit verwandelt sich 'desu' (ist) in 'deshita' (war).", "Achtung: Das gilt nur für Nomen und Na-Adjektive!"] },
         { "question": "Gestern war es ruhig.", "japanese": "きのう は しずか でした", "romaji": "Kinou wa shizuka deshita", "blocks": ["きのう", "は", "しずか", "でした", "です", "ます"], "solution": ["きのう", "は", "しずか", "でした"], "meaning": "Yesterday was quiet.", "difficulty": 4 },
         { "question": "Ich war Student.", "japanese": "わたし は がくせい でした", "romaji": "Watashi wa gakusei deshita", "blocks": ["わたし", "は", "がくせい", "でした", "です", "ます"], "solution": ["わたし", "は", "がくせい", "でした"], "meaning": "I was a student.", "difficulty": 3 }
       ]
@@ -204,7 +215,7 @@
         { "jp": "たべました", "kanji": "食べました", "romaji": "tabemashita", "de": "Aß / Habe gegessen" }, { "jp": "みました", "kanji": "見ました", "romaji": "mimashita", "de": "Sah / Habe gesehen" }
       ],
       "content": [
-        { "id": "t12_theory", "type": "theory", "title": "Verben Vergangenheit", "text": ["Ersetze '-masu' einfach durch '-mashita'.", "Tabemasu -> Tabemashita."] },
+        { "id": "t12_theory", "type": "theory", "title": "Vergangenheit (Verben)", "text": ["Bei Verben (die auf -masu enden) ist es einfach.", "Tausche 'masu' gegen 'mashita'.", "Tabemasu (essen) -> Tabemashita (habe gegessen)."] },
         { "question": "Ich habe Sushi gegessen.", "japanese": "わたし は すし を たべました", "romaji": "Watashi wa sushi o tabemashita", "blocks": ["わたし", "は", "すし", "を", "たべました", "たべます"], "solution": ["わたし", "は", "すし", "を", "たべました"], "meaning": "I ate sushi.", "difficulty": 3 },
         { "question": "Ich habe einen Film gesehen.", "japanese": "わたし は えいが を みました", "romaji": "Watashi wa eiga o mimashita", "blocks": ["わたし", "は", "えいが", "を", "みました", "みます", "で"], "solution": ["わたし", "は", "えいが", "を", "みました"], "meaning": "I saw a movie.", "difficulty": 4 }
       ]
@@ -215,7 +226,8 @@
         { "jp": "いす", "kanji": "椅子", "romaji": "isu", "de": "Stuhl" }
       ],
       "content": [
-        { "id": "t13_theory", "type": "theory", "title": "Imasu vs Arimasu", "text": ["Es gibt zwei Wörter für 'sein/existieren'.", "Imasu: Für alles was lebt und sich bewegt (Menschen, Tiere).", "Arimasu: Für unbelebte Dinge (Pflanzen, Stühle, Japan).", "Der Ort wird hier mit 'ni' markiert (nicht 'de'!)."] },
+        { "id": "t13_theory", "type": "theory", "title": "Imasu vs Arimasu", "text": ["Es gibt zwei Wörter für 'sein/existieren'.", "Imasu: Für alles was lebt und sich bewegt (Menschen, Tiere).", "Arimasu: Für unbelebte Dinge (Pflanzen, Stühle, Japan)."] },
+        { "id": "t13_loc_theory", "type": "theory", "title": "Ort der Existenz", "text": ["Wichtig: Bei Imasu/Arimasu markiert man den Ort immer mit 'ni' (nicht 'de').", "Asoko ni = Dort drüben (Ort)."] },
         { "question": "Dort ist ein Stuhl.", "japanese": "あそこ に いす が あります", "romaji": "Asoko ni isu ga arimasu", "blocks": ["あそこ", "に", "いす", "が", "あります", "います"], "solution": ["あそこ", "に", "いす", "が", "あります"], "meaning": "There is a chair over there.", "difficulty": 4 },
         { "question": "Der Lehrer ist in Japan.", "japanese": "せんせい は にほん に います", "romaji": "Sensei wa nihon ni imasu", "blocks": ["せんせい", "は", "にほん", "に", "います", "あります"], "solution": ["せんせい", "は", "にほん", "に", "います"], "meaning": "The teacher is in Japan.", "difficulty": 4 }
       ]
@@ -235,7 +247,7 @@
         { "jp": "やま", "kanji": "山", "romaji": "yama", "de": "Berg" }, { "jp": "ゆめ", "kanji": "夢", "romaji": "yume", "de": "Traum" }, { "jp": "みみ", "kanji": "耳", "romaji": "mimi", "de": "Ohr" }
       ],
       "content": [
-        { "id": "t15_theory", "type": "theory", "title": "Ma und Ya", "text": ["Die M-Reihe und die kurze Y-Reihe (Ya, Yu, Yo)."] },
+        { "id": "t15_theory", "type": "theory", "title": "Ma und Ya", "text": ["Die M-Reihe und die kurze Y-Reihe.", "Die Y-Reihe hat nur 3 Buchstaben: Ya, Yu, Yo."] },
         { "char": "ま", "romaji": "ma", "type": "choice", "difficulty": 1 }, { "char": "み", "romaji": "mi", "type": "choice", "difficulty": 1 }, { "char": "む", "romaji": "mu", "type": "choice", "difficulty": 1 }, { "char": "め", "romaji": "me", "type": "choice", "difficulty": 1 }, { "char": "も", "romaji": "mo", "type": "choice", "difficulty": 1 },
         { "char": "や", "romaji": "ya", "type": "choice", "difficulty": 1 }, { "char": "ゆ", "romaji": "yu", "type": "choice", "difficulty": 1 }, { "char": "よ", "romaji": "yo", "type": "choice", "difficulty": 1 },
         { "char": "やま", "romaji": "yama", "type": "choice", "hint": "Berg", "difficulty": 2 },
@@ -248,7 +260,7 @@
         { "jp": "いま", "kanji": "今", "romaji": "ima", "de": "Jetzt" }, { "jp": "じ", "kanji": "時", "romaji": "ji", "de": "Uhr (Suffix)" }, { "jp": "なんじ", "kanji": "何時", "romaji": "nanji", "de": "Wieviel Uhr?" }
       ],
       "content": [
-        { "id": "t16_theory", "type": "theory", "title": "Zahlen & Uhrzeit", "text": ["Zahl + Ji = Uhrzeit. 'Ichi-ji' = 1 Uhr."] },
+        { "id": "t16_theory", "type": "theory", "title": "Uhrzeit", "text": ["Zahl + Ji = Uhrzeit. 'Ichi-ji' = 1 Uhr.", "Achtung Ausnahme: 4 Uhr ist 'Yo-ji' (nicht Yon-ji) und 9 Uhr ist 'Ku-ji' (nicht Kyuu-ji)."] },
         { "question": "Wieviel Uhr ist es?", "japanese": "いま なんじ です か", "romaji": "Ima nanji desu ka", "blocks": ["いま", "なんじ", "です", "か", "なん"], "solution": ["いま", "なんじ", "です", "か"], "meaning": "What time is it now?", "difficulty": 3 },
         { "question": "Es ist 3 Uhr.", "japanese": "さんじ です", "romaji": "San-ji desu", "blocks": ["さんじ", "です", "よじ", "に"], "solution": ["さんじ", "です"], "meaning": "It is 3 o'clock.", "difficulty": 3 }
       ]
@@ -259,7 +271,7 @@
         { "jp": "りんご", "kanji": "林檎", "romaji": "ringo", "de": "Apfel" }, { "jp": "ください", "kanji": "", "romaji": "kudasai", "de": "Bitte (geben Sie mir)" }
       ],
       "content": [
-        { "id": "t17_theory", "type": "theory", "title": "Zähler (Counters)", "text": ["Japanisch hat Zählwörter. Für allgemeine Dinge nutzt man 'Hitotsu, Futatsu...'"] },
+        { "id": "t17_theory", "type": "theory", "title": "Allgemeine Zähler", "text": ["Japanisch nutzt 'Zählwörter' für verschiedene Dinge.", "Für formlose Dinge (Ideen, Bestellungen) oder runde Objekte (Äpfel) nutzt man: Hitotsu, Futatsu, Mittsu..."] },
         { "front": "ひとつ", "back": "Hitotsu (1 Stück)", "reading": "ひとつ", "difficulty": 2 },
         { "question": "Zwei Äpfel bitte.", "japanese": "りんご を ふたつ ください", "romaji": "Ringo o futatsu kudasai", "blocks": ["りんご", "を", "ふたつ", "ください", "ひとつ"], "solution": ["りんご", "を", "ふたつ", "ください"], "meaning": "Two apples please.", "difficulty": 4 }
       ]
@@ -269,7 +281,7 @@
         { "jp": "いつも", "kanji": "", "romaji": "itsumo", "de": "Immer" }, { "jp": "ときどき", "kanji": "時々", "romaji": "tokidoki", "de": "Manchmal" }, { "jp": "ぜんぜん", "kanji": "全然", "romaji": "zenzen", "de": "Überhaupt nicht (mit Negativ)" }
       ],
       "content": [
-        { "id": "t18_theory", "type": "theory", "title": "Häufigkeit", "text": ["'Zenzen' (nie/überhaupt nicht) wird immer mit der Verneinung benutzt."] },
+        { "id": "t18_theory", "type": "theory", "title": "Häufigkeit", "text": ["'Zenzen' (überhaupt nicht) ist besonders.", "Es MUSS immer mit einer Verneinung benutzt werden.", "Zenzen tabemasen = Ich esse überhaupt nicht."] },
         { "question": "Ich esse nie Sushi.", "japanese": "わたし は ぜんぜん すし を たべません", "romaji": "Watashi wa zenzen sushi o tabemasen", "blocks": ["わたし", "は", "ぜんぜん", "すし", "を", "たべません", "たべます"], "solution": ["わたし", "は", "ぜんぜん", "すし", "を", "たべません"], "meaning": "I never eat sushi.", "difficulty": 4 }
       ]
     },
@@ -278,7 +290,7 @@
         { "jp": "たべたい", "kanji": "食べたい", "romaji": "tabetai", "de": "Essen wollen" }, { "jp": "いきたい", "kanji": "行きたい", "romaji": "ikitai", "de": "Gehen wollen" }
       ],
       "content": [
-        { "id": "t19_theory", "type": "theory", "title": "Wünsche (Tai-Form)", "text": ["Ersetze '-masu' durch '-tai desu', um einen Wunsch auszudrücken."] },
+        { "id": "t19_theory", "type": "theory", "title": "Wünsche (Tai-Form)", "text": ["Ersetze das '-masu' durch '-tai', um einen Wunsch auszudrücken.", "Tabe-masu (essen) -> Tabe-tai (essen wollen).", "Grammatikalisch verhält sich das Wort jetzt wie ein i-Adjektiv!"] },
         { "question": "Ich möchte Sushi essen.", "japanese": "すし を たべたい です", "romaji": "Sushi o tabetai desu", "blocks": ["すし", "を", "たべたい", "です", "たべます"], "solution": ["すし", "を", "たべたい", "です"], "meaning": "I want to eat sushi.", "difficulty": 3 },
         { "question": "Ich möchte nach Japan gehen.", "japanese": "にほん に いきたい です", "romaji": "Nihon ni ikitai desu", "blocks": ["にほん", "に", "いきたい", "です", "いきます"], "solution": ["にほん", "に", "いきたい", "です"], "meaning": "I want to go to Japan.", "difficulty": 3 }
       ]
@@ -317,7 +329,7 @@
         { "jp": "さくら", "kanji": "桜", "romaji": "sakura", "de": "Kirschblüte" }, { "jp": "よる", "kanji": "夜", "romaji": "yoru", "de": "Nacht" }
       ],
       "content": [
-        { "id": "t22_intro", "type": "theory", "title": "Hiragana Finale", "text": ["Das sind die letzten Hiragana! 'N' ist der einzige Buchstabe ohne Vokal."] },
+        { "id": "t22_intro", "type": "theory", "title": "Hiragana Finale", "text": ["Das sind die letzten Hiragana! 'N' ist der einzige Buchstabe ohne Vokal.", "'Wo' wird fast nur als Partikel (o) benutzt."] },
         { "char": "ら", "romaji": "ra", "type": "choice", "difficulty": 1 },
         { "char": "ん", "romaji": "n", "type": "choice", "difficulty": 1 },
         { "char": "わ", "romaji": "wa", "type": "choice", "difficulty": 1 },
@@ -330,7 +342,7 @@
         { "jp": "おかあさん", "kanji": "お母さん", "romaji": "okaasan", "de": "Deine Mutter" }, { "jp": "おとうさん", "kanji": "お父さん", "romaji": "otousan", "de": "Dein Vater" }
       ],
       "content": [
-        { "id": "t23_theory", "type": "theory", "title": "Familie", "text": ["Man nutzt unterschiedliche Wörter für die eigene Familie und die Familie anderer."] },
+        { "id": "t23_theory", "type": "theory", "title": "Familie (Uchi vs Soto)", "text": ["Japaner unterscheiden streng: Sprichst du über DEINE Familie (bescheiden) oder die eines ANDEREN (höflich)?", "Haha = Meine Mutter.", "Okaasan = Deine/Ihre Mutter."] },
         { "front": "はは", "back": "Haha (Meine Mutter)", "reading": "はは", "difficulty": 2 },
         { "front": "おかあさん", "back": "Okaasan (Deine Mutter)", "reading": "おかあさん", "difficulty": 2 },
         { "front": "ちち", "back": "Chichi (Mein Vater)", "reading": "ちち", "difficulty": 2 }
@@ -349,7 +361,7 @@
         { "jp": "たべて", "kanji": "食べて", "romaji": "tabete", "de": "Iss (Te-Form)" }, { "jp": "みて", "kanji": "見て", "romaji": "mite", "de": "Sieh (Te-Form)" }
       ],
       "content": [
-        { "id": "t25_theory", "type": "theory", "title": "Te-Form (Bitte)", "text": ["Verb (Te-Form) + kudasai = Bitte tu etwas."] },
+        { "id": "t25_theory", "type": "theory", "title": "Die Te-Form (Bitte)", "text": ["Die Te-Form ist extrem wichtig, um Verben zu verbinden.", "Heute nutzen wir sie für Bitten: Te-Form + kudasai.", "Tabete kudasai = Bitte iss."] },
         { "question": "Bitte iss.", "japanese": "たべて ください", "romaji": "Tabete kudasai", "blocks": ["たべて", "ください", "たべます"], "solution": ["たべて", "ください"], "meaning": "Please eat.", "difficulty": 3 },
         { "question": "Bitte schau.", "japanese": "みて ください", "romaji": "Mite kudasai", "blocks": ["みて", "ください", "みます"], "solution": ["みて", "ください"], "meaning": "Please look.", "difficulty": 3 }
       ]
@@ -359,7 +371,7 @@
         { "jp": "います", "kanji": "", "romaji": "imasu", "de": "Sein (Hilfsverb)" }
       ],
       "content": [
-        { "id": "t26_theory", "type": "theory", "title": "Verlauf (Te-Iru)", "text": ["Te-Form + imasu = Etwas gerade tun (Verlaufsform)."] },
+        { "id": "t26_theory", "type": "theory", "title": "Verlauf (Te-Iru)", "text": ["Die Te-Form kann noch mehr!", "Te-Form + imasu = Etwas GERADE tun (Verlaufsform).", "Tabete imasu = Ich esse gerade."] },
         { "question": "Ich esse gerade.", "japanese": "わたし は たべて います", "romaji": "Watashi wa tabete imasu", "blocks": ["わたし", "は", "たべて", "います", "たべます"], "solution": ["わたし", "は", "たべて", "います"], "meaning": "I am eating.", "difficulty": 4 }
       ]
     },
@@ -394,7 +406,7 @@
         { "jp": "なまえ", "kanji": "名前", "romaji": "namae", "de": "Name" }, { "jp": "しゅみ", "kanji": "趣味", "romaji": "shumi", "de": "Hobby" }, { "jp": "ゲーム", "kanji": "", "romaji": "geemu", "de": "Games" }
       ],
       "content": [
-        { "id": "t29_intro", "type": "theory", "title": "Jikoshoukai", "text": ["Die Selbstvorstellung ist extrem wichtig in Japan."] },
+        { "id": "t29_intro", "type": "theory", "title": "Jikoshoukai", "text": ["Die Selbstvorstellung (Jikoshoukai) ist in Japan ein Ritual.", "1. Name, 2. Herkunft, 3. Hobby, 4. Yoroshiku onegaishimasu (Auf gute Zusammenarbeit)."] },
         { "question": "Mein Name ist Tanaka.", "japanese": "わたし の なまえ は たなか です", "romaji": "Watashi no namae wa Tanaka desu", "blocks": ["わたし", "の", "なまえ", "は", "たなか", "です"], "solution": ["わたし", "の", "なまえ", "は", "たなか", "です"], "meaning": "My name is Tanaka.", "difficulty": 3 },
         { "question": "Mein Hobby ist Games.", "japanese": "しゅみ は ゲーム です", "romaji": "Shumi wa geemu desu", "blocks": ["しゅみ", "は", "ゲーム", "です", "なん"], "solution": ["しゅみ", "は", "ゲーム", "です"], "meaning": "My hobby is games.", "difficulty": 3 }
       ]
@@ -404,7 +416,7 @@
         { "jp": "でんしゃ", "kanji": "電車", "romaji": "densha", "de": "Zug" }, { "jp": "がっこう", "kanji": "学校", "romaji": "gakkou", "de": "Schule" }, { "jp": "いきます", "kanji": "行きます", "romaji": "ikimasu", "de": "Gehen (höflich)" }
       ],
       "content": [
-        { "id": "t30_intro", "type": "theory", "title": "Monats-Finale", "text": ["Du hast 30 Tage geschafft! Heute nutzen wir Kanji im echten Kontext."] },
+        { "id": "t30_intro", "type": "theory", "title": "Monats-Finale", "text": ["Du hast 30 Tage geschafft!", "Heute kombinieren wir Transportmittel (De) und Ziele (Ni) mit Kanji."] },
         { "id": "t30_school", "question": "Ich gehe zur Schule.", "japanese": "がっこう に いきます", "romaji": "Gakkou ni ikimasu", "blocks": ["がっこう", "に", "いきます", "でんしゃ", "へ"], "solution": ["がっこう", "に", "いきます"], "meaning": "I go to school.", "difficulty": 3 },
         { "id": "t30_combo", "question": "Ich fahre mit dem Zug zur Schule.", "japanese": "でんしゃ で がっこう に いきます", "romaji": "Densha de gakkou ni ikimasu", "blocks": ["でんしゃ", "で", "がっこう", "に", "いきます", "へ", "を"], "solution": ["でんしゃ", "で", "がっこう", "に", "いきます"], "meaning": "I go to school by train.", "difficulty": 4 }
       ]
