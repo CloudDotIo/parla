@@ -165,7 +165,6 @@ const speak = (text) => {
 
 export default function JapaneseApp() {
   const { manifest, loadLessonContent, loading: contentLoading, error: manifestError } = useCurriculum();
-  
   const [activeTab, setActiveTab] = useState('home');
   
   // --- PERSISTENT STATE (Gespeichert im Browser) ---
@@ -178,17 +177,17 @@ export default function JapaneseApp() {
   const [currentLesson, setCurrentLesson] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [loadingLesson, setLoadingLesson] = useState(false);
-  
+
   // Data Loading States
   const [dictionary, setDictionary] = useState([]); 
   const [dictLoading, setDictLoading] = useState(false); 
   const [unlockedKana, setUnlockedKana] = useState([]);
 
   // MISTAKE SYSTEM STATE
-  const [mistakes, setMistakes] = useState([]); 
+  const [mistakes, setMistakes] = useState([]);
   // mistakeStats ist jetzt oben bei useLocalStorage
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
-  const [reviewQueue, setReviewQueue] = useState([]); 
+  const [reviewQueue, setReviewQueue] = useState([]);
   const [showReviewIntro, setShowReviewIntro] = useState(false); 
   
   // Lesson State
@@ -198,7 +197,7 @@ export default function JapaneseApp() {
   const [isFlipped, setIsFlipped] = useState(false); 
   
   // Kanji Practice State
-  const [kanjiSession, setKanjiSession] = useState(null); 
+  const [kanjiSession, setKanjiSession] = useState(null);
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
@@ -226,14 +225,15 @@ export default function JapaneseApp() {
               
               // 1. Vokabeln sammeln (für Dictionary)
               if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
-                // WICHTIG: Wir hängen die lessonId an, um später zu prüfen ob gelernt
+                 // WICHTIG: Wir hängen die lessonId an, um später zu prüfen ob gelernt
                 const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
                 allVocab = [...allVocab, ...vocabWithSource];
               }
 
               // 2. Kana sammeln (nur wenn Lektion abgeschlossen!)
               if (completedLessons.includes(lessonId) && lesson.characters) {
-                 const chars = lesson.characters.map(c => c.jp); // Wir speichern das japanische Zeichen
+                 const chars = lesson.characters.map(c => c.jp);
+                 // Wir speichern das japanische Zeichen
                  newUnlockedKana = [...newUnlockedKana, ...chars];
               }
             });
@@ -260,6 +260,7 @@ export default function JapaneseApp() {
   const addMistake = (type, data) => {
       const id = data.id || data.kanji || data.romaji; 
       setMistakeStats(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+
       const exists = mistakes.some(m => (m.data.id === id) || (m.data.kanji === id));
       if (!exists) setMistakes(prev => [...prev, { type, data, timestamp: Date.now() }]);
   };
@@ -373,14 +374,34 @@ export default function JapaneseApp() {
     setShowReviewIntro(false);
   };
 
+  const exitLesson = () => {
+    setCurrentLesson(null);
+    setIsReviewingMistakes(false);
+    setReviewQueue([]);
+    setShowReviewIntro(false);
+    setLessonIndex(0);
+    setFeedback(null);
+  };
+
+  const completeLesson = () => {
+    // Nur speichern, wenn wir in einer normalen Lektion sind (currentLesson existiert)
+    if (currentLesson && !completedLessons.includes(currentLesson.id)) {
+      setCompletedLessons([...completedLessons, currentLesson.id]);
+      setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
+    }
+    
+    // Alles zurücksetzen
+    exitLesson();
+  };
+
   const handleKanaChoice = (choice) => {
     if (!currentTask) return;
     const correct = choice === currentTask.romaji;
-    
+
     if (correct) {
       setFeedback('correct');
       speak(currentTask.char);
-      if (isReviewingMistakes) removeMistake(currentTask); 
+      if (isReviewingMistakes) removeMistake(currentTask);
     } else {
       setFeedback('incorrect');
       if (!isReviewingMistakes) addMistake('kana', currentTask); 
@@ -416,7 +437,7 @@ export default function JapaneseApp() {
 
   const nextTask = () => {
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
-    
+
     if (lessonIndex < sourceArray.length - 1) {
       setLessonIndex(lessonIndex + 1);
       setUserAnswer([]);
@@ -435,24 +456,16 @@ export default function JapaneseApp() {
     }
   };
 
-  const completeLesson = () => {
-    if (!completedLessons.includes(currentLesson.id)) {
-      setCompletedLessons([...completedLessons, currentLesson.id]);
-      setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
-    }
-    setCurrentLesson(null);
-    setIsReviewingMistakes(false);
-    setReviewQueue([]);
-  };
-
   const startKanjiSession = (deck) => {
       const shuffledQueue = [...deck.cards].sort(() => 0.5 - Math.random());
       setKanjiSession({ deckId: deck.id, title: deck.title, queue: shuffledQueue });
       setCurrentKanjiIndex(0);
       setIsKanjiFlipped(false);
   };
+
   const handleKanjiResponse = (difficulty) => {
       setIsKanjiFlipped(false);
+
       setTimeout(() => {
           const currentCard = kanjiSession.queue[currentKanjiIndex];
           let newQueue = [...kanjiSession.queue];
@@ -519,8 +532,8 @@ export default function JapaneseApp() {
                     {month.lessons.map((lesson, idx) => {
                         const isCompleted = completedLessons.includes(lesson.id);
                         const isLocked = false; 
-                        const isPreview = lesson.id === 'day_30'; 
-                        
+                        const isPreview = lesson.id === 'day_30';
+
                         return (
                             <button
                             key={lesson.id}
@@ -528,12 +541,12 @@ export default function JapaneseApp() {
                             disabled={isLocked || loadingLesson}
                             className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
                                 ${isLocked 
-                                ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' 
+                                    ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' 
                                 : isCompleted 
                                     ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
                                     : isPreview
                                         ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50'
-                                        : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'
+                                    : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'
                                 }
                             `}
                             >
@@ -623,7 +636,7 @@ export default function JapaneseApp() {
         return (
             <div className="flex flex-col h-full animate-fade-in">
                 <div className="flex items-center gap-4 mb-6 pt-2">
-                    <button onClick={() => setCurrentLesson(null)} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"><X size={24} /></button>
+                    <button onClick={exitLesson} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"><X size={24} /></button>
                     <div className="flex-1"><div className="w-full bg-slate-800 rounded-full h-2"><div className="bg-rose-500 h-2 rounded-full" style={{ width: `${progress}%` }}></div></div></div>
                 </div>
                 <div className="flex-1 flex flex-col justify-center items-center pb-20 overflow-y-auto">
@@ -666,7 +679,7 @@ export default function JapaneseApp() {
         return (
             <div className="flex flex-col h-full animate-fade-in">
                 <div className="flex items-center gap-4 mb-6 pt-2">
-                    <button onClick={() => setCurrentLesson(null)} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"><X size={24} /></button>
+                    <button onClick={exitLesson} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors"><X size={24} /></button>
                     <div className="flex-1 text-center font-bold text-red-400 text-sm tracking-widest uppercase">FEHLER WIEDERHOLUNG</div>
                 </div>
                 
@@ -719,7 +732,7 @@ export default function JapaneseApp() {
       <div className="flex flex-col h-full">
         {/* Lesson Header */}
         <div className="flex items-center gap-4 mb-6 pt-2">
-          <button onClick={() => setCurrentLesson(null)} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors">
+          <button onClick={exitLesson} className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors">
             <X size={24} />
           </button>
           <div className="flex-1">
@@ -834,7 +847,7 @@ export default function JapaneseApp() {
                    <button 
                     key={idx} 
                     onClick={() => removeBlock(idx)}
-                    className="bg-slate-700 border-b-2 border-slate-600 text-white px-4 py-2 rounded-xl font-bold shadow-md text-lg animate-pop-in hover:bg-rose-500 hover:border-rose-700 transition-colors"
+                    className="bg-slate-700 border-b-2 border-slate-600 text-white px-3 py-1.5 rounded-xl font-bold shadow-md text-base animate-pop-in hover:bg-rose-500 hover:border-rose-700 transition-colors whitespace-nowrap"
                    >
                      {block}
                    </button>
@@ -849,7 +862,7 @@ export default function JapaneseApp() {
                     <button
                       key={idx}
                       onClick={() => handleBlockClick(block)}
-                      className="bg-slate-800 border-b-4 border-slate-900 active:border-b-0 active:translate-y-1 text-slate-200 px-5 py-3 rounded-xl font-bold text-lg hover:bg-slate-700 hover:text-white hover:border-slate-800 transition-all shadow-lg"
+                      className="bg-slate-800 border-b-4 border-slate-900 active:border-b-0 active:translate-y-1 text-slate-200 px-4 py-2 rounded-xl font-bold text-base hover:bg-slate-700 hover:text-white hover:border-slate-800 transition-all shadow-lg whitespace-nowrap"
                     >
                       {block}
                     </button>
@@ -912,7 +925,7 @@ export default function JapaneseApp() {
                  Überprüfen
                </button>
              </div>
-          </div>
+           </div>
         )}
       </div>
     );
@@ -973,7 +986,7 @@ export default function JapaneseApp() {
             <X size={24} />
           </button>
           <div className="flex-1">
-             <div className="w-full bg-slate-800 rounded-full h-2">
+              <div className="w-full bg-slate-800 rounded-full h-2">
               <div 
                 className="bg-blue-500 h-2 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]" 
                 style={{ width: `${progress}%` }}
@@ -997,7 +1010,7 @@ export default function JapaneseApp() {
 
                   {/* Back */}
                   <div className="absolute w-full h-full backface-hidden rotate-y-180 flex flex-col items-center justify-center bg-slate-800 rounded-3xl border border-blue-500/30 p-6 text-center">
-                      <h3 className="text-3xl font-bold text-white mb-1">{currentCard.meaning}</h3>
+                    <h3 className="text-3xl font-bold text-white mb-1">{currentCard.meaning}</h3>
                       <div className="w-12 h-1 bg-blue-500/50 rounded-full mb-6"></div>
                       
                       <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-left w-full max-w-[240px] mb-6">
@@ -1022,7 +1035,7 @@ export default function JapaneseApp() {
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/90 backdrop-blur-md border-t border-slate-800 animate-fade-in z-20">
              <div className="max-w-md mx-auto grid grid-cols-3 gap-3">
                <button 
-                 onClick={() => handleKanjiResponse('again')}
+                  onClick={() => handleKanjiResponse('again')}
                  className="py-4 rounded-xl bg-slate-800 border border-red-900/50 text-red-400 font-bold hover:bg-red-900/20 active:scale-95 transition-all flex flex-col items-center gap-1"
                >
                  <span>Nochmal</span>
@@ -1068,12 +1081,11 @@ export default function JapaneseApp() {
            <div className="mb-8">
              <h3 className="text-purple-400 font-bold uppercase tracking-widest text-xs mb-4 border-b border-purple-500/20 pb-2">Hiragana</h3>
              <div className="grid grid-cols-5 gap-2">
-                {KANA_ROWS.map((rowData, i) => (
+                 {KANA_ROWS.map((rowData, i) => (
                     <React.Fragment key={i}>
                         {rowData.chars.map((charData, j) => {
                             if (!charData) return <div key={`${i}-${j}`} className="aspect-square"></div>; // Leeres Feld
                             const locked = !isUnlocked(charData.h);
-                            
                             return (
                                 <button
                                     key={charData.h}
@@ -1132,7 +1144,7 @@ export default function JapaneseApp() {
            
            <div className="h-8"></div> {/* Spacer bottom */}
         </div>
-      </div>
+     </div>
     );
   };
 
@@ -1147,7 +1159,6 @@ export default function JapaneseApp() {
         (word.kanji && word.kanji.includes(search))
       );
     });
-
     // 2. Sortieren: Gelernt > Ungelernt, dann Alphabetisch
     const sortedDictionary = filteredDictionary.sort((a, b) => {
         const aLearned = completedLessons.includes(a.lessonId);
@@ -1201,7 +1212,6 @@ export default function JapaneseApp() {
                 const displayChar = word.kanji || word.jp;
                 // Prüfen ob gelernt
                 const isLearned = completedLessons.includes(word.lessonId);
-
                 return (
                     <div key={idx} className={`border p-4 rounded-2xl flex items-center justify-between group transition-colors
                         ${isLearned 
