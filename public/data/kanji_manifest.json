@@ -1,16 +1,23 @@
 [
-    {
-      "id": "n5_numbers",
-      "title": "JLPT N5: Zahlen",
-      "description": "Eins bis Zehn & Hundert. Absolut essenziell.",
-      "file": "/data/kanji/n5_numbers.json",
-      "cardCount": 10
-    },
-    {
-      "id": "n5_time",
-      "title": "JLPT N5: Zeit",
-      "description": "Tag, Monat, Jahr, Zeitspanne.",
-      "file": "/data/kanji/n5_time.json",
-      "cardCount": 5
-    }
-  ]
+  {
+    "id": "n5_numbers",
+    "title": "JLPT N5: Zahlen",
+    "description": "Eins bis Zehn & Hundert. Absolut essenziell.",
+    "file": "/data/kanji/n5_numbers.json",
+    "cardCount": 10
+  },
+  {
+    "id": "n5_time",
+    "title": "JLPT N5: Zeit",
+    "description": "Tag, Monat, Jahr, Zeitspanne.",
+    "file": "/data/kanji/n5_time.json",
+    "cardCount": 5
+  },
+  {
+    "id": "n5_nature",
+    "title": "JLPT N5: Natur",
+    "description": "Elemente: Feuer, Wasser, Baum, Berg.",
+    "file": "/data/kanji/n5_nature.json",
+    "cardCount": 5
+  }
+]
