@@ -133,19 +133,17 @@ const useKanji = () => {
 // --- AUDIO FUNKTION (iOS OPTIMIERT) ---
 const speak = (text) => {
   if (!window.speechSynthesis) return;
-
   // WICHTIG: Laufende Sprache abbrechen für iOS
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'ja-JP';
-  utterance.rate = 0.9; 
+  utterance.rate = 0.9;
   utterance.volume = 1;
 
   // iOS Voice-Fix: Explizit japanische Stimme suchen
   const voices = window.speechSynthesis.getVoices();
   const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
-  
   if (japanVoice) {
     utterance.voice = japanVoice;
   }
@@ -172,17 +170,16 @@ export default function JapaneseApp() {
   const [dictionary, setDictionary] = useState([]); 
   const [dictLoading, setDictLoading] = useState(false); 
   const [unlockedKana, setUnlockedKana] = useState([]);
-
   const [mistakes, setMistakes] = useState([]);
   const [isReviewingMistakes, setIsReviewingMistakes] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]);
-  const [showReviewIntro, setShowReviewIntro] = useState(false); 
-  
+  const [showReviewIntro, setShowReviewIntro] = useState(false);
+
   const [lessonIndex, setLessonIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState([]);
   const [feedback, setFeedback] = useState(null); 
-  const [isFlipped, setIsFlipped] = useState(false); 
-  
+  const [isFlipped, setIsFlipped] = useState(false);
+
   const [kanjiSession, setKanjiSession] = useState(null);
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
@@ -232,7 +229,6 @@ export default function JapaneseApp() {
   const addMistake = (type, data) => {
       const id = data.id || data.kanji || data.romaji; 
       setMistakeStats(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-
       const exists = mistakes.some(m => (m.data.id === id) || (m.data.kanji === id));
       if (!exists) setMistakes(prev => [...prev, { type, data, timestamp: Date.now() }]);
   };
@@ -292,12 +288,14 @@ export default function JapaneseApp() {
           }
           return newArr;
       };
+
       const groups = {};
       array.forEach(item => {
         const diff = item.difficulty || 3;
         if (!groups[diff]) groups[diff] = [];
         groups[diff].push(item);
       });
+
       const sortedLevels = Object.keys(groups).sort((a, b) => a - b);
       let result = [];
       sortedLevels.forEach(level => {
@@ -321,7 +319,6 @@ export default function JapaneseApp() {
             practiceBlock.push(item);
         }
         });
-
         if (practiceBlock.length > 0) {
         processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
         }
@@ -408,7 +405,19 @@ export default function JapaneseApp() {
 
   const checkSentence = () => {
     if (!currentTask) return;
-    const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(currentTask.solution);
+    
+    const userString = JSON.stringify(userAnswer);
+    let isCorrect = false;
+
+    // 1. Prüfe auf mehrere mögliche Lösungen (neues Feature)
+    if (currentTask.solutions && Array.isArray(currentTask.solutions)) {
+        isCorrect = currentTask.solutions.some(sol => JSON.stringify(sol) === userString);
+    } 
+    // 2. Fallback auf die einzelne Standard-Lösung (altes Feature)
+    else if (currentTask.solution) {
+        isCorrect = JSON.stringify(currentTask.solution) === userString;
+    }
+
     if (isCorrect) {
       setFeedback('correct');
       speak(currentTask.japanese);
@@ -477,14 +486,12 @@ export default function JapaneseApp() {
           <p className="font-bold">Fehler beim Laden.</p>
       </div>
     );
-
     if (!manifest) return (
         <div className="flex flex-col h-full items-center justify-center text-slate-500 gap-4">
             <Loader2 className="animate-spin text-rose-500" size={48} />
             <p className="text-sm font-bold">Lade Kursplan...</p>
         </div>
     );
-
     return (
         <div className="space-y-6 pb-24 animate-fade-in overflow-y-auto h-full no-scrollbar">
             <div className="bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg shadow-rose-900/50 border border-white/10 relative overflow-hidden">
@@ -517,7 +524,8 @@ export default function JapaneseApp() {
                             onClick={() => !isLocked && startLesson(month.id, lesson)}
                             disabled={isLocked || loadingLesson}
                             className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
-                                ${isLocked ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' : isCompleted ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'}
+                                ${isLocked ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' : isCompleted ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
+                                : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'}
                             `}
                             >
                             <div className="p-4 flex items-center justify-between relative z-10">
@@ -562,7 +570,6 @@ export default function JapaneseApp() {
     }
 
     if (!currentTask) return null;
-
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
     const task = currentTask;
     const taskType = task._mistakeType || task.type || (task.question ? 'sentence' : task.front ? 'flashcard' : task.kanji ? 'kanji' : 'kana');
@@ -624,7 +631,7 @@ export default function JapaneseApp() {
                 ) : (
                     <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/90 border-t border-slate-800 animate-fade-in z-20 text-center">
                          <button onClick={() => { removeMistake(task); nextTask(); }} className="w-full max-w-md py-3 rounded-xl border border-slate-700 text-slate-400 font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-95 transition-all"><Trash2 size={16} /> Kenne ich schon</button>
-                    </div>
+                     </div>
                 )}
             </div>
         )
@@ -655,14 +662,14 @@ export default function JapaneseApp() {
 
           {taskType === 'flashcard' && (
             <div className="w-full max-w-sm animate-fade-in">
-              <div onClick={() => setIsFlipped(!isFlipped)} className="cursor-pointer perspective-1000 w-full h-96 relative group">
+               <div onClick={() => setIsFlipped(!isFlipped)} className="cursor-pointer perspective-1000 w-full h-96 relative group">
                 <div className={`w-full h-full absolute transition-all duration-500 preserve-3d rounded-3xl shadow-2xl border border-slate-700 bg-slate-800 flex flex-col items-center justify-center p-6 ${isFlipped ? 'rotate-y-180' : ''}`}>
                   <div className="absolute backface-hidden flex flex-col items-center gap-6 w-full h-full justify-center">
                     <span className="text-7xl font-black text-white">{task.front}</span>
                     <p className="text-rose-400 text-xs font-bold uppercase tracking-widest border border-rose-500/30 px-3 py-1 rounded-full bg-rose-500/10">Tap to flip</p>
                   </div>
                   <div className="absolute w-full h-full backface-hidden rotate-y-180 flex flex-col items-center justify-center bg-slate-800 rounded-3xl border border-rose-500/30">
-                     <span className="text-5xl font-black text-rose-400 mb-4">{task.reading}</span>
+                      <span className="text-5xl font-black text-rose-400 mb-4">{task.reading}</span>
                      <span className="text-xl font-medium text-slate-300">{task.back}</span>
                      <button onClick={(e) => { e.stopPropagation(); speak(task.reading); }} className="mt-8 p-4 bg-slate-700 rounded-full text-rose-400 hover:bg-rose-500 hover:text-white transition-all shadow-lg"><Volume2 size={28} /></button>
                   </div>
@@ -702,11 +709,24 @@ export default function JapaneseApp() {
                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${feedback === 'correct' ? 'bg-green-500 text-slate-900' : 'bg-white text-red-500'} shadow-lg`}>{feedback === 'correct' ? <Check size={28} strokeWidth={3} /> : <X size={28} strokeWidth={3} />}</div>
                <div>
                  <div className={`font-bold text-lg ${feedback === 'correct' ? 'text-green-400' : 'text-white'}`}>{feedback === 'correct' ? 'Ausgezeichnet!' : 'Nicht ganz...'}</div>
+                 
+                 {/* SHOW ALTERNATIVE SOLUTIONS IF CORRECT */}
+                 {feedback === 'correct' && task.solutions && task.solutions.length > 1 && (
+                    <div className="text-green-200 text-sm mt-1 font-medium">
+                      Auch richtig: <span className="italic opacity-80">
+                        {task.solutions
+                          .filter(s => JSON.stringify(s) !== JSON.stringify(userAnswer))
+                          .map(s => s.join(' '))
+                          .join(' oder ')}
+                      </span>
+                    </div>
+                 )}
+
                  {feedback === 'incorrect' && taskType !== 'kana' && taskType !== 'choice' && <div className="text-red-200 text-sm mt-1 font-mono bg-red-950/50 px-2 py-1 rounded inline-block">Lösung: {task.japanese}</div>}
                </div>
              </div>
              <div className="flex gap-2">
-                {isReviewingMistakes && feedback === 'correct' && (<button onClick={() => { removeMistake(task); nextTask(); }} className="px-4 py-3 rounded-xl bg-slate-700 text-slate-300 font-bold hover:bg-slate-600 transition-colors"><Trash2 size={20} /></button>)}
+                 {isReviewingMistakes && feedback === 'correct' && (<button onClick={() => { removeMistake(task); nextTask(); }} className="px-4 py-3 rounded-xl bg-slate-700 text-slate-300 font-bold hover:bg-slate-600 transition-colors"><Trash2 size={20} /></button>)}
                 <button onClick={nextTask} className={`px-8 py-3 rounded-xl font-bold text-slate-900 shadow-lg transition-transform active:scale-95 ${feedback === 'correct' ? 'bg-white hover:bg-green-50' : 'bg-white hover:bg-red-50'}`}>Weiter</button>
              </div>
           </div>
@@ -714,7 +734,7 @@ export default function JapaneseApp() {
         
         {!feedback && taskType !== 'flashcard' && taskType !== 'kana' && taskType !== 'choice' && taskType !== 'kanji' && taskType !== 'theory' && (
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/80 backdrop-blur-md border-t border-slate-800">
-             <div className="max-w-md mx-auto space-y-3">
+              <div className="max-w-md mx-auto space-y-3">
                <button onClick={checkSentence} disabled={userAnswer.length === 0} className={`w-full py-4 rounded-2xl font-bold text-lg transition-all shadow-lg ${userAnswer.length > 0 ? 'bg-rose-500 text-white shadow-rose-500/30 active:scale-95 hover:bg-rose-400' : 'bg-slate-800 text-slate-600 cursor-not-allowed'}`}>Überprüfen</button>
              </div>
            </div>
@@ -748,7 +768,6 @@ export default function JapaneseApp() {
 
     const currentCard = kanjiSession.queue[currentKanjiIndex];
     const progress = ((currentKanjiIndex) / kanjiSession.queue.length) * 100;
-
     return (
       <div className="flex flex-col h-full animate-fade-in">
         <div className="flex items-center gap-4 mb-6 pt-2">
@@ -756,25 +775,26 @@ export default function JapaneseApp() {
           <div className="flex-1"><div className="w-full bg-slate-800 rounded-full h-2"><div className="bg-blue-500 h-2 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]" style={{ width: `${progress}%` }}></div></div></div>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center relative pb-32">
-           <div onClick={() => setIsKanjiFlipped(!isKanjiFlipped)} className="cursor-pointer perspective-1000 w-full max-w-sm h-96 relative group">
+            <div onClick={() => setIsKanjiFlipped(!isKanjiFlipped)} className="cursor-pointer perspective-1000 w-full max-w-sm h-96 relative group">
               <div className={`w-full h-full absolute transition-all duration-500 preserve-3d rounded-3xl shadow-2xl border border-slate-700 bg-slate-800 flex flex-col items-center justify-center p-6 ${isKanjiFlipped ? 'rotate-y-180' : ''}`}>
                   <div className="absolute backface-hidden flex flex-col items-center justify-center w-full h-full">
                       <span className="text-8xl font-black text-white mb-6">{currentCard.kanji}</span>
                       <p className="text-blue-400 text-xs font-bold uppercase tracking-widest border border-blue-500/30 px-3 py-1 rounded-full bg-blue-500/10">Tap to Reveal</p>
-                  </div>
+                   </div>
                   <div className="absolute w-full h-full backface-hidden rotate-y-180 flex flex-col items-center justify-center bg-slate-800 rounded-3xl border border-blue-500/30 p-6 text-center">
                     <h3 className="text-3xl font-bold text-white mb-1">{currentCard.meaning}</h3>
                       <div className="w-12 h-1 bg-blue-500/50 rounded-full mb-6"></div>
-                      <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-left w-full max-w-[240px] mb-6">
+                       <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-left w-full max-w-[240px] mb-6">
                           <div className="text-xs text-slate-500 uppercase tracking-widest">Onyomi</div><div className="text-sm font-bold text-blue-300">{currentCard.onyomi}</div>
                           <div className="text-xs text-slate-500 uppercase tracking-widest">Kunyomi</div><div className="text-sm font-bold text-rose-300">{currentCard.kunyomi}</div>
-                      </div>
+                       </div>
                       <div className="bg-slate-900/50 p-3 rounded-xl w-full border border-slate-700/50"><div className="text-xs text-slate-500 mb-1">Beispiel</div><div className="text-sm text-slate-300">{currentCard.examples}</div></div>
                   </div>
               </div>
            </div>
         </div>
-        {isKanjiFlipped && (
+       
+         {isKanjiFlipped && (
           <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/90 backdrop-blur-md border-t border-slate-800 animate-fade-in z-20">
              <div className="max-w-md mx-auto grid grid-cols-3 gap-3">
                <button onClick={() => handleKanjiResponse('again')} className="py-4 rounded-xl bg-slate-800 border border-red-900/50 text-red-400 font-bold hover:bg-red-900/20 active:scale-95 transition-all flex flex-col items-center gap-1"><span>Nochmal</span></button>
@@ -823,7 +843,7 @@ export default function JapaneseApp() {
                             if (!charData) return <div key={`k-${i}-${j}`} className="aspect-square"></div>;
                             const locked = !isUnlocked(charData.k);
                             return (
-                                <button key={charData.k} disabled={locked} onClick={() => speak(charData.k)} className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden ${locked ? 'bg-slate-900 border-slate-800 cursor-not-allowed' : 'bg-slate-800 border-slate-600 hover:border-blue-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]'}`}>
+                                 <button key={charData.k} disabled={locked} onClick={() => speak(charData.k)} className={`aspect-square rounded-xl flex flex-col items-center justify-center border transition-all relative overflow-hidden ${locked ? 'bg-slate-900 border-slate-800 cursor-not-allowed' : 'bg-slate-800 border-slate-600 hover:border-blue-400 hover:bg-slate-700 hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]'}`}>
                                     <span className={`text-xl font-bold mb-1 ${locked ? 'text-slate-600' : 'text-white'}`}>{charData.k}</span><span className="text-[10px] uppercase font-bold text-slate-500">{charData.r}</span>
                                 </button>
                             );
@@ -847,7 +867,6 @@ export default function JapaneseApp() {
         if (!aLearned && bLearned) return 1;
         return a.romaji.localeCompare(b.romaji);
     });
-
     return (
       <div className="flex flex-col h-full animate-fade-in pb-24">
         <div className="p-6 bg-slate-900 border-b border-slate-800 sticky top-0 z-10">
@@ -884,7 +903,6 @@ export default function JapaneseApp() {
       const completedCount = completedLessons.length;
       const progressPercent = Math.min(100, Math.round((completedCount / totalDays) * 100));
       const topMistakes = Object.entries(mistakeStats).sort(([, a], [, b]) => b - a).slice(0, 5);
-
       const getSkillLevel = () => {
         const count = completedLessons.length;
         if (count >= 29) return { title: "N5 Anwärter", desc: "Du kannst dich vorstellen, über Hobbys sprechen und grundlegende Kanji lesen." };
@@ -894,7 +912,6 @@ export default function JapaneseApp() {
         if (count >= 3)  return { title: "Neuling", desc: "Du kannst einfache Sätze bilden: 'Ich bin Student', 'Ich esse Sushi'." };
         return { title: "Reisender", desc: "Du stehst ganz am Anfang. Deine Reise beginnt mit den ersten Hiragana." };
       };
-      
       const skill = getSkillLevel();
 
       return (
@@ -955,7 +972,7 @@ export default function JapaneseApp() {
                       </button>
                   </div>
               </div>
-          </div>
+           </div>
       );
   };
 
@@ -982,7 +999,7 @@ export default function JapaneseApp() {
            <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center animate-fade-in">
              <Loader2 className="animate-spin text-rose-500 mb-2" size={48} />
              <span className="text-rose-400 font-bold">Lade Lektion...</span>
-           </div>
+          </div>
         )}
         <div className="absolute inset-0 max-w-md mx-auto h-full flex flex-col p-4">
            {currentLesson || isReviewingMistakes ? (

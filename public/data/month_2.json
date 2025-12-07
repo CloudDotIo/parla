@@ -55,7 +55,10 @@
         ],
         "content": [
           { "id": "m2_d4_theory", "type": "theory", "title": "War es heiß?", "text": ["i-Adjektive Vergangenheit:", "Ersetze das 'i' am Ende durch 'katta'.", "Atsu-i -> Atsu-katta (Es war heiß).", "Samu-i -> Samu-katta (Es war kalt)."] },
-          { "id": "m2_d4_s1", "question": "Gestern war es kalt.", "japanese": "きのう は さむかった です", "romaji": "Kinou wa samukatta desu", "blocks": ["きのう", "は", "さむかった", "です", "さむい", "でした"], "solution": ["きのう", "は", "さむかった", "です"], "meaning": "Yesterday was cold.", "difficulty": 4 },
+          { "id": "m2_d4_s1", "question": "Gestern war es kalt.", "japanese": "きのう は さむかった です", "romaji": "Kinou wa samukatta desu", "blocks": ["きのう", "は", "さむかった", "です", "さむい", "でした"], "solution": ["きのう", "は", "さむかった", "です"], "solutions": [
+              ["きのう", "は", "さむかった", "です"],
+              ["きのう", "さむかった", "です"]
+          ], "meaning": "Yesterday was cold.", "difficulty": 4 },
           { "id": "m2_d4_s2", "question": "Der Film war spaßig.", "japanese": "えいが は たのしかった です", "romaji": "Eiga wa tanoshikatta desu", "blocks": ["えいが", "は", "たのしかった", "です", "たのしい", "でした"], "solution": ["えいが", "は", "たのしかった", "です"], "meaning": "The movie was fun.", "difficulty": 4 }
         ]
       },
@@ -80,7 +83,10 @@
         ],
         "content": [
           { "id": "m2_d6_theory", "type": "theory", "title": "Vergleiche", "text": ["Struktur: A wa B yori... (A ist im Vergleich zu B...).", "Nihon wa chikai desu (Japan ist nah)."] },
-          { "id": "m2_d6_s1", "question": "Sushi ist leckerer als Brot.", "japanese": "すし は パン より おいしい です", "romaji": "Sushi wa pan yori oishii desu", "blocks": ["すし", "は", "パン", "より", "おいしい", "です", "まで"], "solution": ["すし", "は", "パン", "より", "おいしい", "です"], "meaning": "Sushi is tastier than bread.", "difficulty": 4 }
+          { "id": "m2_d6_s1", "question": "Sushi ist leckerer als Brot.", "japanese": "すし は パン より おいしい です", "romaji": "Sushi wa pan yori oishii desu", "blocks": ["すし", "は", "パン", "より", "おいしい", "です", "まで"], "solution": ["すし", "は", "パン", "より", "おいしい", "です"], "solutions": [
+              ["すし", "は", "パン", "より", "おいしい", "です"],
+              ["パン", "より", "すし", "は", "おいしい", "です"]
+          ], "meaning": "Sushi is tastier than bread.", "difficulty": 4 }
         ]
       },
       "day_7": {
@@ -155,7 +161,10 @@
         ],
         "content": [
           { "id": "m2_d12_theory", "type": "theory", "title": "Ich will ein Ding", "text": ["Unterschied zu 'Tai-Form':", "Tabe-tai = Will essen (Verb).", "Kuruma ga hoshii = Will Auto (Nomen).", "Hoshii ist ein i-Adjektiv!"] },
-          { "id": "m2_d12_s1", "question": "Ich will ein Auto.", "japanese": "わたし は くるま が ほしい です", "romaji": "Watashi wa kuruma ga hoshii desu", "blocks": ["わたし", "は", "くるま", "が", "ほしい", "です", "たい"], "solution": ["わたし", "は", "くるま", "が", "ほしい", "です"], "meaning": "I want a car.", "difficulty": 3 },
+          { "id": "m2_d12_s1", "question": "Ich will ein Auto.", "japanese": "わたし は くるま が ほしい です", "romaji": "Watashi wa kuruma ga hoshii desu", "blocks": ["わたし", "は", "くるま", "が", "ほしい", "です", "たい"], "solution": ["わたし", "は", "くるま", "が", "ほしい", "です"], "solutions": [
+              ["わたし", "は", "くるま", "が", "ほしい", "です"],
+              ["くるま", "が", "ほしい", "です"]
+          ], "meaning": "I want a car.", "difficulty": 3 },
           { "id": "m2_d12_s2", "question": "Willst du Geld?", "japanese": "おかね が ほしい です か", "romaji": "Okane ga hoshii desu ka", "blocks": ["おかね", "が", "ほしい", "です", "か", "を"], "solution": ["おかね", "が", "ほしい", "です", "か"], "meaning": "Do you want money?", "difficulty": 3 }
         ]
       },
@@ -168,7 +177,10 @@
         ],
         "content": [
           { "id": "m2_d13_theory", "type": "theory", "title": "Womit reisen wir?", "text": ["Transportmittel + De.", "Densha de = Mit dem Zug.", "Ausnahme: Aruite (zu Fuß) - ohne 'de'."] },
-          { "id": "m2_d13_s1", "question": "Ich fahre mit dem Rad nach Hause.", "japanese": "じてんしゃ で うち に かえります", "romaji": "Jitensha de uchi ni kaerimasu", "blocks": ["じてんしゃ", "で", "うち", "に", "かえります", "あるいて"], "solution": ["じてんしゃ", "で", "うち", "に", "かえります"], "meaning": "I go home by bike.", "difficulty": 4 }
+          { "id": "m2_d13_s1", "question": "Ich fahre mit dem Rad nach Hause.", "japanese": "じてんしゃ で うち に かえります", "romaji": "Jitensha de uchi ni kaerimasu", "blocks": ["じてんしゃ", "で", "うち", "に", "かえります", "あるいて"], "solution": ["じてんしゃ", "で", "うち", "に", "かえります"], "solutions": [
+              ["じてんしゃ", "で", "うち", "に", "かえります"],
+              ["うち", "に", "じてんしゃ", "で", "かえります"]
+          ], "meaning": "I go home by bike.", "difficulty": 4 }
         ]
       },
       "day_14": {
