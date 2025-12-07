@@ -130,39 +130,39 @@ const useKanji = () => {
   return { decks, loadDeckContent, loading, error };
 };
 
-// --- AUDIO (iOS & Quality Fix) ---
+// --- AUDIO (Google Hack + iOS Fallback) ---
 const speak = (text) => {
-  if (!window.speechSynthesis) return;
+  if (!text) return;
 
-  // Laufende Sprache abbrechen (wichtig für iOS)
+  // 1. Immer erst laufende Sprache abbrechen (Wichtig für iOS!)
   window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'ja-JP';
-  utterance.rate = 0.9; 
-  utterance.volume = 1;
+  // 2. Wir versuchen den Google-Server direkt anzuzapfen
+  // client=tw-ob ist der Trick, der den Zugriff erlaubt
+  const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ja&client=tw-ob`;
+  const audio = new Audio(url);
 
-  // Stimmen laden
-  const voices = window.speechSynthesis.getVoices();
-  
-  // Wir suchen gezielt nach hochwertigen iOS-Stimmen oder Google-Stimmen (Chrome)
-  // Priorität: 
-  // 1. "Kyoko" oder "Otoya" (iOS Premium Stimmen)
-  // 2. Stimmen, die "Google" enthalten (Chrome Android, oft sehr gut)
-  // 3. Irgendeine japanische Stimme
-  const japanVoice = voices.find(v => 
-    (v.lang === 'ja-JP' && (v.name.includes('Kyoko') || v.name.includes('Otoya'))) ||
-    (v.lang === 'ja-JP' && v.name.includes('Google')) ||
-    v.lang === 'ja-JP'
-  );
-  
-  if (japanVoice) {
-    utterance.voice = japanVoice;
-    // iOS Safari braucht manchmal diesen "Schubs", um die Stimme wirklich zu akzeptieren
-    utterance.lang = japanVoice.lang; 
-  }
+  // 3. Versuch: Google Audio abspielen
+  audio.play()
+    .then(() => {
+      // Erfolg! Nichts weiter zu tun.
+    })
+    .catch((err) => {
+      // 4. Fallback: Wenn Google blockiert oder kein Internet da ist -> Systemstimme
+      console.warn("Google TTS blocked/offline, switching to system voice:", err);
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ja-JP';
+      utterance.rate = 0.9; 
+      utterance.volume = 1;
 
-  window.speechSynthesis.speak(utterance);
+      // iOS Voice-Fix Versuch für den Fallback
+      const voices = window.speechSynthesis.getVoices();
+      const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
+      if (japanVoice) utterance.voice = japanVoice;
+
+      window.speechSynthesis.speak(utterance);
+    });
 };
 
 // --- Main App ---
