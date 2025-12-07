@@ -1,0 +1,366 @@
+{
+    "monthId": "month_2",
+    "lessons": {
+      "day_1": {
+        "title": "Wochentage & Elemente",
+        "vocabulary": [
+          { "jp": "げつようび", "kanji": "月曜日", "romaji": "getsuyoubi", "de": "Montag (Mond-Tag)" },
+          { "jp": "かようび", "kanji": "火曜日", "romaji": "kayoubi", "de": "Dienstag (Feuer-Tag)" },
+          { "jp": "すいようび", "kanji": "水曜日", "romaji": "suiyoubi", "de": "Mittwoch (Wasser-Tag)" },
+          { "jp": "もくようび", "kanji": "木曜日", "romaji": "mokuyoubi", "de": "Donnerstag (Holz-Tag)" },
+          { "jp": "きんようび", "kanji": "金曜日", "romaji": "kinyoubi", "de": "Freitag (Gold-Tag)" },
+          { "jp": "どようび", "kanji": "土曜日", "romaji": "doyoubi", "de": "Samstag (Erde-Tag)" },
+          { "jp": "にちようび", "kanji": "日曜日", "romaji": "nichiyoubi", "de": "Sonntag (Sonnen-Tag)" }
+        ],
+        "content": [
+          { "id": "m2_d1_theory", "type": "theory", "title": "Die Elemente der Zeit", "text": ["Japanische Tage basieren auf Elementen.", "月 (Mond), 火 (Feuer), 水 (Wasser), 木 (Baum), 金 (Gold), 土 (Erde), 日 (Sonne).", "Suffix: -youbi (Wochentag)."] },
+          { "id": "m2_d1_mon", "front": "月曜日", "back": "Montag", "reading": "げつようび", "difficulty": 2 },
+          { "id": "m2_d1_fri", "front": "金曜日", "back": "Freitag", "reading": "きんようび", "difficulty": 2 },
+          { "id": "m2_d1_sent", "question": "Ist heute Freitag?", "japanese": "きょう は きんようび です か", "romaji": "Kyou wa kinyoubi desu ka", "blocks": ["きょう", "は", "きんようび", "です", "か", "なんようび"], "solution": ["きょう", "は", "きんようび", "です", "か"], "meaning": "Is today Friday?", "difficulty": 3 }
+        ]
+      },
+      "day_2": {
+        "title": "Monate & Zählen",
+        "vocabulary": [
+          { "jp": "いちがつ", "kanji": "一月", "romaji": "ichigatsu", "de": "Januar" },
+          { "jp": "しがつ", "kanji": "四月", "romaji": "shigatsu", "de": "April (Achtung Aussprache!)" },
+          { "jp": "くがつ", "kanji": "九月", "romaji": "kugatsu", "de": "September" },
+          { "jp": "なんがつ", "kanji": "何月", "romaji": "nangatsu", "de": "Welcher Monat?" }
+        ],
+        "content": [
+          { "id": "m2_d2_theory", "type": "theory", "title": "Monate sind einfach!", "text": ["Zahl + gatsu = Monat.", "1-gatsu = Januar.", "2-gatsu = Februar.", "Achtung bei 4 (shi-gatsu), 7 (shichi-gatsu) und 9 (ku-gatsu)."] },
+          { "id": "m2_d2_q1", "question": "Es ist April.", "japanese": "しがつ です", "romaji": "Shigatsu desu", "blocks": ["しがつ", "です", "よんがつ", "ます"], "solution": ["しがつ", "です"], "meaning": "It is April.", "difficulty": 3 },
+          { "id": "m2_d2_q2", "question": "Welcher Monat ist jetzt?", "japanese": "いま なんがつ です か", "romaji": "Ima nangatsu desu ka", "blocks": ["いま", "なんがつ", "です", "か", "なん"], "solution": ["いま", "なんがつ", "です", "か"], "meaning": "What month is it now?", "difficulty": 3 }
+        ]
+      },
+      "day_3": {
+        "title": "Zeiträume (Von... Bis...)",
+        "vocabulary": [
+          { "jp": "から", "kanji": "", "romaji": "kara", "de": "Von (Zeit/Ort)" },
+          { "jp": "まで", "kanji": "", "romaji": "made", "de": "Bis (Zeit/Ort)" },
+          { "jp": "かいしゃ", "kanji": "会社", "romaji": "kaisha", "de": "Firma/Arbeit" }
+        ],
+        "content": [
+          { "id": "m2_d3_theory", "type": "theory", "title": "Von A bis B", "text": ["Kara = Startpunkt.", "Made = Endpunkt.", "9-ji kara 5-ji made = Von 9 bis 5."] },
+          { "id": "m2_d3_s1", "question": "Ich arbeite von 9 bis 5.", "japanese": "くじ から ごじ まで はたらきます", "romaji": "Kuji kara goji made hatarakimasu", "blocks": ["くじ", "から", "ごじ", "まで", "はたらきます", "いきます"], "solution": ["くじ", "から", "ごじ", "まで", "はたらきます"], "meaning": "I work from 9 to 5.", "difficulty": 4 },
+          { "id": "m2_d3_s2", "question": "Von Tokio bis Osaka.", "japanese": "とうきょう から おおさか まで", "romaji": "Toukyou kara Oosaka made", "blocks": ["とうきょう", "から", "おおさか", "まで", "に"], "solution": ["とうきょう", "から", "おおさか", "まで"], "meaning": "From Tokyo to Osaka.", "difficulty": 3 }
+        ]
+      },
+      "day_4": {
+        "title": "Adjektive Vergangenheit (i)",
+        "vocabulary": [
+          { "jp": "あつい", "kanji": "暑い", "romaji": "atsui", "de": "Heiß" },
+          { "jp": "さむい", "kanji": "寒い", "romaji": "samui", "de": "Kalt" },
+          { "jp": "たのしい", "kanji": "楽しい", "romaji": "tanoshii", "de": "Spaßig" }
+        ],
+        "content": [
+          { "id": "m2_d4_theory", "type": "theory", "title": "War es heiß?", "text": ["i-Adjektive Vergangenheit:", "Ersetze das 'i' am Ende durch 'katta'.", "Atsu-i -> Atsu-katta (Es war heiß).", "Samu-i -> Samu-katta (Es war kalt)."] },
+          { "id": "m2_d4_s1", "question": "Gestern war es kalt.", "japanese": "きのう は さむかった です", "romaji": "Kinou wa samukatta desu", "blocks": ["きのう", "は", "さむかった", "です", "さむい", "でした"], "solution": ["きのう", "は", "さむかった", "です"], "meaning": "Yesterday was cold.", "difficulty": 4 },
+          { "id": "m2_d4_s2", "question": "Der Film war spaßig.", "japanese": "えいが は たのしかった です", "romaji": "Eiga wa tanoshikatta desu", "blocks": ["えいが", "は", "たのしかった", "です", "たのしい", "でした"], "solution": ["えいが", "は", "たのしかった", "です"], "meaning": "The movie was fun.", "difficulty": 4 }
+        ]
+      },
+      "day_5": {
+        "title": "Adjektive Vergangenheit (na)",
+        "vocabulary": [
+          { "jp": "ひま", "kanji": "暇", "romaji": "hima", "de": "Frei (Zeit haben)" },
+          { "jp": "かんたん", "kanji": "簡単", "romaji": "kantan", "de": "Einfach" }
+        ],
+        "content": [
+          { "id": "m2_d5_theory", "type": "theory", "title": "Na-Adjektive sind anders", "text": ["Bei Na-Adjektiven nutzt man 'deshita' (wie bei Nomen).", "Hima desu -> Hima deshita (Ich hatte frei).", "Kirei desu -> Kirei deshita (Es war schön)."] },
+          { "id": "m2_d5_s1", "question": "Die Prüfung war einfach.", "japanese": "テスト は かんたん でした", "romaji": "Tesuto wa kantan deshita", "blocks": ["テスト", "は", "かんたん", "でした", "かった", "です"], "solution": ["テスト", "は", "かんたん", "でした"], "meaning": "The test was simple.", "difficulty": 3 },
+          { "id": "m2_d5_s2", "question": "Gestern hatte ich frei.", "japanese": "きのう は ひま でした", "romaji": "Kinou wa hima deshita", "blocks": ["きのう", "は", "ひま", "でした", "ひまかった"], "solution": ["きのう", "は", "ひま", "でした"], "meaning": "I was free yesterday.", "difficulty": 3 }
+        ]
+      },
+      "day_6": {
+        "title": "Vergleich (A ist größer als B)",
+        "vocabulary": [
+          { "jp": "より", "kanji": "", "romaji": "yori", "de": "Als (Vergleich)" },
+          { "jp": "ほう", "kanji": "方", "romaji": "hou", "de": "Richtung/Seite" },
+          { "jp": "どっち", "kanji": "", "romaji": "docchi", "de": "Welches (von zwei)?" }
+        ],
+        "content": [
+          { "id": "m2_d6_theory", "type": "theory", "title": "Vergleiche", "text": ["Struktur: A wa B yori... (A ist im Vergleich zu B...).", "Nihon wa chikai desu (Japan ist nah)."] },
+          { "id": "m2_d6_s1", "question": "Sushi ist leckerer als Brot.", "japanese": "すし は パン より おいしい です", "romaji": "Sushi wa pan yori oishii desu", "blocks": ["すし", "は", "パン", "より", "おいしい", "です", "まで"], "solution": ["すし", "は", "パン", "より", "おいしい", "です"], "meaning": "Sushi is tastier than bread.", "difficulty": 4 }
+        ]
+      },
+      "day_7": {
+        "title": "Boss - Terminkalender",
+        "vocabulary": [],
+        "content": [
+          { "id": "m2_d7_boss", "type": "boss", "title": "Wochenrückblick", "text": ["Kannst du über deine Woche sprechen?", "Wochentage, Vergangenheit und Adjektive mischen."] },
+          { "id": "m2_d7_q1", "question": "Montag bis Freitag arbeite ich.", "japanese": "げつようび から きんようび まで はたらきます", "romaji": "Getsuyoubi kara kinyoubi made hatarakimasu", "blocks": ["げつようび", "から", "きんようび", "まで", "はたらきます", "やすみます"], "solution": ["げつようび", "から", "きんようび", "まで", "はたらきます"], "meaning": "I work from Mon to Fri.", "difficulty": 5 },
+          { "id": "m2_d7_q2", "question": "Der Samstag war spaßig.", "japanese": "どようび は たのしかった です", "romaji": "Doyoubi wa tanoshikatta desu", "blocks": ["どようび", "は", "たのしかった", "です", "たのしい", "でした"], "solution": ["どようび", "は", "たのしかった", "です"], "meaning": "Saturday was fun.", "difficulty": 4 }
+        ]
+      },
+      "day_8": {
+        "title": "Positionen (Oben/Unten)",
+        "vocabulary": [
+          { "jp": "うえ", "kanji": "上", "romaji": "ue", "de": "Oben / Auf" },
+          { "jp": "した", "kanji": "下", "romaji": "shita", "de": "Unten / Unter" },
+          { "jp": "なか", "kanji": "中", "romaji": "naka", "de": "Innen / In" },
+          { "jp": "つくえ", "kanji": "机", "romaji": "tsukue", "de": "Tisch" }
+        ],
+        "content": [
+          { "id": "m2_d8_theory", "type": "theory", "title": "Wo ist es genau?", "text": ["Ort + no + Position.", "Tsukue no ue = Tisch-des-Oben (Auf dem Tisch).", "Hako no naka = In der Box."] },
+          { "id": "m2_d8_s1", "question": "Auf dem Tisch ist ein Stift.", "japanese": "つくえ の うえ に ペン が あります", "romaji": "Tsukue no ue ni pen ga arimasu", "blocks": ["つくえ", "の", "うえ", "に", "ペン", "が", "あります", "した"], "solution": ["つくえ", "の", "うえ", "に", "ペン", "が", "あります"], "meaning": "There is a pen on the table.", "difficulty": 4 },
+          { "id": "m2_d8_f1", "front": "中", "back": "Naka (Innen)", "reading": "なか", "difficulty": 2 }
+        ]
+      },
+      "day_9": {
+        "title": "Positionen (Rechts/Links/Vor)",
+        "vocabulary": [
+          { "jp": "みぎ", "kanji": "右", "romaji": "migi", "de": "Rechts" },
+          { "jp": "ひだり", "kanji": "左", "romaji": "hidari", "de": "Links" },
+          { "jp": "まえ", "kanji": "前", "romaji": "mae", "de": "Vor" },
+          { "jp": "うしろ", "kanji": "後ろ", "romaji": "ushiro", "de": "Hinter" }
+        ],
+        "content": [
+          { "id": "m2_d9_theory", "type": "theory", "title": "Navigation", "text": ["Migi (rechts), Hidari (links).", "Mae (vor), Ushiro (hinter).", "Wichtig für Wegbeschreibungen."] },
+          { "id": "m2_d9_s1", "question": "Bitte gehen Sie nach rechts.", "japanese": "みぎ に いって ください", "romaji": "Migi ni itte kudasai", "blocks": ["みぎ", "に", "いって", "ください", "ひだり"], "solution": ["みぎ", "に", "いって", "ください"], "meaning": "Please go right.", "difficulty": 3 },
+          { "id": "m2_d9_flash", "front": "左", "back": "Hidari (Links)", "reading": "ひだり", "difficulty": 2 }
+        ]
+      },
+      "day_10": {
+        "title": "Zähler: Flache Dinge",
+        "vocabulary": [
+          { "jp": "いちまい", "kanji": "一枚", "romaji": "ichimai", "de": "1 Blatt/Hemd" },
+          { "jp": "にまい", "kanji": "二枚", "romaji": "nimai", "de": "2 Blatt/Hemden" },
+          { "jp": "シャツ", "kanji": "", "romaji": "shatsu", "de": "Hemd" },
+          { "jp": "かいます", "kanji": "買います", "romaji": "kaimasu", "de": "Kaufen" }
+        ],
+        "content": [
+          { "id": "m2_d10_theory", "type": "theory", "title": "Zähler: Mai", "text": ["Für alles Flache (Papier, Teller, Kleidung) nutzt man 'Mai'.", "Zahl + Mai.", "Ichi-mai, Ni-mai, San-mai."] },
+          { "id": "m2_d10_s1", "question": "Ich kaufe zwei Hemden.", "japanese": "シャツ を にまい かいます", "romaji": "Shatsu o nimai kaimasu", "blocks": ["シャツ", "を", "にまい", "かいます", "にこ", "つ"], "solution": ["シャツ", "を", "にまい", "かいます"], "meaning": "I buy two shirts.", "difficulty": 4 }
+        ]
+      },
+      "day_11": {
+        "title": "Zähler: Lange Dinge & Tiere",
+        "vocabulary": [
+          { "jp": "いっぽん", "kanji": "一本", "romaji": "ippon", "de": "1 Lang (Stift/Flasche)" },
+          { "jp": "にほん", "kanji": "二本", "romaji": "nihon", "de": "2 Lang" },
+          { "jp": "さんぼん", "kanji": "三本", "romaji": "sanbon", "de": "3 Lang" },
+          { "jp": "びーる", "kanji": "ビール", "romaji": "biiru", "de": "Bier" }
+        ],
+        "content": [
+          { "id": "m2_d11_theory", "type": "theory", "title": "Zähler: Hon", "text": ["Für lange, dünne Dinge (Stifte, Flaschen, Bäume).", "Achtung Lautwandel:", "1: Ippon, 2: Nihon, 3: Sanbon."] },
+          { "id": "m2_d11_s1", "question": "Drei Flaschen Bier bitte.", "japanese": "ビール を さんぼん ください", "romaji": "Biiru o sanbon kudasai", "blocks": ["ビール", "を", "さんぼん", "ください", "さんまい"], "solution": ["ビール", "を", "さんぼん", "ください"], "meaning": "3 beers please.", "difficulty": 4 }
+        ]
+      },
+      "day_12": {
+        "title": "Wünsche (Hoshii)",
+        "vocabulary": [
+          { "jp": "ほしい", "kanji": "欲しい", "romaji": "hoshii", "de": "Haben wollen (Adjektiv)" },
+          { "jp": "くるま", "kanji": "車", "romaji": "kuruma", "de": "Auto" },
+          { "jp": "おかね", "kanji": "お金", "romaji": "okane", "de": "Geld" }
+        ],
+        "content": [
+          { "id": "m2_d12_theory", "type": "theory", "title": "Ich will ein Ding", "text": ["Unterschied zu 'Tai-Form':", "Tabe-tai = Will essen (Verb).", "Kuruma ga hoshii = Will Auto (Nomen).", "Hoshii ist ein i-Adjektiv!"] },
+          { "id": "m2_d12_s1", "question": "Ich will ein Auto.", "japanese": "わたし は くるま が ほしい です", "romaji": "Watashi wa kuruma ga hoshii desu", "blocks": ["わたし", "は", "くるま", "が", "ほしい", "です", "たい"], "solution": ["わたし", "は", "くるま", "が", "ほしい", "です"], "meaning": "I want a car.", "difficulty": 3 },
+          { "id": "m2_d12_s2", "question": "Willst du Geld?", "japanese": "おかね が ほしい です か", "romaji": "Okane ga hoshii desu ka", "blocks": ["おかね", "が", "ほしい", "です", "か", "を"], "solution": ["おかね", "が", "ほしい", "です", "か"], "meaning": "Do you want money?", "difficulty": 3 }
+        ]
+      },
+      "day_13": {
+        "title": "Verkehrsmittel (De)",
+        "vocabulary": [
+          { "jp": "ちかてつ", "kanji": "地下鉄", "romaji": "chikatetsu", "de": "U-Bahn" },
+          { "jp": "じてんしゃ", "kanji": "自転車", "romaji": "jitensha", "de": "Fahrrad" },
+          { "jp": "あるいて", "kanji": "歩いて", "romaji": "aruite", "de": "Zu Fuß" }
+        ],
+        "content": [
+          { "id": "m2_d13_theory", "type": "theory", "title": "Womit reisen wir?", "text": ["Transportmittel + De.", "Densha de = Mit dem Zug.", "Ausnahme: Aruite (zu Fuß) - ohne 'de'."] },
+          { "id": "m2_d13_s1", "question": "Ich fahre mit dem Rad nach Hause.", "japanese": "じてんしゃ で うち に かえります", "romaji": "Jitensha de uchi ni kaerimasu", "blocks": ["じてんしゃ", "で", "うち", "に", "かえります", "あるいて"], "solution": ["じてんしゃ", "で", "うち", "に", "かえります"], "meaning": "I go home by bike.", "difficulty": 4 }
+        ]
+      },
+      "day_14": {
+        "title": "Boss - Zimmer beschreiben",
+        "vocabulary": [],
+        "content": [
+          { "id": "m2_d14_boss", "type": "boss", "title": "Wohnungsführung", "text": ["Beschreibe, was wo ist.", "Nutze Positionen (Ue, Shita) und Zähler (Hitotsu, Mai)."] },
+          { "id": "m2_d14_q1", "question": "Im Zimmer ist ein Tisch.", "japanese": "へや に つくえ が あります", "romaji": "Heya ni tsukue ga arimasu", "blocks": ["へや", "に", "つくえ", "が", "あります", "います"], "solution": ["へや", "に", "つくえ", "が", "あります"], "meaning": "There is a desk in the room.", "difficulty": 3 },
+          { "id": "m2_d14_q2", "question": "Auf dem Tisch sind 3 Fotos.", "japanese": "つくえ の うえ に しゃしん が さんまい あります", "romaji": "Tsukue no ue ni shashin ga sanmai arimasu", "blocks": ["つくえ", "の", "うえ", "に", "しゃしん", "が", "さんまい", "あります"], "solution": ["つくえ", "の", "うえ", "に", "しゃしん", "が", "さんまい", "あります"], "meaning": "There are 3 photos on the desk.", "difficulty": 5 }
+        ]
+      },
+      "day_15": {
+        "title": "Erlaubnis (Te mo ii)",
+        "vocabulary": [
+          { "jp": "とっても", "kanji": "撮っても", "romaji": "tottemo", "de": "Nehmen/Machen (Foto) - Te-Form" },
+          { "jp": "しゃしん", "kanji": "写真", "romaji": "shashin", "de": "Foto" }
+        ],
+        "content": [
+          { "id": "m2_d15_theory", "type": "theory", "title": "Darf ich das?", "text": ["Te-Form + mo ii desu ka = Darf ich ...?", "Shashin o totte mo ii desu ka = Darf ich ein Foto machen?"] },
+          { "id": "m2_d15_s1", "question": "Darf ich essen?", "japanese": "たべて も いい です か", "romaji": "Tabete mo ii desu ka", "blocks": ["たべて", "も", "いい", "です", "か", "ます"], "solution": ["たべて", "も", "いい", "です", "か"], "meaning": "May I eat?", "difficulty": 3 },
+          { "id": "m2_d15_s2", "question": "Du darfst das Foto machen.", "japanese": "しゃしん を とって も いい です", "romaji": "Shashin o totte mo ii desu", "blocks": ["しゃしん", "を", "とって", "も", "いい", "です"], "solution": ["しゃしん", "を", "とって", "も", "いい", "です"], "meaning": "You may take the photo.", "difficulty": 4 }
+        ]
+      },
+      "day_16": {
+        "title": "Verbot (Te wa ikemasen)",
+        "vocabulary": [
+          { "jp": "はいって", "kanji": "入って", "romaji": "haitte", "de": "Eintreten (Te-Form)" },
+          { "jp": "ここ", "kanji": "", "romaji": "koko", "de": "Hier" }
+        ],
+        "content": [
+          { "id": "m2_d16_theory", "type": "theory", "title": "Das ist verboten!", "text": ["Te-Form + wa ikemasen = Du darfst nicht.", "Haitte wa ikemasen = Eintritt verboten."] },
+          { "id": "m2_d16_s1", "question": "Du darfst hier nicht essen.", "japanese": "ここ で たべて は いけません", "romaji": "Koko de tabete wa ikemasen", "blocks": ["ここ", "で", "たべて", "は", "いけません", "いい", "です"], "solution": ["ここ", "で", "たべて", "は", "いけません"], "meaning": "You must not eat here.", "difficulty": 4 }
+        ]
+      },
+      "day_17": {
+        "title": "Verbinden (Te-Form)",
+        "vocabulary": [
+          { "jp": "あさ", "kanji": "朝", "romaji": "asa", "de": "Morgen" },
+          { "jp": "おきて", "kanji": "起きて", "romaji": "okite", "de": "Aufstehen (Te-Form)" },
+          { "jp": "シャワー", "kanji": "", "romaji": "shawaa", "de": "Dusche" },
+          { "jp": "あびて", "kanji": "浴びて", "romaji": "abite", "de": "Duschen (Te-Form)" }
+        ],
+        "content": [
+          { "id": "m2_d17_theory", "type": "theory", "title": "Und dann...", "text": ["Man kann Sätze mit der Te-Form verketten.", "Morgens stehe ich auf, dusche und esse.", "Asa okite, shawaa o abite, tabemasu."] },
+          { "id": "m2_d17_s1", "question": "Ich stehe auf und trinke Kaffee.", "japanese": "おきて コーヒー を のみます", "romaji": "Okite koohii o nomimasu", "blocks": ["おきて", "コーヒー", "を", "のみます", "おきます", "のんで"], "solution": ["おきて", "コーヒー", "を", "のみます"], "meaning": "I wake up and drink coffee.", "difficulty": 4 }
+        ]
+      },
+      "day_18": {
+        "title": "Zweck (Ni ikimasu)",
+        "vocabulary": [
+          { "jp": "かいもの", "kanji": "買い物", "romaji": "kaimono", "de": "Einkauf" },
+          { "jp": "デパート", "kanji": "", "romaji": "depaato", "de": "Kaufhaus" }
+        ],
+        "content": [
+          { "id": "m2_d18_theory", "type": "theory", "title": "Gehen um zu...", "text": ["Verb-Stamm (ohne Masu) + ni ikimasu.", "Tabe-ni ikimasu = Gehen um zu essen.", "Kai-ni ikimasu = Gehen um zu kaufen."] },
+          { "id": "m2_d18_s1", "question": "Ich gehe ins Kaufhaus einkaufen.", "japanese": "デパート に かいもの に いきます", "romaji": "Depaato ni kaimono ni ikimasu", "blocks": ["デパート", "に", "かいもの", "に", "いきます", "します"], "solution": ["デパート", "に", "かいもの", "に", "いきます"], "meaning": "I go to the department store for shopping.", "difficulty": 5 }
+        ]
+      },
+      "day_19": {
+        "title": "Wörterbuch-Form (Verben)",
+        "vocabulary": [
+          { "jp": "たべる", "kanji": "食べる", "romaji": "taberu", "de": "Essen (Info)" },
+          { "jp": "みる", "kanji": "見る", "romaji": "miru", "de": "Sehen (Info)" },
+          { "jp": "いく", "kanji": "行く", "romaji": "iku", "de": "Gehen (Info)" },
+          { "jp": "はなす", "kanji": "話す", "romaji": "hanasu", "de": "Sprechen (Info)" }
+        ],
+        "content": [
+          { "id": "m2_d19_theory", "type": "theory", "title": "Die Grundform", "text": ["Bisher: Masu-Form (höflich).", "Jetzt: Dictionary Form (Grundform).", "Tabemasu -> Taberu.", "Ikimasu -> Iku.", "Wichtig für Grammatik & Freunde."] },
+          { "id": "m2_d19_f1", "front": "食べる", "back": "Taberu (Essen)", "reading": "たべる", "difficulty": 2 },
+          { "id": "m2_d19_f2", "front": "行く", "back": "Iku (Gehen)", "reading": "いく", "difficulty": 2 }
+        ]
+      },
+      "day_20": {
+        "title": "Informelle Sprache",
+        "vocabulary": [
+          { "jp": "うん", "kanji": "", "romaji": "un", "de": "Ja (Kumpelhaft)" },
+          { "jp": "ううん", "kanji": "", "romaji": "uun", "de": "Nein (Kumpelhaft)" }
+        ],
+        "content": [
+          { "id": "m2_d20_theory", "type": "theory", "title": "Reden mit Freunden", "text": ["Mit Freunden lässt man 'Desu/Masu' weg.", "Tabemasu ka? -> Taberu?", "Ikimasu -> Iku."] },
+          { "id": "m2_d20_s1", "question": "Isst du Sushi? (Freund)", "japanese": "すし たべる", "romaji": "Sushi taberu?", "blocks": ["すし", "たべる", "たべます", "か"], "solution": ["すし", "たべる"], "meaning": "Eat sushi?", "difficulty": 3 },
+          { "id": "m2_d20_s2", "question": "Ja, ich esse.", "japanese": "うん たべる", "romaji": "Un, taberu", "blocks": ["うん", "たべる", "はい", "ます"], "solution": ["うん", "たべる"], "meaning": "Yeah, I eat.", "difficulty": 3 }
+        ]
+      },
+      "day_21": {
+        "title": "Boss - Regeln",
+        "vocabulary": [],
+        "content": [
+          { "id": "m2_d21_boss", "type": "boss", "title": "Der Aufpasser", "text": ["Erkläre was man darf und was nicht.", "Benutze 'Te wa ikemasen' und 'Te mo ii'."] },
+          { "id": "m2_d21_q1", "question": "Hier darfst du nicht schlafen.", "japanese": "ここ で ねて は いけません", "romaji": "Koko de nete wa ikemasen", "blocks": ["ここ", "で", "ねて", "は", "いけません", "いい"], "solution": ["ここ", "で", "ねて", "は", "いけません"], "meaning": "You must not sleep here.", "difficulty": 4 },
+          { "id": "m2_d21_q2", "question": "Darf ich Wasser trinken?", "japanese": "みず を のんで も いい です か", "romaji": "Mizu o nonde mo ii desu ka", "blocks": ["みず", "を", "のんで", "も", "いい", "です", "か"], "solution": ["みず", "を", "のんで", "も", "いい", "です", "か"], "meaning": "May I drink water?", "difficulty": 4 }
+        ]
+      },
+      "day_22": {
+        "title": "Begründung (Kara)",
+        "vocabulary": [
+          { "jp": "から", "kanji": "", "romaji": "kara", "de": "Weil (am Satzende)" },
+          { "jp": "いそがしい", "kanji": "忙しい", "romaji": "isogashii", "de": "Beschäftigt" },
+          { "jp": "じかん", "kanji": "時間", "romaji": "jikan", "de": "Zeit" }
+        ],
+        "content": [
+          { "id": "m2_d22_theory", "type": "theory", "title": "Warum?", "text": ["Grund + Kara = Weil Grund.", "Jikan ga arimasen kara = Weil ich keine Zeit habe."] },
+          { "id": "m2_d22_s1", "question": "Ich gehe nicht, weil ich beschäftigt bin.", "japanese": "いそがしい です から いきません", "romaji": "Isogashii desu kara ikimasen", "blocks": ["いそがしい", "です", "から", "いきません", "まで"], "solution": ["いそがしい", "です", "から", "いきません"], "meaning": "I won't go because I am busy.", "difficulty": 4 }
+        ]
+      },
+      "day_23": {
+        "title": "Können (Dekimasu)",
+        "vocabulary": [
+          { "jp": "できます", "kanji": "出来ます", "romaji": "dekimasu", "de": "Können / Fähig sein" },
+          { "jp": "うんてん", "kanji": "運転", "romaji": "unten", "de": "Fahren (Auto steuern)" }
+        ],
+        "content": [
+          { "id": "m2_d23_theory", "type": "theory", "title": "Ich kann das!", "text": ["Nomen + ga dekimasu.", "Nihongo ga dekimasu = Ich kann Japanisch.", "Unten ga dekimasu = Ich kann fahren."] },
+          { "id": "m2_d23_s1", "question": "Kannst du Tennis?", "japanese": "テニス が できます か", "romaji": "Tenisu ga dekimasu ka", "blocks": ["テニス", "が", "できます", "か", "を", "します"], "solution": ["テニス", "が", "できます", "か"], "meaning": "Can you play tennis?", "difficulty": 3 }
+        ]
+      },
+      "day_24": {
+        "title": "Erfahrung (Ta koto ga aru)",
+        "vocabulary": [
+          { "jp": "こと", "kanji": "事", "romaji": "koto", "de": "Sache (abstrakt)" },
+          { "jp": "すもう", "kanji": "相撲", "romaji": "sumou", "de": "Sumo" }
+        ],
+        "content": [
+          { "id": "m2_d24_theory", "type": "theory", "title": "Ich habe schon mal...", "text": ["Verb (Ta-Form) + koto ga arimasu.", "Itta koto ga arimasu = Ich war schon mal dort."] },
+          { "id": "m2_d24_s1", "question": "Ich habe schon mal Sumo gesehen.", "japanese": "すもう を みた こと が あります", "romaji": "Sumou o mita koto ga arimasu", "blocks": ["すもう", "を", "みた", "こと", "が", "あります", "みった"], "solution": ["すもう", "を", "みた", "こと", "が", "あります"], "meaning": "I have seen Sumo before.", "difficulty": 5 }
+        ]
+      },
+      "day_25": {
+        "title": "Erklärung (No desu)",
+        "vocabulary": [
+          { "jp": "んです", "kanji": "", "romaji": "ndesu", "de": "Ist so, dass... (Erklärung)" },
+          { "jp": "どうして", "kanji": "", "romaji": "doushite", "de": "Warum?" }
+        ],
+        "content": [
+          { "id": "m2_d25_theory", "type": "theory", "title": "Der Erklär-Bär", "text": ["'Ndesu' macht eine Aussage zur Erklärung.", "Doushite? (Warum?) -> Tabetan desu (Weil ich gegessen habe).", "Wichtig für natürliche Gespräche!"] },
+          { "id": "m2_d25_s1", "question": "Warum isst du nicht?", "japanese": "どうして たべません か", "romaji": "Doushite tabemasen ka", "blocks": ["どうして", "たべません", "か", "なん"], "solution": ["どうして", "たべません", "か"], "meaning": "Why don't you eat?", "difficulty": 3 },
+          { "id": "m2_d25_s2", "question": "(Weil) ich keinen Hunger habe.", "japanese": "おなか が すいていない んです", "romaji": "Onaka ga suiteinai ndesu", "blocks": ["おなか", "が", "すいていない", "んです", "ます"], "solution": ["おなか", "が", "すいていない", "んです"], "meaning": "Because I'm not hungry.", "difficulty": 5 }
+        ]
+      },
+      "day_26": {
+        "title": "Adverbien (Schnell/Gut)",
+        "vocabulary": [
+          { "jp": "はやく", "kanji": "早く", "romaji": "hayaku", "de": "Schnell / Früh" },
+          { "jp": "よく", "kanji": "", "romaji": "yoku", "de": "Oft / Gut" },
+          { "jp": "ゆっくり", "kanji": "", "romaji": "yukkuri", "de": "Langsam" }
+        ],
+        "content": [
+          { "id": "m2_d26_theory", "type": "theory", "title": "Wie mache ich es?", "text": ["i-Adjektiv -> i weg + ku.", "Hayai (schnell) -> Hayaku (schnell tun).", "Ii (gut) -> Yoku."] },
+          { "id": "m2_d26_s1", "question": "Bitte sprich langsam.", "japanese": "ゆっくり はなして ください", "romaji": "Yukkuri hanashite kudasai", "blocks": ["ゆっくり", "はなして", "ください", "はやく"], "solution": ["ゆっくり", "はなして", "ください"], "meaning": "Please speak slowly.", "difficulty": 4 },
+          { "id": "m2_d26_s2", "question": "Ich gehe früh schlafen.", "japanese": "はやく ねます", "romaji": "Hayaku nemasu", "blocks": ["はやく", "ねます", "はやい", "ねて"], "solution": ["はやく", "ねます"], "meaning": "I go to sleep early.", "difficulty": 3 }
+        ]
+      },
+      "day_27": {
+        "title": "Geben (Kuremasu)",
+        "vocabulary": [
+          { "jp": "くれます", "kanji": "", "romaji": "kuremasu", "de": "Mir geben" },
+          { "jp": "プレセント", "kanji": "", "romaji": "purezento", "de": "Geschenk" }
+        ],
+        "content": [
+          { "id": "m2_d27_theory", "type": "theory", "title": "Er gibt MIR", "text": ["Agemasu = Ich gebe dir / Du gibst ihm.", "Kuremasu = Jemand gibt MIR.", "Tanaka-san gibt mir ein Buch."] },
+          { "id": "m2_d27_s1", "question": "Er hat mir ein Geschenk gegeben.", "japanese": "かれ は プレセント を くれました", "romaji": "Kare wa purezento o kuremashita", "blocks": ["かれ", "は", "プレセント", "を", "くれました", "あげました"], "solution": ["かれ", "は", "プレセント", "を", "くれました"], "meaning": "He gave me a present.", "difficulty": 4 }
+        ]
+      },
+      "day_28": {
+        "title": "Boss - Reisebericht",
+        "vocabulary": [],
+        "content": [
+          { "id": "m2_d28_boss", "type": "boss", "title": "Urlaubserzählung", "text": ["Berichte von einer Reise.", "Ich bin gegangen (ta-form), es war spaßig (katta), ich habe Sushi gegessen (ta koto ga aru)."] },
+          { "id": "m2_d28_q1", "question": "Ich bin nach Japan gegangen.", "japanese": "にほん に いきました", "romaji": "Nihon ni ikimashita", "blocks": ["にほん", "に", "いきました", "いきます"], "solution": ["にほん", "に", "いきました"], "meaning": "I went to Japan.", "difficulty": 3 },
+          { "id": "m2_d28_q2", "question": "Es war sehr schön.", "japanese": "とても きれい でした", "romaji": "Totemo kirei deshita", "blocks": ["とても", "きれい", "でした", "です", "かった"], "solution": ["とても", "きれい", "でした"], "meaning": "It was very beautiful.", "difficulty": 4 }
+        ]
+      },
+      "day_29": {
+        "title": "Selbstvorstellung Pro",
+        "vocabulary": [
+          { "jp": "から きました", "kanji": "から来ました", "romaji": "kara kimashita", "de": "Komme aus..." },
+          { "jp": "ドイツ", "kanji": "", "romaji": "doitsu", "de": "Deutschland" },
+          { "jp": "エンジニア", "kanji": "", "romaji": "enjinia", "de": "Ingenieur" }
+        ],
+        "content": [
+          { "id": "m2_d29_intro", "type": "theory", "title": "Level Up", "text": ["Nicht nur Name.", "Sondern: Herkunft, Beruf, was du magst."] },
+          { "id": "m2_d29_s1", "question": "Ich komme aus Deutschland.", "japanese": "ドイツ から きました", "romaji": "Doitsu kara kimashita", "blocks": ["ドイツ", "から", "きました", "に", "いきました"], "solution": ["ドイツ", "から", "きました"], "meaning": "I come from Germany.", "difficulty": 4 }
+        ]
+      },
+      "day_30": {
+        "title": "Monats-Finale 2",
+        "vocabulary": [],
+        "content": [
+          { "id": "m2_d30_boss", "type": "boss", "title": "Die große Prüfung", "text": ["Monat 2 ist vorbei!", "Zeige, dass du Zeiten, Orte und Vergangenheitsformen beherrschst."] },
+          { "id": "m2_d30_q1", "question": "Gestern war ich nicht frei.", "japanese": "きのう は ひま じゃありません でした", "romaji": "Kinou wa hima ja arimasen deshita", "blocks": ["きのう", "は", "ひま", "じゃありません", "でした", "です"], "solution": ["きのう", "は", "ひま", "じゃありません", "でした"], "meaning": "I wasn't free yesterday.", "difficulty": 5 },
+          { "id": "m2_d30_q2", "question": "Weil ich krank war.", "japanese": "びょうき でした から", "romaji": "Byouki deshita kara", "blocks": ["びょうき", "でした", "から", "まで"], "solution": ["びょうき", "でした", "から"], "meaning": "Because I was sick.", "difficulty": 4 }
+        ]
+      }
+    }
+  }

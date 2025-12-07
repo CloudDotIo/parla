@@ -14,7 +14,6 @@
         { "id": "day_5", "title": "Tag 5: Navigation (Wo?)", "time": "30 Min", "type": "sentence", "description": "Nach dem Weg fragen: 'Toire wa doko desu ka?'" },
         { "id": "day_6", "title": "Tag 6: Katakana (Menüs lesen)", "time": "30 Min", "type": "kana", "description": "Kaffee, Kuchen und Hotel entziffern." },
         { "id": "day_7", "title": "Tag 7: Boss - Der Konbini", "time": "45 Min", "type": "boss", "description": "Szenario: Wasser kaufen im Supermarkt." },
-        
         { "id": "day_8", "title": "Tag 8: Hiragana (Ta-Ho)", "time": "30 Min", "type": "kana", "description": "Alphabet Erweiterung & Orts-Vokabeln." },
         { "id": "day_9", "title": "Tag 9: Das Zeigesystem", "time": "30 Min", "type": "sentence", "description": "Dieses, Jenes, Welches (Kore, Sore, Are)." },
         { "id": "day_10", "title": "Tag 10: Na-Adjektive", "time": "30 Min", "type": "flashcard", "description": "Einfache Beschreibungen." },
@@ -38,6 +37,44 @@
         { "id": "day_28", "title": "Tag 28: Boss - Reisen", "time": "45 Min", "type": "boss", "description": "Szenario: Bahnhof & Tickets." },
         { "id": "day_29", "title": "Tag 29: Selbstvorstellung", "time": "30 Min", "type": "sentence", "description": "Jikoshoukai: Name, Hobby, Alter." },
         { "id": "day_30", "title": "Tag 30: Der Abschluss (Kanji)", "time": "60 Min", "type": "boss", "description": "Kanji-Debüt & Monats-Prüfung." }
+      ]
+    },
+    {
+      "id": "month_2",
+      "title": "Monat 2: Zeit & Raum",
+      "description": "Vergangenheit, Uhrzeiten, Orte und komplexe Sätze.",
+      "contentFile": "/data/month_2.json",
+      "lessons": [
+        { "id": "day_1", "title": "Tag 1: Wochentage", "time": "30 Min", "type": "kana", "description": "Die Elemente der Woche." },
+        { "id": "day_2", "title": "Tag 2: Monate", "time": "30 Min", "type": "sentence", "description": "Januar bis Dezember." },
+        { "id": "day_3", "title": "Tag 3: Zeiträume", "time": "30 Min", "type": "sentence", "description": "Von hier bis dort." },
+        { "id": "day_4", "title": "Tag 4: Adjektive (Vergangenheit 1)", "time": "30 Min", "type": "sentence", "description": "Es war heiß." },
+        { "id": "day_5", "title": "Tag 5: Adjektive (Vergangenheit 2)", "time": "30 Min", "type": "sentence", "description": "Es war einfach." },
+        { "id": "day_6", "title": "Tag 6: Vergleiche", "time": "30 Min", "type": "sentence", "description": "Besser als das." },
+        { "id": "day_7", "title": "Tag 7: Boss - Termine", "time": "45 Min", "type": "boss", "description": "Dein Kalender." },
+        { "id": "day_8", "title": "Tag 8: Positionen 1", "time": "30 Min", "type": "flashcard", "description": "Oben, Unten, Innen." },
+        { "id": "day_9", "title": "Tag 9: Positionen 2", "time": "30 Min", "type": "flashcard", "description": "Rechts, Links, Vorne." },
+        { "id": "day_10", "title": "Tag 10: Zähler (Flach)", "time": "30 Min", "type": "sentence", "description": "Mai (Papier, Hemden)." },
+        { "id": "day_11", "title": "Tag 11: Zähler (Lang)", "time": "30 Min", "type": "sentence", "description": "Hon (Stifte, Flaschen)." },
+        { "id": "day_12", "title": "Tag 12: Wünsche (Hoshii)", "time": "30 Min", "type": "sentence", "description": "Ich will ein Auto." },
+        { "id": "day_13", "title": "Tag 13: Transport", "time": "30 Min", "type": "sentence", "description": "Mit dem Zug." },
+        { "id": "day_14", "title": "Tag 14: Boss - Wohnung", "time": "45 Min", "type": "boss", "description": "Beschreibe dein Zimmer." },
+        { "id": "day_15", "title": "Tag 15: Erlaubnis", "time": "30 Min", "type": "sentence", "description": "Te mo ii desu." },
+        { "id": "day_16", "title": "Tag 16: Verbote", "time": "30 Min", "type": "sentence", "description": "Te wa ikemasen." },
+        { "id": "day_17", "title": "Tag 17: Verbindungen", "time": "30 Min", "type": "sentence", "description": "Aufstehen und essen." },
+        { "id": "day_18", "title": "Tag 18: Zweck", "time": "30 Min", "type": "sentence", "description": "Gehen um zu..." },
+        { "id": "day_19", "title": "Tag 19: Grundform", "time": "30 Min", "type": "flashcard", "description": "Wörterbuch-Form." },
+        { "id": "day_20", "title": "Tag 20: Informal", "time": "30 Min", "type": "sentence", "description": "Mit Freunden reden." },
+        { "id": "day_21", "title": "Tag 21: Boss - Regeln", "time": "45 Min", "type": "boss", "description": "Was ist erlaubt?" },
+        { "id": "day_22", "title": "Tag 22: Begründung", "time": "30 Min", "type": "sentence", "description": "Kara (Weil)." },
+        { "id": "day_23", "title": "Tag 23: Können", "time": "30 Min", "type": "sentence", "description": "Dekimasu." },
+        { "id": "day_24", "title": "Tag 24: Erfahrung", "time": "30 Min", "type": "sentence", "description": "Ta koto ga arimasu." },
+        { "id": "day_25", "title": "Tag 25: Erklären", "time": "30 Min", "type": "sentence", "description": "No desu." },
+        { "id": "day_26", "title": "Tag 26: Adverbien", "time": "30 Min", "type": "sentence", "description": "Schnell, Gut, Langsam." },
+        { "id": "day_27", "title": "Tag 27: Geben (Kuremasu)", "time": "30 Min", "type": "sentence", "description": "Er gibt mir." },
+        { "id": "day_28", "title": "Tag 28: Boss - Reise", "time": "45 Min", "type": "boss", "description": "Erzähl vom Urlaub." },
+        { "id": "day_29", "title": "Tag 29: Intro Pro", "time": "30 Min", "type": "sentence", "description": "Herkunft & Beruf." },
+        { "id": "day_30", "title": "Tag 30: Finale", "time": "60 Min", "type": "boss", "description": "Prüfung Monat 2." }
       ]
     }
   ]
