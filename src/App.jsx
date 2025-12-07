@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
-  BookOpen, Trophy, Flame, ChevronRight, Check, X, Volume2, Home, Brain, 
+  BookOpen, Trophy, Flame, ChevronRight, ChevronDown, Check, X, Volume2, Home, Brain, 
   RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, 
   Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, 
   Loader2, LayoutGrid, RotateCcw, BarChart3 
@@ -133,7 +133,6 @@ const useKanji = () => {
 // --- AUDIO FUNKTION (iOS OPTIMIERT) ---
 const speak = (text) => {
   if (!window.speechSynthesis) return;
-  // WICHTIG: Laufende Sprache abbrechen für iOS
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -141,7 +140,6 @@ const speak = (text) => {
   utterance.rate = 0.9;
   utterance.volume = 1;
 
-  // iOS Voice-Fix: Explizit japanische Stimme suchen
   const voices = window.speechSynthesis.getVoices();
   const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
   if (japanVoice) {
@@ -184,6 +182,21 @@ export default function JapaneseApp() {
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
+  // State für ausklappbare Monate (Standard: leer, wird im useEffect befüllt)
+  const [expandedMonths, setExpandedMonths] = useState({});
+
+  // --- INIT EXPANDED MONTHS ---
+  useEffect(() => {
+    if (manifest && manifest.months && Object.keys(expandedMonths).length === 0) {
+        // Standardmäßig den ersten Monat öffnen
+        const initial = {};
+        if (manifest.months.length > 0) {
+            initial[manifest.months[0].id] = true;
+        }
+        setExpandedMonths(initial);
+    }
+  }, [manifest]);
+
   // --- DATEN LADE-LOGIK ---
   useEffect(() => {
     const fetchData = async () => {
@@ -201,11 +214,15 @@ export default function JapaneseApp() {
           
           if (data.lessons) {
             Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
+              // WICHTIG: Erstelle eine eindeutige ID (Month + Lesson)
+              const uniqueLessonId = `${month.id}_${lessonId}`;
+
               if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
-                const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
+                const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId: uniqueLessonId }));
                 allVocab = [...allVocab, ...vocabWithSource];
               }
-              if (completedLessons.includes(lessonId) && lesson.characters) {
+              // Prüfe mit unique ID
+              if (completedLessons.includes(uniqueLessonId) && lesson.characters) {
                  const chars = lesson.characters.map(c => c.jp);
                  newUnlockedKana = [...newUnlockedKana, ...chars];
               }
@@ -277,7 +294,8 @@ export default function JapaneseApp() {
         return;
     }
 
-    const fullLesson = { ...lessonMeta, ...lessonData };
+    // WICHTIG: Speichere monthId im Lesson-Objekt
+    const fullLesson = { ...lessonMeta, ...lessonData, monthId: monthId };
 
     const smartShuffle = (array) => {
       const shuffle = (arr) => {
@@ -344,9 +362,13 @@ export default function JapaneseApp() {
   };
 
   const completeLesson = () => {
-    if (currentLesson && !completedLessons.includes(currentLesson.id)) {
-      setCompletedLessons([...completedLessons, currentLesson.id]);
-      setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
+    if (currentLesson) {
+      // WICHTIG: Eindeutige ID (Month + Day)
+      const uniqueLessonId = `${currentLesson.monthId}_${currentLesson.id}`;
+      if (!completedLessons.includes(uniqueLessonId)) {
+        setCompletedLessons([...completedLessons, uniqueLessonId]);
+        setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
+      }
     }
     exitLesson();
   };
@@ -409,11 +431,9 @@ export default function JapaneseApp() {
     const userString = JSON.stringify(userAnswer);
     let isCorrect = false;
 
-    // 1. Prüfe auf mehrere mögliche Lösungen (neues Feature)
     if (currentTask.solutions && Array.isArray(currentTask.solutions)) {
         isCorrect = currentTask.solutions.some(sol => JSON.stringify(sol) === userString);
     } 
-    // 2. Fallback auf die einzelne Standard-Lösung (altes Feature)
     else if (currentTask.solution) {
         isCorrect = JSON.stringify(currentTask.solution) === userString;
     }
@@ -509,47 +529,68 @@ export default function JapaneseApp() {
                 </div>
             </div>
 
-            {manifest?.months?.map((month) => (
-                <div key={month.id} className="space-y-4">
-                    <h3 className="font-bold text-slate-400 text-sm uppercase tracking-wider px-2 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"></span>{month.title}
-                    </h3>
-                    {month.lessons.map((lesson, idx) => {
-                        const isCompleted = completedLessons.includes(lesson.id);
-                        const isLocked = false; 
-                        const isPreview = lesson.id === 'day_30';
-                        return (
-                            <button
-                            key={lesson.id}
-                            onClick={() => !isLocked && startLesson(month.id, lesson)}
-                            disabled={isLocked || loadingLesson}
-                            className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
-                                ${isLocked ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' : isCompleted ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
-                                : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'}
-                            `}
-                            >
-                            <div className="p-4 flex items-center justify-between relative z-10">
-                                <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg shrink-0 transition-colors
-                                    ${isCompleted ? 'bg-green-500 text-slate-900' : isPreview ? 'bg-yellow-500/20 text-yellow-500' : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white'}
-                                `}>
-                                    {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : idx + 1}
-                                </div>
-                                <div>
-                                    <div className="flex items-center gap-2 mb-1">
-                                    <h4 className={`font-bold ${isLocked ? 'text-slate-500' : 'text-slate-200 group-hover:text-white'}`}>{lesson.title}</h4>
-                                    {!isLocked && <span className={`text-[10px] font-bold px-2 py-0.5 border rounded-md ${isPreview ? 'bg-yellow-500/10 border-yellow-500/30 text-yellow-500' : 'bg-slate-700 border-slate-600 text-slate-300'}`}>{lesson.time}</span>}
+            {manifest?.months?.map((month) => {
+                const isExpanded = expandedMonths[month.id];
+                return (
+                <div key={month.id} className="space-y-2">
+                    {/* Collapsible Header */}
+                    <button 
+                        onClick={() => setExpandedMonths(prev => ({...prev, [month.id]: !prev[month.id]}))}
+                        className="w-full flex items-center justify-between py-2 px-2 hover:bg-slate-800/50 rounded-xl transition-colors group"
+                    >
+                        <h3 className="font-bold text-slate-400 text-sm uppercase tracking-wider flex items-center gap-3 group-hover:text-slate-300">
+                            <span className={`w-1.5 h-1.5 rounded-full shadow-[0_0_8px_rgba(244,63,94,0.8)] transition-colors ${isExpanded ? 'bg-rose-500' : 'bg-slate-600'}`}></span>
+                            {month.title}
+                        </h3>
+                        <div className="text-slate-600 group-hover:text-white transition-colors">
+                            {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+                        </div>
+                    </button>
+
+                    {/* Lesson List with Animation */}
+                    {isExpanded && (
+                        <div className="space-y-4 animate-fade-in">
+                            {month.lessons.map((lesson, idx) => {
+                                // Unique ID check
+                                const uniqueLessonId = `${month.id}_${lesson.id}`;
+                                const isCompleted = completedLessons.includes(uniqueLessonId);
+                                
+                                const isLocked = false; 
+                                const isPreview = lesson.id === 'day_30';
+                                return (
+                                    <button
+                                    key={lesson.id}
+                                    onClick={() => !isLocked && startLesson(month.id, lesson)}
+                                    disabled={isLocked || loadingLesson}
+                                    className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
+                                        ${isLocked ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' : isCompleted ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
+                                        : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'}
+                                    `}
+                                    >
+                                    <div className="p-4 flex items-center justify-between relative z-10">
+                                        <div className="flex items-center gap-4">
+                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg shrink-0 transition-colors
+                                            ${isCompleted ? 'bg-green-500 text-slate-900' : isPreview ? 'bg-yellow-500/20 text-yellow-500' : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white'}
+                                        `}>
+                                            {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : idx + 1}
+                                        </div>
+                                        <div>
+                                            <div className="flex items-center gap-2 mb-1">
+                                            <h4 className={`font-bold ${isLocked ? 'text-slate-500' : 'text-slate-200 group-hover:text-white'}`}>{lesson.title}</h4>
+                                            {!isLocked && <span className={`text-[10px] font-bold px-2 py-0.5 border rounded-md ${isPreview ? 'bg-yellow-500/10 border-yellow-500/30 text-yellow-500' : 'bg-slate-700 border-slate-600 text-slate-300'}`}>{lesson.time}</span>}
+                                            </div>
+                                            <p className="text-xs text-slate-400 line-clamp-1 group-hover:text-slate-300">{lesson.description}</p>
+                                        </div>
+                                        </div>
+                                        {!isLocked && <div className="text-slate-600 group-hover:text-rose-500 group-hover:translate-x-1 transition-all">{isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}</div>}
                                     </div>
-                                    <p className="text-xs text-slate-400 line-clamp-1 group-hover:text-slate-300">{lesson.description}</p>
-                                </div>
-                                </div>
-                                {!isLocked && <div className="text-slate-600 group-hover:text-rose-500 group-hover:translate-x-1 transition-all">{isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}</div>}
-                            </div>
-                            </button>
-                        );
-                    })}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
                 </div>
-            ))}
+            )})}
         </div>
     );
   };
