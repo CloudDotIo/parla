@@ -130,11 +130,11 @@ const useKanji = () => {
   return { decks, loadDeckContent, loading, error };
 };
 
-// --- AUDIO FUNKTION (iOS OPTIMIERT) ---
+// --- AUDIO (iOS & Quality Fix) ---
 const speak = (text) => {
   if (!window.speechSynthesis) return;
 
-  // WICHTIG: Laufende Sprache abbrechen für iOS
+  // Laufende Sprache abbrechen (wichtig für iOS)
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -142,12 +142,24 @@ const speak = (text) => {
   utterance.rate = 0.9; 
   utterance.volume = 1;
 
-  // iOS Voice-Fix: Explizit japanische Stimme suchen
+  // Stimmen laden
   const voices = window.speechSynthesis.getVoices();
-  const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
+  
+  // Wir suchen gezielt nach hochwertigen iOS-Stimmen oder Google-Stimmen (Chrome)
+  // Priorität: 
+  // 1. "Kyoko" oder "Otoya" (iOS Premium Stimmen)
+  // 2. Stimmen, die "Google" enthalten (Chrome Android, oft sehr gut)
+  // 3. Irgendeine japanische Stimme
+  const japanVoice = voices.find(v => 
+    (v.lang === 'ja-JP' && (v.name.includes('Kyoko') || v.name.includes('Otoya'))) ||
+    (v.lang === 'ja-JP' && v.name.includes('Google')) ||
+    v.lang === 'ja-JP'
+  );
   
   if (japanVoice) {
     utterance.voice = japanVoice;
+    // iOS Safari braucht manchmal diesen "Schubs", um die Stimme wirklich zu akzeptieren
+    utterance.lang = japanVoice.lang; 
   }
 
   window.speechSynthesis.speak(utterance);
