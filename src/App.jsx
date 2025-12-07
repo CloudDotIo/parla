@@ -132,11 +132,28 @@ const useKanji = () => {
   return { decks, loadDeckContent, loading, error };
 };
 
+[cite_start]// --- AUDIO FUNKTION (iOS OPTIMIERT) --- [cite: 61-62]
 const speak = (text) => {
   if (!window.speechSynthesis) return;
+
+  // 1. WICHTIG für iOS: Laufende Sprache abbrechen
+  // iOS hängt sich sonst auf, wenn man schnell hintereinander klickt.
+  window.speechSynthesis.cancel();
+
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'ja-JP';
   utterance.rate = 0.9; 
+  utterance.volume = 1; // Lautstärke explizit auf Max setzen
+
+  // 2. iOS Voice-Fix: Versuche explizit eine japanische Stimme zu laden
+  // Manchmal nimmt iOS sonst eine Standard-Stimme, die kein Japanisch kann.
+  const voices = window.speechSynthesis.getVoices();
+  const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
+  
+  if (japanVoice) {
+    utterance.voice = japanVoice;
+  }
+
   window.speechSynthesis.speak(utterance);
 };
 
