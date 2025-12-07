@@ -6,15 +6,15 @@ import {
   Loader2, LayoutGrid, RotateCcw, BarChart3 
 } from 'lucide-react';
 
-// --- PERSISTENCE HOOK (Absturzsicher) ---
+// --- PERSISTENCE HOOK (Speichert Daten im Browser) ---
 function useLocalStorage(key, initialValue) {
   const [storedValue, setStoredValue] = useState(() => {
-    if (typeof window === "undefined") return initialValue;
+    if (typeof window === "undefined") {
+      return initialValue;
+    }
     try {
       const item = window.localStorage.getItem(key);
-      const parsed = item ? JSON.parse(item) : initialValue;
-      // WICHTIG: Wenn null im Speicher steht, Fallback auf initialValue erzwingen
-      return parsed === null ? initialValue : parsed;
+      return item ? JSON.parse(item) : initialValue;
     } catch (error) {
       console.log(error);
       return initialValue;
@@ -51,7 +51,7 @@ const KANA_ROWS = [
   { row: 'n', label: 'N', chars: [{r:'n', h:'ん', k:'ン'}, null, null, null, null] },
 ];
 
-// --- Hook: Curriculum ---
+// --- Hook: Curriculum (Lektionen) ---
 const useCurriculum = () => {
   const [manifest, setManifest] = useState(null);
   const [activeMonthData, setActiveMonthData] = useState(null);
@@ -61,106 +61,105 @@ const useCurriculum = () => {
   useEffect(() => {
     fetch('/data/curriculum_manifest.json')
       .then(res => {
-        if (!res.ok) throw new Error('Manifest Error');
+        if (!res.ok) throw new Error('Manifest konnte nicht geladen werden');
         return res.json();
       })
       .then(data => setManifest(data))
-      .catch(err => { console.error(err); setError(err.message); });
+      .catch(err => {
+        console.error("Fehler:", err);
+        setError(err.message);
+      });
   }, []);
 
   const loadLessonContent = async (monthId, lessonId) => {
-    if (activeMonthData?.monthId === monthId) return activeMonthData.lessons[lessonId];
+    if (activeMonthData && activeMonthData.monthId === monthId) {
+      return activeMonthData.lessons[lessonId];
+    }
     setLoading(true);
     try {
       const response = await fetch(`/data/${monthId}.json`);
-      if (!response.ok) throw new Error('Lesson Error');
+      if (!response.ok) throw new Error(`Daten für ${monthId} nicht gefunden`);
       const data = await response.json();
       setActiveMonthData(data);
       setLoading(false);
       return data.lessons[lessonId];
     } catch (error) {
-      console.error(error);
+      console.error("Ladefehler:", error);
       setLoading(false);
       return null;
     }
   };
+
   return { manifest, loadLessonContent, loading, error };
 };
 
-// --- Hook: Kanji ---
+// --- Hook: Kanji Decks (Dynamisch laden) ---
 const useKanji = () => {
   const [decks, setDecks] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch('/data/kanji_manifest.json')
-      .then(res => res.ok ? res.json() : [])
-      .then(data => setDecks(Array.isArray(data) ? data : []))
-      .catch(err => console.error("Kanji Manifest fehlt:", err));
+      .then(res => {
+        if (!res.ok) throw new Error('Kanji Manifest nicht gefunden');
+        return res.json();
+      })
+      .then(data => setDecks(data))
+      .catch(err => {
+        console.error("Fehler:", err);
+        setError(err.message);
+      });
   }, []);
 
   const loadDeckContent = async (filename) => {
     setLoading(true);
     try {
       const res = await fetch(filename);
+      if (!res.ok) throw new Error('Deck Datei nicht gefunden');
       const data = await res.json();
       setLoading(false);
       return data.cards;
     } catch (err) {
+      console.error("Deck Ladefehler:", err);
       setLoading(false);
       return null;
     }
   };
-  return { decks, loadDeckContent, loading };
+
+  return { decks, loadDeckContent, loading, error };
 };
 
-// --- AUDIO (Hybrid: Native für Desktop, Google für Mobile) ---
+// --- AUDIO FUNKTION (iOS OPTIMIERT) ---
 const speak = (text) => {
-  if (!text) return;
+  if (!window.speechSynthesis) return;
 
-  try {
-    // 1. Immer Reset
-    window.speechSynthesis.cancel();
+  // WICHTIG: Laufende Sprache abbrechen für iOS
+  window.speechSynthesis.cancel();
 
-    // 2. Hilfsfunktion
-    const playNative = () => {
-      if (!window.speechSynthesis) return;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ja-JP';
-      utterance.rate = 0.9; 
-      utterance.volume = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
-      if (japanVoice) utterance.voice = japanVoice;
-      window.speechSynthesis.speak(utterance);
-    };
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ja-JP';
+  utterance.rate = 0.9; 
+  utterance.volume = 1;
 
-    // 3. Check
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ja&client=tw-ob`;
-      const audio = new Audio(url);
-      audio.play().catch((err) => {
-        // Fallback leise loggen
-        playNative();
-      });
-    } else {
-      playNative();
-    }
-  } catch (e) {
-    console.error("Audio error", e);
+  // iOS Voice-Fix: Explizit japanische Stimme suchen
+  const voices = window.speechSynthesis.getVoices();
+  const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
+  
+  if (japanVoice) {
+    utterance.voice = japanVoice;
   }
+
+  window.speechSynthesis.speak(utterance);
 };
 
-// --- MAIN APP ---
+// --- Main App ---
+
 export default function JapaneseApp() {
   const { manifest, loadLessonContent, loading: contentLoading, error: manifestError } = useCurriculum();
   const { decks: kanjiDecks, loadDeckContent, loading: kanjiLoading } = useKanji();
   
   const [activeTab, setActiveTab] = useState('home');
-  
-  // Sicheres Initialisieren der Arrays
   const [completedLessons, setCompletedLessons] = useLocalStorage('jap_completed_lessons', []);
   const [xp, setXP] = useLocalStorage('jap_xp', 0);
   const [streak, setStreak] = useLocalStorage('jap_streak', 1);
@@ -188,138 +187,154 @@ export default function JapaneseApp() {
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
-  // Load Dictionary Data
+  // --- DATEN LADE-LOGIK ---
   useEffect(() => {
     const fetchData = async () => {
       if ((activeTab !== 'dictionary' && activeTab !== 'kana_table') || !manifest) return;
-      if (dictionary.length > 0) return;
+      if (dictionary.length > 0 && unlockedKana.length > 0) return;
 
       setDictLoading(true);
       let allVocab = [];
       let newUnlockedKana = [];
       
-      const safeCompleted = Array.isArray(completedLessons) ? completedLessons : [];
-
       for (const month of manifest.months) {
         try {
           const res = await fetch(month.contentFile || `/data/${month.id}.json`);
-          if(res.ok) {
-            const data = await res.json();
-            if (data.lessons) {
-              Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
-                if (lesson.vocabulary) {
-                  const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
-                  allVocab = [...allVocab, ...vocabWithSource];
-                }
-                if (safeCompleted.includes(lessonId) && lesson.characters) {
-                   const chars = lesson.characters.map(c => c.jp);
-                   newUnlockedKana = [...newUnlockedKana, ...chars];
-                }
-              });
-            }
+          const data = await res.json();
+          
+          if (data.lessons) {
+            Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
+              if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
+                const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId }));
+                allVocab = [...allVocab, ...vocabWithSource];
+              }
+              if (completedLessons.includes(lessonId) && lesson.characters) {
+                 const chars = lesson.characters.map(c => c.jp);
+                 newUnlockedKana = [...newUnlockedKana, ...chars];
+              }
+            });
           }
-        } catch (err) { console.error(err); }
+        } catch (err) {
+          console.error("Fehler beim Laden:", err);
+        }
       }
-      setDictionary(Array.from(new Map(allVocab.map(item => [item.jp, item])).values()));
+      
+      const uniqueVocab = Array.from(new Map(allVocab.map(item => [item.jp, item])).values());
+      setDictionary(uniqueVocab);
       setUnlockedKana([...new Set(newUnlockedKana)]);
       setDictLoading(false);
     };
+
     fetchData();
   }, [activeTab, manifest, completedLessons]);
 
-  // Logic Helpers
+  // --- MISTAKE LOGIC ---
   const addMistake = (type, data) => {
-      if (!data) return;
-      const id = data.id || data.kanji || data.romaji || 'unknown'; 
+      const id = data.id || data.kanji || data.romaji; 
       setMistakeStats(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
-      if (!mistakes.some(m => (m.data.id === id))) setMistakes(prev => [...prev, { type, data }]);
+
+      const exists = mistakes.some(m => (m.data.id === id) || (m.data.kanji === id));
+      if (!exists) setMistakes(prev => [...prev, { type, data, timestamp: Date.now() }]);
   };
-  
+
   const removeMistake = (data) => {
-      if (!data) return;
       setMistakes(prev => prev.filter(m => m.data !== data));
   };
 
   const setupReviewPhase = () => {
-      const queue = [...mistakes].sort(() => 0.5 - Math.random()).slice(0, 10).map(m => ({ ...m.data, _mistakeType: m.type }));
+      const shuffled = [...mistakes].sort(() => 0.5 - Math.random());
+      const selected = shuffled.slice(0, 10);
+      const queue = selected.map(m => ({ ...m.data, _mistakeType: m.type }));
       setReviewQueue(queue);
       setShowReviewIntro(true); 
   };
+
+  const startReviewSession = () => {
+      setShowReviewIntro(false);
+      setIsReviewingMistakes(true);
+      setLessonIndex(0);
+      setUserAnswer([]);
+      setFeedback(null);
+      setIsFlipped(false);
+  };
+
+  // --- ACCOUNT RESET ---
   const handleResetProgress = () => {
-      if (window.confirm("Alles zurücksetzen?")) {
-          setCompletedLessons([]); setXP(0); setStreak(1); setMistakeStats({}); setMistakes([]);
+      if (window.confirm("Bist du sicher? Dein gesamter Fortschritt (XP, Lektionen, Fehler) wird unwiderruflich gelöscht.")) {
+          setCompletedLessons([]);
+          setXP(0);
+          setStreak(1);
+          setMistakeStats({});
+          setMistakes([]);
+          alert("Alles auf Anfang! Viel Erfolg beim Neustart.");
       }
   };
 
+  // --- LESSON START & LOGIC ---
   const startLesson = async (monthId, lessonMeta) => {
-    try {
-        setLoadingLesson(true);
-        const lessonData = await loadLessonContent(monthId, lessonMeta.id);
-        
-        if (!lessonData || !lessonData.content || lessonData.content.length === 0) {
-            alert("Fehler: Diese Lektion hat keinen Inhalt.");
-            setLoadingLesson(false);
-            return;
-        }
+    setLoadingLesson(true);
+    const lessonData = await loadLessonContent(monthId, lessonMeta.id);
+    setLoadingLesson(false);
 
-        const fullLesson = { ...lessonMeta, ...lessonData };
+    if (!lessonData) {
+        alert("Fehler beim Laden der Lektion.");
+        return;
+    }
 
-        const smartShuffle = (array) => {
-            const shuffle = (arr) => {
-                const newArr = [...arr];
-                for (let i = newArr.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
-                }
-                return newArr;
-            };
-            const groups = {};
-            array.forEach(item => {
-                const diff = item.difficulty || 3;
-                if (!groups[diff]) groups[diff] = [];
-                groups[diff].push(item);
-            });
-            const sortedLevels = Object.keys(groups).sort((a, b) => a - b);
-            let result = [];
-            sortedLevels.forEach(level => {
-                result = [...result, ...shuffle(groups[level])];
-            });
-            return result;
-        };
+    const fullLesson = { ...lessonMeta, ...lessonData };
 
-        let processedContent = [];
-        let practiceBlock = [];
+    const smartShuffle = (array) => {
+      const shuffle = (arr) => {
+          const newArr = [...arr];
+          for (let i = newArr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+          }
+          return newArr;
+      };
+      const groups = {};
+      array.forEach(item => {
+        const diff = item.difficulty || 3;
+        if (!groups[diff]) groups[diff] = [];
+        groups[diff].push(item);
+      });
+      const sortedLevels = Object.keys(groups).sort((a, b) => a - b);
+      let result = [];
+      sortedLevels.forEach(level => {
+        result = [...result, ...shuffle(groups[level])];
+      });
+      return result;
+    };
 
+    let processedContent = [];
+    let practiceBlock = [];
+
+    if (fullLesson.content) {
         fullLesson.content.forEach(item => {
-            if (item.type === 'theory' || item.type === 'boss') {
-                if (practiceBlock.length > 0) {
-                    processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
-                    practiceBlock = [];
-                }
-                processedContent.push(item);
-            } else {
-                practiceBlock.push(item);
+        if (item.type === 'theory' || item.type === 'boss') {
+            if (practiceBlock.length > 0) {
+            processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+            practiceBlock = [];
             }
+            processedContent.push(item);
+        } else {
+            practiceBlock.push(item);
+        }
         });
 
         if (practiceBlock.length > 0) {
-            processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
+        processedContent = [...processedContent, ...smartShuffle(practiceBlock)];
         }
-
-        setCurrentLesson({ ...fullLesson, content: processedContent });
-        setLessonIndex(0);
-        setUserAnswer([]);
-        setFeedback(null);
-        setIsFlipped(false);
-        setIsReviewingMistakes(false);
-        setReviewQueue([]);
-        setShowReviewIntro(false);
-    } catch (e) {
-        console.error(e);
-        alert("Ein Fehler ist aufgetreten.");
-    } finally {
-        setLoadingLesson(false);
     }
+
+    setCurrentLesson({ ...fullLesson, content: processedContent });
+    setLessonIndex(0);
+    setUserAnswer([]);
+    setFeedback(null);
+    setIsFlipped(false);
+    setIsReviewingMistakes(false);
+    setReviewQueue([]);
+    setShowReviewIntro(false);
   };
 
   const exitLesson = () => {
@@ -332,16 +347,14 @@ export default function JapaneseApp() {
   };
 
   const completeLesson = () => {
-    // Sicherstellen dass completedLessons ein Array ist
-    const safeCompleted = Array.isArray(completedLessons) ? completedLessons : [];
-    
-    if (currentLesson && currentLesson.id && !safeCompleted.includes(currentLesson.id)) {
-      setCompletedLessons([...safeCompleted, currentLesson.id]);
+    if (currentLesson && !completedLessons.includes(currentLesson.id)) {
+      setCompletedLessons([...completedLessons, currentLesson.id]);
       setXP(xp + 150 + (isReviewingMistakes ? 50 : 0)); 
     }
     exitLesson();
   };
 
+  // Safe accessor for current task
   const currentTask = useMemo(() => {
     if (!currentLesson && !isReviewingMistakes) return null;
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
@@ -360,41 +373,23 @@ export default function JapaneseApp() {
   }, [currentTask]);
 
   // Safe accessor for multiple choice options
-  const taskOptions = useMemo(() => {
-    if (!currentTask) return [];
-    if (currentTask.blocks) return [...currentTask.blocks].sort(() => 0.5 - Math.random());
-    if (currentTask.romaji) {
-        const pool = ['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no'].sort(() => 0.5 - Math.random());
-        const wrong = pool.filter(p => p !== currentTask.romaji).slice(0,3);
-        return [...wrong, currentTask.romaji].sort(() => 0.5 - Math.random());
-    }
-    return [];
+  const choiceOptions = useMemo(() => {
+    if (!currentTask || !currentTask.romaji) return [];
+    const pool = ['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no'].sort(() => 0.5 - Math.random());
+    const wrong = pool.filter(p => p !== currentTask.romaji).slice(0,3);
+    return [...wrong, currentTask.romaji].sort(() => 0.5 - Math.random());
   }, [currentTask]);
 
-  const handleAnswer = (userSelectedValue) => {
+  const handleKanaChoice = (choice) => {
     if (!currentTask) return;
-
-    let isCorrect = false;
-    let correctAnswerText = "";
-
-    // Fall 1: Kana / Multiple Choice
-    if (currentTask.type === 'kana' || currentTask.type === 'choice') {
-        isCorrect = userSelectedValue === currentTask.romaji;
-        correctAnswerText = currentTask.char; // Audio
-    } 
-    // Fall 2: Satzbau (Check Button Click)
-    else if (currentTask.type === 'sentence' || currentTask.type === 'boss') {
-        isCorrect = JSON.stringify(userAnswer) === JSON.stringify(currentTask.solution);
-        correctAnswerText = currentTask.japanese;
-    }
-
-    if (isCorrect) {
-        setFeedback('correct'); 
-        speak(correctAnswerText);
-        if (isReviewingMistakes) removeMistake(currentTask);
+    const correct = choice === currentTask.romaji;
+    if (correct) {
+      setFeedback('correct');
+      speak(currentTask.char);
+      if (isReviewingMistakes) removeMistake(currentTask);
     } else {
-        setFeedback('incorrect');
-        if (!isReviewingMistakes) addMistake(currentTask.type || 'unknown', currentTask);
+      setFeedback('incorrect');
+      if (!isReviewingMistakes) addMistake('kana', currentTask); 
     }
   };
 
@@ -412,8 +407,16 @@ export default function JapaneseApp() {
   };
 
   const checkSentence = () => {
-    // Wrapper für den Button-Klick beim Satzbau
-    handleAnswer(null);
+    if (!currentTask) return;
+    const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(currentTask.solution);
+    if (isCorrect) {
+      setFeedback('correct');
+      speak(currentTask.japanese);
+      if (isReviewingMistakes) removeMistake(currentTask);
+    } else {
+      setFeedback('incorrect');
+      if (!isReviewingMistakes) addMistake('sentence', currentTask);
+    }
   };
 
   const nextTask = () => {
@@ -482,9 +485,6 @@ export default function JapaneseApp() {
         </div>
     );
 
-    // Sicherheits-Check für completedLessons
-    const safeCompleted = Array.isArray(completedLessons) ? completedLessons : [];
-
     return (
         <div className="space-y-6 pb-24 animate-fade-in overflow-y-auto h-full no-scrollbar">
             <div className="bg-gradient-to-br from-rose-600 via-rose-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg shadow-rose-900/50 border border-white/10 relative overflow-hidden">
@@ -508,7 +508,7 @@ export default function JapaneseApp() {
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"></span>{month.title}
                     </h3>
                     {month.lessons.map((lesson, idx) => {
-                        const isCompleted = safeCompleted.includes(lesson.id);
+                        const isCompleted = completedLessons.includes(lesson.id);
                         const isLocked = false; 
                         const isPreview = lesson.id === 'day_30';
                         return (
@@ -561,16 +561,7 @@ export default function JapaneseApp() {
         )
     }
 
-    if (!currentTask) {
-        return (
-            <div className="flex flex-col h-full items-center justify-center p-6 text-center animate-fade-in">
-                <AlertCircle className="text-red-500 mb-4" size={48} />
-                <h2 className="text-xl font-bold text-white mb-2">Ups!</h2>
-                <p className="text-slate-400 mb-6">Diese Lektion scheint leer zu sein.</p>
-                <button onClick={exitLesson} className="px-6 py-3 bg-slate-800 rounded-xl font-bold text-white">Zurück zur Übersicht</button>
-            </div>
-        );
-    }
+    if (!currentTask) return null;
 
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson.content;
     const task = currentTask;
@@ -655,8 +646,8 @@ export default function JapaneseApp() {
                 {task.hint && <div className="absolute bottom-4 left-0 right-0 text-slate-500 text-sm font-bold">{task.hint}</div>}
               </div>
               <div className="grid grid-cols-2 gap-4 w-full">
-                {taskOptions.map((opt, i) => (
-                  <button key={i} onClick={() => handleAnswer(opt)} disabled={feedback !== null} className={`p-6 rounded-2xl text-2xl font-bold border-b-4 transition-all active:border-b-0 active:translate-y-1 overflow-hidden text-ellipsis whitespace-nowrap ${feedback === 'correct' && opt === task.romaji ? 'bg-green-500 border-green-700 text-white' : feedback === 'incorrect' && opt !== task.romaji ? 'bg-slate-800 border-slate-700 text-slate-600 opacity-50' : 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700'}`}>{opt}</button>
+                {choiceOptions.map((opt, i) => (
+                  <button key={i} onClick={() => handleKanaChoice(opt)} disabled={feedback !== null} className={`p-6 rounded-2xl text-2xl font-bold border-b-4 transition-all active:border-b-0 active:translate-y-1 overflow-hidden text-ellipsis whitespace-nowrap ${feedback === 'correct' && opt === task.romaji ? 'bg-green-500 border-green-700 text-white' : feedback === 'incorrect' && opt !== task.romaji ? 'bg-slate-800 border-slate-700 text-slate-600 opacity-50' : 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700'}`}>{opt}</button>
                 ))}
               </div>
             </div>
@@ -849,13 +840,9 @@ export default function JapaneseApp() {
 
   const renderDictionary = () => {
     const filteredDictionary = dictionary.filter(word => word.romaji.toLowerCase().includes(searchTerm.toLowerCase()) || word.de.toLowerCase().includes(searchTerm.toLowerCase()) || word.jp.includes(searchTerm.toLowerCase()));
-    
-    // Sicherstellen dass completedLessons ein Array ist
-    const safeCompleted = Array.isArray(completedLessons) ? completedLessons : [];
-
     const sortedDictionary = filteredDictionary.sort((a, b) => {
-        const aLearned = safeCompleted.includes(a.lessonId);
-        const bLearned = safeCompleted.includes(b.lessonId);
+        const aLearned = completedLessons.includes(a.lessonId);
+        const bLearned = completedLessons.includes(b.lessonId);
         if (aLearned && !bLearned) return -1;
         if (!aLearned && bLearned) return 1;
         return a.romaji.localeCompare(b.romaji);
@@ -875,7 +862,7 @@ export default function JapaneseApp() {
             {!dictLoading && sortedDictionary.length === 0 && <div className="text-center py-20 text-slate-500"><p>Keine Wörter gefunden.</p></div>}
             {sortedDictionary.map((word, idx) => {
                 const displayChar = word.kanji || word.jp;
-                const isLearned = safeCompleted.includes(word.lessonId);
+                const isLearned = completedLessons.includes(word.lessonId);
                 return (
                     <div key={idx} className={`border p-4 rounded-2xl flex items-center justify-between group transition-colors ${isLearned ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800' : 'bg-slate-900/30 border-slate-800 opacity-60'}`}>
                         <div className="flex items-center gap-4">
@@ -886,7 +873,7 @@ export default function JapaneseApp() {
                     </div>
                 )
             })}
-            {!dictLoading && <div className="text-center text-xs text-slate-600 mt-8 mb-4">{dictionary.length} Wörter in der Datenbank ({sortedDictionary.filter(w => safeCompleted.includes(w.lessonId)).length} gelernt)</div>}
+            {!dictLoading && <div className="text-center text-xs text-slate-600 mt-8 mb-4">{dictionary.length} Wörter in der Datenbank ({sortedDictionary.filter(w => completedLessons.includes(w.lessonId)).length} gelernt)</div>}
         </div>
       </div>
     );
@@ -894,13 +881,12 @@ export default function JapaneseApp() {
 
   const renderProfile = () => {
       const totalDays = 30;
-      const safeCompleted = Array.isArray(completedLessons) ? completedLessons : [];
-      const completedCount = safeCompleted.length;
+      const completedCount = completedLessons.length;
       const progressPercent = Math.min(100, Math.round((completedCount / totalDays) * 100));
       const topMistakes = Object.entries(mistakeStats).sort(([, a], [, b]) => b - a).slice(0, 5);
 
       const getSkillLevel = () => {
-        const count = safeCompleted.length;
+        const count = completedLessons.length;
         if (count >= 29) return { title: "N5 Anwärter", desc: "Du kannst dich vorstellen, über Hobbys sprechen und grundlegende Kanji lesen." };
         if (count >= 22) return { title: "Fortgeschrittener Anfänger", desc: "Du kannst Wünsche äußern ('Ich will...') und Leute höflich um etwas bitten." };
         if (count >= 15) return { title: "Tourist", desc: "Du kannst nach der Uhrzeit fragen, Preise verstehen und im Supermarkt einkaufen." };
