@@ -131,13 +131,10 @@ const useKanji = () => {
 };
 
 // --- AUDIO FUNKTION (iOS OPTIMIERT & BUGFIXED) ---
-// Globale Variable verhindert Garbage Collection Bug in Chrome
 let activeUtterance = null;
 
 const speak = (text) => {
   if (!window.speechSynthesis) return;
-  
-  // WICHTIG: Laufende Sprache abbrechen für iOS/Überlappung
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -145,14 +142,12 @@ const speak = (text) => {
   utterance.rate = 0.9;
   utterance.volume = 1;
 
-  // iOS Voice-Fix: Explizit japanische Stimme suchen
   const voices = window.speechSynthesis.getVoices();
   const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
   if (japanVoice) {
     utterance.voice = japanVoice;
   }
 
-  // FIX: Referenz halten, damit GC nicht das Audio stoppt
   activeUtterance = utterance;
   utterance.onend = () => { activeUtterance = null; };
 
@@ -192,11 +187,9 @@ export default function JapaneseApp() {
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
-  // State für ausklappbare Monate
   const [expandedMonths, setExpandedMonths] = useState({});
 
-  // --- AUDIO WARM-UP & INIT ---
-  // Lädt Stimmen sofort beim Start, damit der erste Klick nicht verzögert ist
+  // --- AUDIO WARM-UP ---
   useEffect(() => {
     const loadVoices = () => {
         if (window.speechSynthesis) {
@@ -392,14 +385,12 @@ export default function JapaneseApp() {
     exitLesson();
   };
 
-  // Safe accessor for current task
   const currentTask = useMemo(() => {
     if (!currentLesson && !isReviewingMistakes) return null;
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
     return sourceArray ? sourceArray[lessonIndex] : null;
   }, [currentLesson, isReviewingMistakes, reviewQueue, lessonIndex]);
 
-  // Safe accessor for shuffled options
   const shuffledOptions = useMemo(() => {
     if (!currentTask || !currentTask.blocks) return [];
     const shuffled = [...currentTask.blocks];
@@ -410,7 +401,6 @@ export default function JapaneseApp() {
     return shuffled;
   }, [currentTask]);
 
-  // Safe accessor for multiple choice options
   const choiceOptions = useMemo(() => {
     if (!currentTask || !currentTask.romaji) return [];
     const pool = ['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no'].sort(() => 0.5 - Math.random());
@@ -487,7 +477,6 @@ export default function JapaneseApp() {
     }
   };
 
-  // --- KANJI LOGIC ---
   const startKanjiSession = async (deckMeta) => {
       const cards = await loadDeckContent(deckMeta.file);
       if (cards && cards.length > 0) {
@@ -550,6 +539,19 @@ export default function JapaneseApp() {
 
             {manifest?.months?.map((month) => {
                 const isExpanded = expandedMonths[month.id];
+                
+                // === SPECIALS LOGIC ===
+                // Prüfen ob es ein Special Modul ist (z.B. ID enthält 'expression' oder 'special')
+                const isSpecial = month.id === 'expressions'; 
+                
+                // Style-Variablen basierend auf "Special"-Status
+                const headerColor = isSpecial ? 'text-amber-400 group-hover:text-amber-300' : 'text-slate-400 group-hover:text-slate-300';
+                const dotColor = isSpecial ? 'bg-amber-500' : 'bg-rose-500';
+                const shadowColor = isSpecial ? 'shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'shadow-[0_0_8px_rgba(244,63,94,0.8)]';
+                const iconColor = isSpecial ? 'text-amber-500' : 'text-slate-600';
+                const cardBorder = isSpecial ? 'border-amber-500/30 bg-amber-500/5 hover:border-amber-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750';
+                const numberBoxColor = isSpecial ? 'bg-amber-500/20 text-amber-500' : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white';
+
                 return (
                 <div key={month.id} className="space-y-2">
                     {/* Collapsible Header */}
@@ -557,11 +559,11 @@ export default function JapaneseApp() {
                         onClick={() => setExpandedMonths(prev => ({...prev, [month.id]: !prev[month.id]}))}
                         className="w-full flex items-center justify-between py-2 px-2 hover:bg-slate-800/50 rounded-xl transition-colors group"
                     >
-                        <h3 className="font-bold text-slate-400 text-sm uppercase tracking-wider flex items-center gap-3 group-hover:text-slate-300">
-                            <span className={`w-1.5 h-1.5 rounded-full shadow-[0_0_8px_rgba(244,63,94,0.8)] transition-colors ${isExpanded ? 'bg-rose-500' : 'bg-slate-600'}`}></span>
+                        <h3 className={`font-bold text-sm uppercase tracking-wider flex items-center gap-3 ${headerColor}`}>
+                            <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isExpanded ? `${dotColor} ${shadowColor}` : 'bg-slate-600'}`}></span>
                             {month.title}
                         </h3>
-                        <div className="text-slate-600 group-hover:text-white transition-colors">
+                        <div className={`${isExpanded ? (isSpecial ? 'text-amber-500' : 'text-white') : 'text-slate-600'} transition-colors`}>
                             {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                         </div>
                     </button>
@@ -572,9 +574,9 @@ export default function JapaneseApp() {
                             {month.lessons.map((lesson, idx) => {
                                 const uniqueLessonId = `${month.id}_${lesson.id}`;
                                 const isCompleted = completedLessons.includes(uniqueLessonId);
-                                
                                 const isLocked = false; 
                                 const isPreview = lesson.id === 'day_30';
+                                
                                 return (
                                     <button
                                     key={lesson.id}
@@ -582,15 +584,15 @@ export default function JapaneseApp() {
                                     disabled={isLocked || loadingLesson}
                                     className={`w-full text-left group relative overflow-hidden rounded-2xl border transition-all duration-300
                                         ${isLocked ? 'border-slate-800 bg-slate-900/50 opacity-40 cursor-not-allowed' : isCompleted ? 'border-green-500/30 bg-green-500/10 hover:bg-green-500/20' 
-                                        : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : 'border-slate-700 bg-slate-800 hover:border-rose-500/50 hover:bg-slate-750 hover:translate-x-1'}
+                                        : isPreview ? 'border-yellow-500/30 bg-yellow-500/5 hover:border-yellow-500/50' : cardBorder}
                                     `}
                                     >
                                     <div className="p-4 flex items-center justify-between relative z-10">
                                         <div className="flex items-center gap-4">
                                         <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg shrink-0 transition-colors
-                                            ${isCompleted ? 'bg-green-500 text-slate-900' : isPreview ? 'bg-yellow-500/20 text-yellow-500' : 'bg-slate-700 text-rose-400 group-hover:bg-rose-500 group-hover:text-white'}
+                                            ${isCompleted ? 'bg-green-500 text-slate-900' : isPreview ? 'bg-yellow-500/20 text-yellow-500' : numberBoxColor}
                                         `}>
-                                            {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : idx + 1}
+                                            {isCompleted ? <Check size={20} strokeWidth={3} /> : isPreview ? <Zap size={20} fill="currentColor" /> : (isSpecial ? <Star size={20} fill="currentColor" /> : idx + 1)}
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-2 mb-1">
@@ -600,7 +602,7 @@ export default function JapaneseApp() {
                                             <p className="text-xs text-slate-400 line-clamp-1 group-hover:text-slate-300">{lesson.description}</p>
                                         </div>
                                         </div>
-                                        {!isLocked && <div className="text-slate-600 group-hover:text-rose-500 group-hover:translate-x-1 transition-all">{isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}</div>}
+                                        {!isLocked && <div className={`${iconColor} group-hover:translate-x-1 transition-all`}>{isCompleted ? <RefreshCw size={18} /> : <ChevronRight size={20} />}</div>}
                                     </div>
                                     </button>
                                 );

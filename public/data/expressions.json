@@ -5,87 +5,19 @@
         "title": "Zustimmung & Ablehnung",
         "time": "15 Min",
         "type": "flashcard",
-        "description": "Wichtige Phrasen für Diskussionen aus dem Video.",
+        "description": "Wichtige Phrasen: 'Das stimmt', 'Auf keinen Fall' etc.",
         "content": [
-          { 
-            "id": "exp_intro", 
-            "type": "theory", 
-            "title": "Meinung äußern", 
-            "text": [
-              "Lerne 10 wichtige Ausdrücke, um zuzustimmen oder zu widersprechen.",
-              "Vom einfachen 'Gefällt mir' bis zu 'Das wollte ich auch gerade sagen'."
-            ] 
-          },
-          { 
-            "id": "exp_1", 
-            "front": "賛成できます", 
-            "reading": "さんせい できます", 
-            "back": "Sansei dekimasu (Ich stimme zu)", 
-            "difficulty": 3 
-          },
-          { 
-            "id": "exp_2", 
-            "front": "賛成できません", 
-            "reading": "さんせい できません", 
-            "back": "Sansei dekimasen (Ich stimme nicht zu)", 
-            "difficulty": 3 
-          },
-          { 
-            "id": "exp_3", 
-            "front": "いいね", 
-            "reading": "いい ね", 
-            "back": "Ii ne (Klingt gut / Gefällt mir)", 
-            "difficulty": 1 
-          },
-          { 
-            "id": "exp_4", 
-            "front": "間違いありません", 
-            "reading": "まちがい ありません", 
-            "back": "Machigai arimasen (Zweifellos / Das stimmt sicher)", 
-            "difficulty": 4 
-          },
-          { 
-            "id": "exp_5", 
-            "front": "その通りです", 
-            "reading": "その とおり です", 
-            "back": "Sono toori desu (Genau so ist es / Exakt)", 
-            "difficulty": 3 
-          },
-          { 
-            "id": "exp_6", 
-            "front": "今言おうと思っていました", 
-            "reading": "いま いおう と おもって いました", 
-            "back": "Ima iou to omotte imashita (Das wollte ich gerade sagen)", 
-            "difficulty": 5 
-          },
-          { 
-            "id": "exp_7", 
-            "front": "それは違います", 
-            "reading": "それ は ちがいます", 
-            "back": "Sore wa chigaimasu (Das stimmt nicht / Das ist falsch)", 
-            "difficulty": 3 
-          },
-          { 
-            "id": "exp_8", 
-            "front": "多分ね", 
-            "reading": "たぶん ね", 
-            "back": "Tabun ne (Vielleicht)", 
-            "difficulty": 2 
-          },
-          { 
-            "id": "exp_9", 
-            "front": "どう思いますか", 
-            "reading": "どう おもいます か", 
-            "back": "Dou omoimasu ka (Was denkst du?)", 
-            "difficulty": 3 
-          },
-          { 
-            "id": "exp_10", 
-            "front": "もちろん", 
-            "reading": "もちろん", 
-            "back": "Mochiron (Natürlich / Selbstverständlich)", 
-            "difficulty": 2 
-          }
+          { "id": "exp_intro", "type": "theory", "title": "Meinung äußern", "text": ["Lerne 10 wichtige Ausdrücke für Diskussionen.", "Tippe auf die Karten, um die Bedeutung zu sehen."] },
+          { "id": "exp_1", "front": "賛成できます", "reading": "さんせい できます", "back": "Sansei dekimasu (Ich stimme zu)", "difficulty": 3 },
+          { "id": "exp_2", "front": "賛成できません", "reading": "さんせい できません", "back": "Sansei dekimasen (Ich stimme nicht zu)", "difficulty": 3 },
+          { "id": "exp_3", "front": "いいね", "reading": "いい ね", "back": "Ii ne (Klingt gut / Gefällt mir)", "difficulty": 1 },
+          { "id": "exp_4", "front": "間違いありません", "reading": "まちがい ありません", "back": "Machigai arimasen (Zweifellos / Das stimmt sicher)", "difficulty": 4 },
+          { "id": "exp_5", "front": "その通りです", "reading": "その とおり です", "back": "Sono toori desu (Genau so ist es / Exakt)", "difficulty": 3 },
+          { "id": "exp_6", "front": "今言おうと思っていました", "reading": "いま いおう と おもって いました", "back": "Ima iou to omotte imashita (Das wollte ich gerade sagen)", "difficulty": 5 },
+          { "id": "exp_7", "front": "それは違います", "reading": "それ は ちがいます", "back": "Sore wa chigaimasu (Das stimmt nicht / Das ist falsch)", "difficulty": 3 },
+          { "id": "exp_8", "front": "多分ね", "reading": "たぶん ね", "back": "Tabun ne (Vielleicht)", "difficulty": 2 },
+          { "id": "exp_9", "front": "どう思いますか", "reading": "どう おもいます か", "back": "Dou omoimasu ka (Was denkst du?)", "difficulty": 3 },
+          { "id": "exp_10", "front": "もちろん", "reading": "もちろん", "back": "Mochiron (Natürlich / Selbstverständlich)", "difficulty": 2 }
         ]
       }
     }
