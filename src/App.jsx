@@ -3,7 +3,7 @@ import {
   BookOpen, Trophy, Flame, ChevronRight, ChevronDown, Check, X, Volume2, Home, Brain, 
   RefreshCw, Star, Clock, Moon, Sun, Library, Search, Lock, Type, Zap, 
   Stamp, Info, AlertCircle, Dumbbell, Sparkles, Lightbulb, Trash2, History, 
-  Loader2, LayoutGrid, RotateCcw, BarChart3 
+  Loader2, LayoutGrid, RotateCcw, BarChart3, Eye, EyeOff
 } from 'lucide-react';
 
 // --- PERSISTENCE HOOK (Speichert Daten im Browser) ---
@@ -182,6 +182,7 @@ export default function JapaneseApp() {
   const [userAnswer, setUserAnswer] = useState([]);
   const [feedback, setFeedback] = useState(null); 
   const [isFlipped, setIsFlipped] = useState(false);
+  const [showRomaji, setShowRomaji] = useState(false); // NEU: State für Romaji-Toggle
 
   const [kanjiSession, setKanjiSession] = useState(null);
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
@@ -360,6 +361,7 @@ export default function JapaneseApp() {
     setUserAnswer([]);
     setFeedback(null);
     setIsFlipped(false);
+    setShowRomaji(false); // Reset Romaji state on new lesson
     setIsReviewingMistakes(false);
     setReviewQueue([]);
     setShowReviewIntro(false);
@@ -385,12 +387,14 @@ export default function JapaneseApp() {
     exitLesson();
   };
 
+  // Safe accessor for current task
   const currentTask = useMemo(() => {
     if (!currentLesson && !isReviewingMistakes) return null;
     const sourceArray = isReviewingMistakes ? reviewQueue : currentLesson?.content;
     return sourceArray ? sourceArray[lessonIndex] : null;
   }, [currentLesson, isReviewingMistakes, reviewQueue, lessonIndex]);
 
+  // Safe accessor for shuffled options
   const shuffledOptions = useMemo(() => {
     if (!currentTask || !currentTask.blocks) return [];
     const shuffled = [...currentTask.blocks];
@@ -401,6 +405,7 @@ export default function JapaneseApp() {
     return shuffled;
   }, [currentTask]);
 
+  // Safe accessor for multiple choice options
   const choiceOptions = useMemo(() => {
     if (!currentTask || !currentTask.romaji) return [];
     const pool = ['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no'].sort(() => 0.5 - Math.random());
@@ -464,6 +469,7 @@ export default function JapaneseApp() {
       setUserAnswer([]);
       setFeedback(null);
       setIsFlipped(false);
+      setShowRomaji(false); // Reset Romaji for next card
     } else {
       if (isReviewingMistakes) {
           completeLesson();
@@ -539,12 +545,8 @@ export default function JapaneseApp() {
 
             {manifest?.months?.map((month) => {
                 const isExpanded = expandedMonths[month.id];
-                
-                // === SPECIALS LOGIC ===
-                // Prüfen ob es ein Special Modul ist (z.B. ID enthält 'expression' oder 'special')
                 const isSpecial = month.id === 'expressions'; 
                 
-                // Style-Variablen basierend auf "Special"-Status
                 const headerColor = isSpecial ? 'text-amber-400 group-hover:text-amber-300' : 'text-slate-400 group-hover:text-slate-300';
                 const dotColor = isSpecial ? 'bg-amber-500' : 'bg-rose-500';
                 const shadowColor = isSpecial ? 'shadow-[0_0_8px_rgba(251,191,36,0.8)]' : 'shadow-[0_0_8px_rgba(244,63,94,0.8)]';
@@ -725,13 +727,36 @@ export default function JapaneseApp() {
             <div className="w-full max-w-sm animate-fade-in">
                <div onClick={() => setIsFlipped(!isFlipped)} className="cursor-pointer perspective-1000 w-full h-96 relative group">
                 <div className={`w-full h-full absolute transition-all duration-500 preserve-3d rounded-3xl shadow-2xl border border-slate-700 bg-slate-800 flex flex-col items-center justify-center p-6 ${isFlipped ? 'rotate-y-180' : ''}`}>
-                  <div className="absolute backface-hidden flex flex-col items-center gap-6 w-full h-full justify-center">
-                    <span className="text-7xl font-black text-white">{task.front}</span>
-                    <p className="text-rose-400 text-xs font-bold uppercase tracking-widest border border-rose-500/30 px-3 py-1 rounded-full bg-rose-500/10">Tap to flip</p>
+                  
+                  {/* --- VORDERSEITE (FRONT) --- */}
+                  <div className="absolute backface-hidden flex flex-col items-center gap-6 w-full h-full justify-center relative">
+                    
+                    {/* TOGGLE FÜR ROMAJI */}
+                    <div 
+                      onClick={(e) => { e.stopPropagation(); setShowRomaji(!showRomaji); }} 
+                      className="absolute top-4 left-4 z-20 flex items-center gap-2 cursor-pointer bg-slate-900/50 px-3 py-1.5 rounded-full border border-slate-600 hover:bg-slate-700 transition-colors"
+                    >
+                      {showRomaji ? <Eye size={16} className="text-rose-400" /> : <EyeOff size={16} className="text-slate-500" />}
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${showRomaji ? 'text-rose-400' : 'text-slate-500'}`}>Romaji</span>
+                    </div>
+
+                    <span className="text-7xl font-black text-white text-center leading-tight">{task.front}</span>
+                    
+                    {/* ROMAJI ANZEIGE (WENN AKTIV) */}
+                    {showRomaji && (
+                      <div className="text-rose-300 font-bold text-xl animate-fade-in px-4 py-2 bg-rose-500/10 rounded-xl border border-rose-500/20">
+                        {/* Versuche task.romaji zu finden, sonst extrahiere es aus Back (wenn es mit lateinischen Buchstaben beginnt), sonst Reading */}
+                        {task.romaji || (task.back && /^[a-zA-Z\s]+/.test(task.back) ? task.back.match(/^[a-zA-Z\s]+/)[0].trim() : task.reading)}
+                      </div>
+                    )}
+
+                    <p className="text-rose-400 text-xs font-bold uppercase tracking-widest border border-rose-500/30 px-3 py-1 rounded-full bg-rose-500/10 mt-4">Tap to flip</p>
                   </div>
+
+                  {/* --- RÜCKSEITE (BACK) --- */}
                   <div className="absolute w-full h-full backface-hidden rotate-y-180 flex flex-col items-center justify-center bg-slate-800 rounded-3xl border border-rose-500/30">
-                      <span className="text-5xl font-black text-rose-400 mb-4">{task.reading}</span>
-                     <span className="text-xl font-medium text-slate-300">{task.back}</span>
+                      <span className="text-5xl font-black text-rose-400 mb-4 text-center">{task.reading}</span>
+                     <span className="text-xl font-medium text-slate-300 text-center px-4">{task.back}</span>
                      <button onClick={(e) => { e.stopPropagation(); speak(task.reading); }} className="mt-8 p-4 bg-slate-700 rounded-full text-rose-400 hover:bg-rose-500 hover:text-white transition-all shadow-lg"><Volume2 size={28} /></button>
                   </div>
                 </div>
