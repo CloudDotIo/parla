@@ -115,5 +115,21 @@
         { "id": "day_30", "title": "Tag 30: Monats-Finale 3", "time": "60 Min", "type": "boss", "description": "Die Reifeprüfung." }
       ]
     }
+    ,
+    {
+      "id": "expressions",
+      "title": "Specials: Wichtige Phrasen",
+      "description": "Nützliche Ausdrücke für den Alltag, losgelöst vom Grammatik-Plan.",
+      "contentFile": "/data/expressions.json",
+      "lessons": [
+        { 
+          "id": "agree_disagree", 
+          "title": "Zustimmung & Ablehnung", 
+          "time": "15 Min", 
+          "type": "flashcard", 
+          "description": "Wie im Video: Top 10 Expressions." 
+        }
+      ]
+    }
   ]
 }
