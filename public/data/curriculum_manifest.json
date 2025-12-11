@@ -127,21 +127,6 @@
           "title": "Zustimmung & Ablehnung", 
           "time": "15 Min", 
           "type": "flashcard", 
-          "description": "10 Ausdrücke für Zustimmung und Ablehnung." 
-        }
-      ]
-    },
-    {
-      "id": "expressions",
-      "title": "Specials: Wichtige Phrasen",
-      "description": "Nützliche Ausdrücke für den Alltag, losgelöst vom Grammatik-Plan.",
-      "contentFile": "/data/expressions.json",
-      "lessons": [
-        { 
-          "id": "agree_disagree", 
-          "title": "Zustimmung & Ablehnung", 
-          "time": "15 Min", 
-          "type": "flashcard", 
           "description": "Top 10 Expressions (Video-Lektion)." 
         },
         { 
