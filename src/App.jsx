@@ -130,9 +130,14 @@ const useKanji = () => {
   return { decks, loadDeckContent, loading, error };
 };
 
-// --- AUDIO FUNKTION (iOS OPTIMIERT) ---
+// --- AUDIO FUNKTION (iOS OPTIMIERT & BUGFIXED) ---
+// Globale Variable verhindert Garbage Collection Bug in Chrome
+let activeUtterance = null;
+
 const speak = (text) => {
   if (!window.speechSynthesis) return;
+  
+  // WICHTIG: Laufende Sprache abbrechen für iOS/Überlappung
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
@@ -140,11 +145,16 @@ const speak = (text) => {
   utterance.rate = 0.9;
   utterance.volume = 1;
 
+  // iOS Voice-Fix: Explizit japanische Stimme suchen
   const voices = window.speechSynthesis.getVoices();
   const japanVoice = voices.find(v => v.lang === 'ja-JP' || v.name.includes('Kyoko') || v.name.includes('Otoya'));
   if (japanVoice) {
     utterance.voice = japanVoice;
   }
+
+  // FIX: Referenz halten, damit GC nicht das Audio stoppt
+  activeUtterance = utterance;
+  utterance.onend = () => { activeUtterance = null; };
 
   window.speechSynthesis.speak(utterance);
 };
@@ -182,13 +192,26 @@ export default function JapaneseApp() {
   const [currentKanjiIndex, setCurrentKanjiIndex] = useState(0);
   const [isKanjiFlipped, setIsKanjiFlipped] = useState(false);
 
-  // State für ausklappbare Monate (Standard: leer, wird im useEffect befüllt)
+  // State für ausklappbare Monate
   const [expandedMonths, setExpandedMonths] = useState({});
+
+  // --- AUDIO WARM-UP & INIT ---
+  // Lädt Stimmen sofort beim Start, damit der erste Klick nicht verzögert ist
+  useEffect(() => {
+    const loadVoices = () => {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+        }
+    };
+    loadVoices();
+    if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, []);
 
   // --- INIT EXPANDED MONTHS ---
   useEffect(() => {
     if (manifest && manifest.months && Object.keys(expandedMonths).length === 0) {
-        // Standardmäßig den ersten Monat öffnen
         const initial = {};
         if (manifest.months.length > 0) {
             initial[manifest.months[0].id] = true;
@@ -214,14 +237,12 @@ export default function JapaneseApp() {
           
           if (data.lessons) {
             Object.entries(data.lessons).forEach(([lessonId, lesson]) => {
-              // WICHTIG: Erstelle eine eindeutige ID (Month + Lesson)
               const uniqueLessonId = `${month.id}_${lessonId}`;
 
               if (lesson.vocabulary && Array.isArray(lesson.vocabulary)) {
                 const vocabWithSource = lesson.vocabulary.map(v => ({ ...v, lessonId: uniqueLessonId }));
                 allVocab = [...allVocab, ...vocabWithSource];
               }
-              // Prüfe mit unique ID
               if (completedLessons.includes(uniqueLessonId) && lesson.characters) {
                  const chars = lesson.characters.map(c => c.jp);
                  newUnlockedKana = [...newUnlockedKana, ...chars];
@@ -294,7 +315,6 @@ export default function JapaneseApp() {
         return;
     }
 
-    // WICHTIG: Speichere monthId im Lesson-Objekt
     const fullLesson = { ...lessonMeta, ...lessonData, monthId: monthId };
 
     const smartShuffle = (array) => {
@@ -363,7 +383,6 @@ export default function JapaneseApp() {
 
   const completeLesson = () => {
     if (currentLesson) {
-      // WICHTIG: Eindeutige ID (Month + Day)
       const uniqueLessonId = `${currentLesson.monthId}_${currentLesson.id}`;
       if (!completedLessons.includes(uniqueLessonId)) {
         setCompletedLessons([...completedLessons, uniqueLessonId]);
@@ -551,7 +570,6 @@ export default function JapaneseApp() {
                     {isExpanded && (
                         <div className="space-y-4 animate-fade-in">
                             {month.lessons.map((lesson, idx) => {
-                                // Unique ID check
                                 const uniqueLessonId = `${month.id}_${lesson.id}`;
                                 const isCompleted = completedLessons.includes(uniqueLessonId);
                                 
