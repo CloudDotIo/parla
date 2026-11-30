@@ -5,6 +5,7 @@ export function ModuleSection({
   module,
   isExpanded,
   completedLessons,
+  lessonCompletions = {},
   disabled,
   onToggle,
   onStartLesson,
@@ -53,12 +54,15 @@ export function ModuleSection({
         <div className="module-lessons animate-enter">
           {module.lessons.map((lesson, idx) => {
             const uniqueId = `${module.id}_${lesson.id}`;
+            const isCompleted = completedLessons.includes(uniqueId);
+            const completionCount = lessonCompletions[uniqueId] || (isCompleted ? 1 : 0);
             return (
               <LessonCard
                 key={lesson.id}
                 lesson={lesson}
                 index={idx}
-                isCompleted={completedLessons.includes(uniqueId)}
+                isCompleted={isCompleted}
+                completionCount={completionCount}
                 isSpecial={isSpecial}
                 disabled={disabled}
                 onStart={() => onStartLesson(module, lesson)}

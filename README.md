@@ -20,31 +20,34 @@ src/
 │       └── template.js            # Kopiervorlage für neue Sprachen
 ├── services/
 │   ├── dataLoader.js              # Gecachter JSON-Loader
+│   ├── p2pSync.js                 # 6-stelliger WebRTC-Live-Gerätewechsel (DTLS + Freigabe)
 │   ├── speech.js                  # Sprachunabhängige TTS-Ausgabe (Web Speech API)
 │   ├── soundEffects.js            # Optionale dezente Feedback-Klänge
 │   └── storage.js                 # Namespaced LocalStorage + echte Streak-Berechnung
 ├── utils/
+│   ├── gamification.js            # Skill-Elo, Ränge (Bronze–Diamant), Anti-Farming, Quests
+│   ├── syncCode.js                # Whitelist-Validierung, Offline-Transfer-Code & QR-Link
 │   ├── shuffle.js                 # Fisher-Yates & schwierigkeitsbasiertes Mischen
 │   └── lessonProcessor.js         # Lektions-Aufbereitung, Antwort-Prüfung, Fehler-Labels
 ├── hooks/
-│   ├── useLanguage.js             # Wendet Theme-Tokens, Titel & TTS-Config an
-│   ├── useProgress.js             # Fortschritt, XP, echte Tagesminuten, Streak, Fehler
+│   ├── useLanguage.js             # Wendet Hell/Dunkel-Theme, Titel & TTS-Config an
+│   ├── useProgress.js             # Fortschritt, XP, Elo, Ränge, Quests, Deck-SRS, Stolperstellen
 │   ├── useCurriculum.js           # Lädt Kursplan & Modul-Lektionen
-│   ├── useDecks.js                # Lädt SRS-Karten-Decks
+│   ├── useDecks.js                # Lädt SRS-Karten-Decks inkl. Meisterungs-Fortschritt
 │   ├── useReference.js            # Lädt Sprach-Guide (Aussprache/Tabellen/Zeichen)
 │   ├── useDictionary.js           # Aggregiert Vokabeln automatisch aus allen Modulen
-│   └── useLessonSession.js        # State-Machine für aktive Lektionen & Wiederholung
+│   └── useLessonSession.js        # State-Machine für Lektionen & Stolperstellen-Training
 ├── components/
-│   ├── common/                    # AudioButton, ProgressBar, ConfirmModal, StateMessage
+│   ├── common/                    # AudioButton, ProgressBar, RankBadge, ConfirmModal
 │   ├── layout/                    # BottomNav (5 konfigurierbare Tabs)
-│   ├── home/                      # Tagesplan-Hero, aufklappbare Etappen, Lektionskarten
-│   ├── lesson/                    # Sitzung, Feedback-Drawer, Review, Abschluss + 5 Aufgabentypen
-│   ├── decks/                     # Anki-artige Karten-Decks (Nochmal / Gut / Leicht)
+│   ├── home/                      # Tagesplan-Hero, Tages-Quests, aufklappbare Etappen
+│   ├── lesson/                    # Sitzung, Feedback-Drawer, Review, Abschluss + 6 Aufgabentypen (inkl. Hörverständnis)
+│   ├── decks/                     # Anki-artige Karten-Decks mit echtem SRS-Fortschritt
 │   ├── reference/                 # Sprach-Guide (Phonetik, Grammatik-Tabellen oder Zeichengitter)
 │   ├── dictionary/                # Durchsuchbares Lexikon mit Filter & Audio
-│   └── profile/                   # Dynamische Stufen, Statistiken, Stolperstellen, Einstellungen
+│   └── profile/                   # Elo/Rang-Karte, Stolperstellen-Training, Gerätewechsel (Live/QR/Offline)
 └── styles/
-    ├── tokens.css                 # Design-Tokens (Farben, Typografie, Radien, Schatten)
+    ├── tokens.css                 # Design-Tokens für Hell- & warmen Espresso-Dark-Mode
     ├── base.css                   # Reset, Animationen, 3D-Flip-Karten
     └── components.css             # Modulare Komponenten-Styles
 

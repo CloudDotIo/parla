@@ -19,7 +19,7 @@ function hydrateTaskOptions(task, defaultChoicePool = []) {
     return { ...task, _shuffledBlocks: shuffleArray(task.blocks) };
   }
 
-  if (type === 'choice') {
+  if (type === 'choice' || type === 'listening') {
     if (Array.isArray(task.options) && task.options.length > 0) {
       return { ...task, _shuffledOptions: shuffleArray(task.options) };
     }
@@ -37,18 +37,21 @@ function hydrateTaskOptions(task, defaultChoicePool = []) {
 }
 
 /**
- * Kapselt die komplette State-Machine einer aktiven Lektion:
- * Aufgabenfortschritt, Wortbaustein-Indizes, Auswahl/Dialog, Karteikarten-Requeue,
- * Kombo-Zähler, Fehler-Wiederholungsrunde und Abschluss-Zusammenfassung.
+ * Kapselt die komplette State-Machine für reguläre Lektionen UND Stolperstellen-Training:
+ * Theorie, Auswahl, Hörverständnis, Dialog, Satzbau, Karteikarten, Kombo-Tracking,
+ * Fehler-Wiederholung und detaillierte XP/Elo/Level-Up-Abschlussübersicht.
  */
 export function useLessonSession({
   defaultChoicePool,
   soundEnabled,
   speak,
   onRecordMistake,
+  onResolveMistake,
   onCompleteLesson,
+  onCompleteMistakePractice,
 }) {
   const [lesson, setLesson] = useState(null);
+  const [sessionMode, setSessionMode] = useState('lesson'); // 'lesson' | 'mistakes'
   const [phase, setPhase] = useState('idle'); // 'idle' | 'active' | 'review_intro' | 'review' | 'complete'
   const [queue, setQueue] = useState([]);
   const [index, setIndex] = useState(0);
@@ -56,12 +59,13 @@ export function useLessonSession({
   // Interaktions-State pro Aufgabe
   const [selectedBlockIndices, setSelectedBlockIndices] = useState([]);
   const [selectedChoice, setSelectedChoice] = useState(null);
-  const [feedback, setFeedback] = useState(null); // null | { status: 'correct' | 'incorrect', solution?, alternatives?, explanation? }
+  const [feedback, setFeedback] = useState(null);
   const [isFlipped, setIsFlipped] = useState(false);
 
   // Sitzungs-Statistiken & Fehler
   const [sessionMistakes, setSessionMistakes] = useState([]);
   const [combo, setCombo] = useState(0);
+  const [maxCombo, setMaxCombo] = useState(0);
   const [attemptsCount, setAttemptsCount] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [completionSummary, setCompletionSummary] = useState(null);
@@ -79,10 +83,14 @@ export function useLessonSession({
         hydrateTaskOptions(task, defaultChoicePool)
       );
 
+      setSessionMode('lesson');
       setLesson({
         ...lessonMeta,
         ...lessonData,
         moduleId: moduleMeta.id,
+        tier: moduleMeta.tier || 1,
+        isSpecial: moduleMeta.variant === 'special',
+        isBoss: lessonMeta.type === 'boss',
         uniqueId: `${moduleMeta.id}_${lessonMeta.id}`,
       });
       setQueue(prepared);
@@ -90,6 +98,34 @@ export function useLessonSession({
       setPhase('active');
       setSessionMistakes([]);
       setCombo(0);
+      setMaxCombo(0);
+      setAttemptsCount(0);
+      setCorrectCount(0);
+      setCompletionSummary(null);
+      resetTaskInteraction();
+    },
+    [defaultChoicePool, resetTaskInteraction]
+  );
+
+  const startMistakePractice = useCallback(
+    (mistakeTasks) => {
+      if (!Array.isArray(mistakeTasks) || mistakeTasks.length === 0) return;
+      const prepared = shuffleArray(mistakeTasks)
+        .slice(0, 10)
+        .map((task) => hydrateTaskOptions(task, defaultChoicePool));
+
+      setSessionMode('mistakes');
+      setLesson({
+        id: 'mistakes_practice',
+        title: 'Stolperstellen-Training',
+        durationMinutes: Math.max(3, Math.round(prepared.length * 0.9)),
+      });
+      setQueue(prepared);
+      setIndex(0);
+      setPhase('active');
+      setSessionMistakes([]);
+      setCombo(0);
+      setMaxCombo(0);
       setAttemptsCount(0);
       setCorrectCount(0);
       setCompletionSummary(null);
@@ -118,29 +154,58 @@ export function useLessonSession({
     return selectedBlockIndices.map((i) => currentTask._shuffledBlocks[i]);
   }, [currentTask, selectedBlockIndices]);
 
+  const bumpCombo = useCallback(() => {
+    setCombo((prev) => {
+      const next = prev + 1;
+      setMaxCombo((m) => Math.max(m, next));
+      return next;
+    });
+  }, []);
+
   const finishLesson = useCallback(
     (reviewedMistakes = false) => {
       if (!lesson) return;
       const accuracy =
         attemptsCount > 0 ? Math.round((correctCount / attemptsCount) * 100) : 100;
-      const bonusXp = (reviewedMistakes ? 30 : 0) + (accuracy === 100 ? 20 : 0);
-      const { earnedXp, isFirstTime } = onCompleteLesson(lesson.uniqueId, {
-        durationMinutes: lesson.durationMinutes || 10,
-        bonusXp,
-      });
+
+      const reward =
+        sessionMode === 'mistakes'
+          ? onCompleteMistakePractice({
+              accuracy,
+              taskCount: queue.length,
+              maxCombo,
+            })
+          : onCompleteLesson(lesson.uniqueId, {
+              tier: lesson.tier,
+              isBoss: lesson.isBoss,
+              isSpecial: lesson.isSpecial,
+              durationMinutes: lesson.durationMinutes || 10,
+              accuracy,
+              reviewedMistakes,
+              maxCombo,
+            });
 
       playSoundEffect('complete', soundEnabled);
       setCompletionSummary({
         title: lesson.title,
-        earnedXp,
+        isMistakePractice: sessionMode === 'mistakes',
         accuracy,
-        durationMinutes: lesson.durationMinutes || 10,
-        vocabCount: lesson.vocabulary?.length || 0,
-        isFirstTime,
+        durationMinutes: reward.durationMinutes || lesson.durationMinutes || 10,
+        ...reward,
       });
       setPhase('complete');
     },
-    [lesson, attemptsCount, correctCount, onCompleteLesson, soundEnabled]
+    [
+      lesson,
+      attemptsCount,
+      correctCount,
+      sessionMode,
+      queue.length,
+      maxCombo,
+      onCompleteMistakePractice,
+      onCompleteLesson,
+      soundEnabled,
+    ]
   );
 
   const registerMistake = useCallback(
@@ -161,14 +226,14 @@ export function useLessonSession({
       return;
     }
 
-    if (phase === 'active' && sessionMistakes.length > 0) {
+    if (phase === 'active' && sessionMode === 'lesson' && sessionMistakes.length > 0) {
       setPhase('review_intro');
       resetTaskInteraction();
       return;
     }
 
     finishLesson(phase === 'review');
-  }, [index, queue.length, phase, sessionMistakes.length, resetTaskInteraction, finishLesson]);
+  }, [index, queue.length, phase, sessionMode, sessionMistakes.length, resetTaskInteraction, finishLesson]);
 
   const startReviewPhase = useCallback(() => {
     const reviewTasks = shuffleArray(sessionMistakes)
@@ -199,23 +264,31 @@ export function useLessonSession({
             )
           : null;
 
-      // Audio nur abspielen/anbieten, wenn die Antwort in der Zielsprache steht
+      // Audio nur abspielen/anbieten, wenn die Antwort selbst in der Zielsprache steht
       const answerIsTargetLang =
-        taskType === 'dialogue'
-          ? Boolean(matchedOptionObj?.translation)
-          : !currentTask.targetText;
-      const solutionAudio = answerIsTargetLang
+        taskType === 'listening'
+          ? false
+          : taskType === 'dialogue'
+            ? Boolean(matchedOptionObj?.translation)
+            : !currentTask.targetText;
+
+      const audioOnCorrect = answerIsTargetLang
         ? currentTask.answer
-        : currentTask.audioText || null;
+        : taskType === 'listening'
+          ? null
+          : currentTask.audioText || null;
 
       setSelectedChoice(chosenValue);
       setAttemptsCount((c) => c + 1);
 
       if (isCorrect) {
         setCorrectCount((c) => c + 1);
-        setCombo((c) => c + 1);
+        bumpCombo();
         playSoundEffect('correct', soundEnabled);
-        if (solutionAudio) speak(solutionAudio);
+        if (audioOnCorrect) speak(audioOnCorrect);
+        if (sessionMode === 'mistakes' && onResolveMistake) {
+          onResolveMistake(currentTask);
+        }
         setFeedback({
           status: 'correct',
           explanation: currentTask.explanation || null,
@@ -232,7 +305,17 @@ export function useLessonSession({
         });
       }
     },
-    [currentTask, feedback, soundEnabled, speak, phase, registerMistake]
+    [
+      currentTask,
+      feedback,
+      bumpCombo,
+      soundEnabled,
+      speak,
+      sessionMode,
+      onResolveMistake,
+      phase,
+      registerMistake,
+    ]
   );
 
   const toggleBlockIndex = useCallback(
@@ -262,9 +345,12 @@ export function useLessonSession({
 
     if (isCorrect) {
       setCorrectCount((c) => c + 1);
-      setCombo((c) => c + 1);
+      bumpCombo();
       playSoundEffect('correct', soundEnabled);
       speak(currentTask.audioText || solutionText);
+      if (sessionMode === 'mistakes' && onResolveMistake) {
+        onResolveMistake(currentTask);
+      }
       setFeedback({
         status: 'correct',
         alternatives: getAlternativeSolutions(selectedBlocks, currentTask),
@@ -281,7 +367,18 @@ export function useLessonSession({
         explanation: currentTask.tip || null,
       });
     }
-  }, [currentTask, feedback, selectedBlocks, soundEnabled, speak, phase, registerMistake]);
+  }, [
+    currentTask,
+    feedback,
+    selectedBlocks,
+    bumpCombo,
+    soundEnabled,
+    speak,
+    sessionMode,
+    onResolveMistake,
+    phase,
+    registerMistake,
+  ]);
 
   const answerFlashcard = useCallback(
     (knewIt) => {
@@ -290,25 +387,36 @@ export function useLessonSession({
 
       if (knewIt) {
         setCorrectCount((c) => c + 1);
-        setCombo((c) => c + 1);
+        bumpCombo();
         playSoundEffect('correct', soundEnabled);
+        if (sessionMode === 'mistakes' && onResolveMistake) {
+          onResolveMistake(currentTask);
+        }
         advance();
       } else {
         setCombo(0);
         playSoundEffect('incorrect', soundEnabled);
-        if (phase === 'active') {
+        if (phase === 'active' && sessionMode === 'lesson') {
           registerMistake(currentTask);
           advance();
-        } else if (phase === 'review') {
+        } else {
           setQueue((prev) => [...prev, currentTask]);
           setIndex((prev) => prev + 1);
           resetTaskInteraction();
-        } else {
-          advance();
         }
       }
     },
-    [currentTask, soundEnabled, phase, registerMistake, advance, resetTaskInteraction]
+    [
+      currentTask,
+      bumpCombo,
+      soundEnabled,
+      sessionMode,
+      onResolveMistake,
+      advance,
+      phase,
+      registerMistake,
+      resetTaskInteraction,
+    ]
   );
 
   const progressPercent =
@@ -316,6 +424,7 @@ export function useLessonSession({
 
   return {
     lesson,
+    sessionMode,
     phase,
     queue,
     index,
@@ -331,6 +440,7 @@ export function useLessonSession({
     sessionMistakes,
     completionSummary,
     startSession,
+    startMistakePractice,
     exitSession,
     advance,
     startReviewPhase,

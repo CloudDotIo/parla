@@ -95,5 +95,13 @@ export const languageTemplate = {
     { minLessons: 0, title: 'Neustart', description: 'Starte mit deiner ersten Lektion.' },
   ],
 
+  ranks: [
+    { id: 'bronze', name: 'Bronze', nativeName: '', minElo: 0, minLevel: 1 },
+    { id: 'silver', name: 'Silber', nativeName: '', minElo: 950, minLevel: 5 },
+    { id: 'gold', name: 'Gold', nativeName: '', minElo: 1150, minLevel: 10 },
+    { id: 'platinum', name: 'Platin', nativeName: '', minElo: 1380, minLevel: 15 },
+    { id: 'diamond', name: 'Diamant', nativeName: '', minElo: 1620, minLevel: 20 },
+  ],
+
   defaultChoicePool: [],
 };

@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Moon, Star, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { DailyPlanCard } from './DailyPlanCard.jsx';
+import { DailyQuestsCard } from './DailyQuestsCard.jsx';
 import { ModuleSection } from './ModuleSection.jsx';
+import { RankBadge } from '../common/RankBadge.jsx';
 import { StateMessage } from '../common/StateMessage.jsx';
 
 function findNextLesson(modules, completedLessons) {
@@ -22,9 +24,14 @@ export function HomeView({
   manifest,
   error,
   completedLessons,
-  xp,
+  lessonCompletions,
+  levelInfo,
+  rankInfo,
+  elo,
   streak,
+  streakBonus,
   todayMinutes,
+  dailyQuests,
   loadingLesson,
   darkMode,
   onToggleDarkMode,
@@ -70,7 +77,7 @@ export function HomeView({
           </div>
           <div>
             <div className="brand-title">{language.appName}</div>
-            <div className="brand-subtitle">{language.appSubtitle}</div>
+            <div className="brand-subtitle">Level {levelInfo.level} · {language.appSubtitle}</div>
           </div>
         </div>
 
@@ -85,10 +92,7 @@ export function HomeView({
             {darkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
-          <div className="xp-pill" title="Gesamt XP">
-            <Star size={14} fill="currentColor" />
-            <span>{xp} XP</span>
-          </div>
+          <RankBadge rank={rankInfo.current} />
         </div>
       </header>
 
@@ -97,9 +101,14 @@ export function HomeView({
           language={language}
           todayMinutes={todayMinutes}
           streak={streak}
+          streakBonus={streakBonus}
+          elo={elo}
+          rankInfo={rankInfo}
           nextLessonEntry={nextLessonEntry}
           onStartNext={onStartLesson}
         />
+
+        <DailyQuestsCard quests={dailyQuests} />
 
         {manifest.modules.map((mod) => (
           <ModuleSection
@@ -107,6 +116,7 @@ export function HomeView({
             module={mod}
             isExpanded={isModuleExpanded(mod.id)}
             completedLessons={completedLessons}
+            lessonCompletions={lessonCompletions}
             disabled={loadingLesson}
             onToggle={() => toggleModule(mod.id)}
             onStartLesson={onStartLesson}

@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+
 export function ConfirmModal({
   open,
   title,
@@ -8,9 +10,9 @@ export function ConfirmModal({
   onConfirm,
   onCancel,
 }) {
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div className="modal-backdrop animate-enter" role="dialog" aria-modal="true" onClick={onCancel}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <h3 className="modal-title">{title}</h3>
@@ -28,6 +30,7 @@ export function ConfirmModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -4,6 +4,7 @@ export function LessonCard({
   lesson,
   index,
   isCompleted,
+  completionCount = 0,
   isSpecial,
   disabled,
   onStart,
@@ -64,6 +65,9 @@ export function LessonCard({
               </span>
             )}
             <span className="lesson-pill">{lesson.durationMinutes || 10} Min</span>
+            {completionCount >= 2 && (
+              <span className="lesson-pill">{completionCount}×</span>
+            )}
           </div>
           <p className="lesson-desc">{lesson.description}</p>
         </div>

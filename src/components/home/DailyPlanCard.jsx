@@ -5,6 +5,9 @@ export function DailyPlanCard({
   language,
   todayMinutes,
   streak,
+  streakBonus,
+  elo,
+  rankInfo,
   nextLessonEntry,
   onStartNext,
 }) {
@@ -21,7 +24,17 @@ export function DailyPlanCard({
         </div>
       )}
 
-      <div className="hero-card__eyebrow">{language.ui.heroEyebrow}</div>
+      <div className="hero-card__top-row">
+        <div className="hero-card__eyebrow" style={{ marginBottom: 0 }}>
+          {language.ui.heroEyebrow}
+        </div>
+        {rankInfo?.current && (
+          <span className="hero-elo-chip">
+            {rankInfo.current.name} · {elo} Elo
+          </span>
+        )}
+      </div>
+
       <h1 className="hero-card__title">{language.ui.heroTitle}</h1>
       <p className="hero-card__subtitle">{language.ui.heroSubtitle}</p>
 
@@ -46,6 +59,9 @@ export function DailyPlanCard({
             <div className="hero-stat__label">Streak</div>
             <div className="hero-stat__value">
               {streak} {streak === 1 ? 'Tag' : 'Tage'}
+              {streakBonus?.multiplier > 1 && (
+                <span className="streak-mult-badge">{streakBonus.label}</span>
+              )}
             </div>
           </div>
         </div>

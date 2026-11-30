@@ -2,10 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 import { fetchJsonCached } from '../services/dataLoader.js';
 
 /**
- * Sprachunabhängiger Hook für SRS-Karten-Decks (ersetzt das frühere `useKanji`).
+ * Sprachunabhängiger Hook für SRS-Karten-Decks.
+ * Lädt Manifest und Karten-IDs vor, damit die Deck-Übersicht echten Fortschritt
+ * (z. B. 11/15 gemeistert) direkt anzeigen kann.
  */
 export function useDecks(decksManifestUrl) {
   const [decks, setDecks] = useState([]);
+  const [deckCardIds, setDeckCardIds] = useState({});
   const [loadingDecks, setLoadingDecks] = useState(true);
   const [loadingCards, setLoadingCards] = useState(false);
   const [error, setError] = useState(null);
@@ -14,10 +17,25 @@ export function useDecks(decksManifestUrl) {
     let active = true;
 
     fetchJsonCached(decksManifestUrl)
-      .then((data) => {
+      .then(async (data) => {
+        const list = Array.isArray(data) ? data : [];
+        if (!active) return;
+        setDecks(list);
+        setLoadingDecks(false);
+
+        const idMap = {};
+        await Promise.all(
+          list.map(async (deck) => {
+            try {
+              const deckData = await fetchJsonCached(deck.file);
+              idMap[deck.id] = (deckData.cards || []).map((c) => c.id);
+            } catch {
+              idMap[deck.id] = [];
+            }
+          })
+        );
         if (active) {
-          setDecks(Array.isArray(data) ? data : []);
-          setLoadingDecks(false);
+          setDeckCardIds(idMap);
         }
       })
       .catch((err) => {
@@ -45,5 +63,5 @@ export function useDecks(decksManifestUrl) {
     }
   }, []);
 
-  return { decks, loadDeckCards, loadingDecks, loadingCards, error };
+  return { decks, deckCardIds, loadDeckCards, loadingDecks, loadingCards, error };
 }

@@ -4,6 +4,7 @@
   "modules": [
     {
       "id": "module_1",
+      "tier": 1,
       "title": "Etappe 1: Ankommen & Der Morgen",
       "subtitle": "Tag 1–6 · Vom ersten Espresso bis zur Orientierung",
       "description": "Höflich ins Gespräch kommen, an der Bar bestellen, bezahlen, nach dem Weg fragen und dich vorstellen.",
@@ -62,6 +63,7 @@
     },
     {
       "id": "module_2",
+      "tier": 2,
       "title": "Etappe 2: Durch den Tag",
       "subtitle": "Tag 7–12 · Markt, Termine, Zug, Trattoria & Hotel",
       "description": "Selbstständig einkaufen, Zeiten abstimmen, Zug fahren, essen gehen und im Hotel alles klären.",
@@ -120,6 +122,7 @@
     },
     {
       "id": "module_3",
+      "tier": 3,
       "title": "Etappe 3: Echte Gespräche",
       "subtitle": "Tag 13–18 · Erzählen, Meinungen, Hilfe & Freunde",
       "description": "Über deinen Alltag und Erlebnisse reden, Meinungen teilen, Probleme lösen und dich verabreden.",
@@ -178,6 +181,7 @@
     },
     {
       "id": "module_4",
+      "tier": 4,
       "title": "Etappe 4: Natürlich & Sicher",
       "subtitle": "Tag 19–24 · Pläne, Pronomen, Telefon & Nuancen",
       "description": "Flüssiger sprechen durch Pronomen, Satzverbinder, Höflichkeitsformen und moderne Alltagssprache.",
@@ -236,6 +240,7 @@
     },
     {
       "id": "specials",
+      "tier": 2,
       "title": "Specials: Kling wie Einheimische",
       "subtitle": "Jederzeit übbar · Echte Umgangssprache & Kultur",
       "description": "Die kleinen Wörter, Reaktionen und ungeschriebenen Regeln, die kein klassisches Lehrbuch früh erklärt.",

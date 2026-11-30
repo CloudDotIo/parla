@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 import { getActiveLanguageConfig } from './config/activeLanguage.js';
 import { useLanguage } from './hooks/useLanguage.js';
@@ -9,6 +9,7 @@ import { useReference } from './hooks/useReference.js';
 import { useDictionary } from './hooks/useDictionary.js';
 import { useLessonSession } from './hooks/useLessonSession.js';
 import { shuffleArray } from './utils/shuffle.js';
+import { extractSyncCodeFromHash } from './utils/syncCode.js';
 import { BottomNav } from './components/layout/BottomNav.jsx';
 import { HomeView } from './components/home/HomeView.jsx';
 import { LessonSessionView } from './components/lesson/LessonSessionView.jsx';
@@ -17,10 +18,11 @@ import { DeckSessionView } from './components/decks/DeckSessionView.jsx';
 import { ReferenceView } from './components/reference/ReferenceView.jsx';
 import { DictionaryView } from './components/dictionary/DictionaryView.jsx';
 import { ProfileView } from './components/profile/ProfileView.jsx';
+import { SyncModal } from './components/profile/SyncModal.jsx';
 
 export default function App() {
-  const initialLanguageId = getActiveLanguageConfig().id;
-  const progress = useProgress(initialLanguageId);
+  const activeConfig = getActiveLanguageConfig();
+  const progress = useProgress(activeConfig.id, activeConfig.ranks);
   const { language, speak } = useLanguage({
     slowSpeech: progress.preferences.slowSpeech,
     darkMode: progress.preferences.darkMode,
@@ -28,6 +30,13 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState('home');
   const [activeDeckSession, setActiveDeckSession] = useState(null);
+  const [incomingSyncCode, setIncomingSyncCode] = useState(() => extractSyncCodeFromHash());
+
+  useEffect(() => {
+    if (incomingSyncCode && typeof window !== 'undefined' && window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, [incomingSyncCode]);
 
   const curriculum = useCurriculum(language.dataPaths.curriculumManifest);
   const decks = useDecks(language.dataPaths.decksManifest);
@@ -39,7 +48,9 @@ export default function App() {
     soundEnabled: progress.preferences.soundEffects,
     speak,
     onRecordMistake: progress.recordMistakeStat,
+    onResolveMistake: progress.resolveMistake,
     onCompleteLesson: progress.completeLessonProgress,
+    onCompleteMistakePractice: progress.completeMistakePracticeProgress,
   });
 
   const handleStartLesson = useCallback(
@@ -51,17 +62,31 @@ export default function App() {
     [curriculum, lessonSession]
   );
 
+  const handleStartMistakePractice = useCallback(() => {
+    if (progress.practiceableMistakes.length === 0) return;
+    lessonSession.startMistakePractice(progress.practiceableMistakes);
+  }, [progress.practiceableMistakes, lessonSession]);
+
   const handleStartDeck = useCallback(
     async (deckMeta) => {
       const cards = await decks.loadDeckCards(deckMeta.file);
       if (!cards || cards.length === 0) return;
+
+      // SRS-Priorisierung: Noch nicht gemeisterte Karten (level < 2) zuerst üben
+      const learning = shuffleArray(
+        cards.filter((c) => (progress.deckProgress[c.id]?.level || 0) < 2)
+      );
+      const mastered = shuffleArray(
+        cards.filter((c) => (progress.deckProgress[c.id]?.level || 0) >= 2)
+      );
+
       setActiveDeckSession({
         id: deckMeta.id,
         title: deckMeta.title,
-        cards: shuffleArray(cards),
+        cards: [...learning, ...mastered],
       });
     },
-    [decks]
+    [decks, progress.deckProgress]
   );
 
   const isInSession = lessonSession.phase !== 'idle' || activeDeckSession !== null;
@@ -87,6 +112,7 @@ export default function App() {
             session={activeDeckSession}
             speak={speak}
             soundEnabled={progress.preferences.soundEffects}
+            onRateCard={progress.rateDeckCard}
             onRecordMistake={progress.recordMistakeStat}
             onCompleteDeck={progress.completeDeckProgress}
             onExit={() => setActiveDeckSession(null)}
@@ -99,9 +125,14 @@ export default function App() {
                 manifest={curriculum.manifest}
                 error={curriculum.error}
                 completedLessons={progress.completedLessons}
-                xp={progress.xp}
+                lessonCompletions={progress.lessonCompletions}
+                levelInfo={progress.levelInfo}
+                rankInfo={progress.rankInfo}
+                elo={progress.elo}
                 streak={progress.streak}
+                streakBonus={progress.streakBonus}
                 todayMinutes={progress.todayMinutes}
+                dailyQuests={progress.dailyQuests}
                 loadingLesson={curriculum.loadingLesson}
                 darkMode={progress.preferences.darkMode}
                 onToggleDarkMode={() => progress.togglePreference('darkMode')}
@@ -123,10 +154,14 @@ export default function App() {
               <DecksView
                 language={language}
                 decks={decks.decks}
+                deckCardIds={decks.deckCardIds}
+                deckProgress={progress.deckProgress}
+                practiceableMistakeCount={progress.practiceableMistakes.length}
                 loadingDecks={decks.loadingDecks}
                 loadingCards={decks.loadingCards}
                 error={decks.error}
                 onStartDeck={handleStartDeck}
+                onStartMistakePractice={handleStartMistakePractice}
               />
             )}
 
@@ -146,11 +181,19 @@ export default function App() {
                 manifest={curriculum.manifest}
                 completedLessons={progress.completedLessons}
                 xp={progress.xp}
+                elo={progress.elo}
+                levelInfo={progress.levelInfo}
+                rankInfo={progress.rankInfo}
                 streak={progress.streak}
+                streakBonus={progress.streakBonus}
                 topMistakes={progress.topMistakes}
+                practiceableMistakeCount={progress.practiceableMistakes.length}
                 preferences={progress.preferences}
+                onStartMistakePractice={handleStartMistakePractice}
                 onTogglePreference={progress.togglePreference}
                 onResetProgress={progress.resetProgress}
+                getExportSnapshot={progress.getExportSnapshot}
+                onImportSnapshot={progress.importProgressSnapshot}
               />
             )}
           </>
@@ -162,6 +205,17 @@ export default function App() {
           tabs={language.tabs}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
+        />
+      )}
+
+      {incomingSyncCode && (
+        <SyncModal
+          open
+          initialCode={incomingSyncCode}
+          language={language}
+          getExportSnapshot={progress.getExportSnapshot}
+          onImportSnapshot={progress.importProgressSnapshot}
+          onClose={() => setIncomingSyncCode(null)}
         />
       )}
     </div>

@@ -3,14 +3,54 @@
   "lessons": {
     "day_1": {
       "vocabulary": [
-        { "term": "Buongiorno", "translation": "Guten Morgen / Guten Tag", "grammar": "Gruß", "example": "Buongiorno, come sta?" },
-        { "term": "Buonasera", "translation": "Guten Abend (ab ca. 17 Uhr)", "grammar": "Gruß", "example": "Buonasera, un tavolo per due." },
-        { "term": "Salve", "translation": "Hallo (höflich & zeitlos)", "grammar": "Gruß", "example": "Salve, cerco la farmacia." },
-        { "term": "Mi scusi", "translation": "Entschuldigen Sie (Sie-Form)", "grammar": "Höflich", "example": "Mi scusi, dov'è la stazione?" },
-        { "term": "Grazie mille", "translation": "Vielen lieben Dank", "grammar": "Höflich", "example": "Grazie mille per l'aiuto!" },
-        { "term": "Prego", "translation": "Bitte sehr / Gern geschehen", "grammar": "Höflich", "example": "Grazie! — Prego!" },
-        { "term": "Per favore", "translation": "Bitte (bei Bitten)", "grammar": "Höflich", "example": "Un caffè, per favore." },
-        { "term": "Parlo un po' d'italiano", "translation": "Ich spreche ein bisschen Italienisch", "grammar": "Phrase", "example": "Parlo un po' d'italiano, può parlare più piano?" }
+        {
+          "term": "Buongiorno",
+          "translation": "Guten Morgen / Guten Tag",
+          "grammar": "Gruß",
+          "example": "Buongiorno, come sta?"
+        },
+        {
+          "term": "Buonasera",
+          "translation": "Guten Abend (ab ca. 17 Uhr)",
+          "grammar": "Gruß",
+          "example": "Buonasera, un tavolo per due."
+        },
+        {
+          "term": "Salve",
+          "translation": "Hallo (höflich & zeitlos)",
+          "grammar": "Gruß",
+          "example": "Salve, cerco la farmacia."
+        },
+        {
+          "term": "Mi scusi",
+          "translation": "Entschuldigen Sie (Sie-Form)",
+          "grammar": "Höflich",
+          "example": "Mi scusi, dov'è la stazione?"
+        },
+        {
+          "term": "Grazie mille",
+          "translation": "Vielen lieben Dank",
+          "grammar": "Höflich",
+          "example": "Grazie mille per l'aiuto!"
+        },
+        {
+          "term": "Prego",
+          "translation": "Bitte sehr / Gern geschehen",
+          "grammar": "Höflich",
+          "example": "Grazie! — Prego!"
+        },
+        {
+          "term": "Per favore",
+          "translation": "Bitte (bei Bitten)",
+          "grammar": "Höflich",
+          "example": "Un caffè, per favore."
+        },
+        {
+          "term": "Parlo un po' d'italiano",
+          "translation": "Ich spreche ein bisschen Italienisch",
+          "grammar": "Phrase",
+          "example": "Parlo un po' d'italiano, può parlare più piano?"
+        }
       ],
       "content": [
         {
@@ -20,10 +60,26 @@
           "title": "Begrüßen & der Unterschied zwischen Du und Sie",
           "intro": "In Italien öffnet ein freundlicher Gruß sofort jede Tür. Wichtig: Fremde spricht man mit „Buongiorno“ oder „Salve“ an, nicht mit „Ciao“.",
           "examples": [
-            { "target": "Buongiorno / Buonasera", "native": "Guten Tag / Guten Abend", "note": "immer passend" },
-            { "target": "Salve", "native": "Hallo (freundlich-neutral)", "note": "tagsüber & abends" },
-            { "target": "Mi scusi / Scusa", "native": "Entschuldigen Sie / Entschuldige", "note": "Sie vs. Du" },
-            { "target": "Grazie mille · Prego", "native": "Vielen Dank · Gern geschehen", "note": "Per favore = Bitte (beim Bitten)" }
+            {
+              "target": "Buongiorno / Buonasera",
+              "native": "Guten Tag / Guten Abend",
+              "note": "immer passend"
+            },
+            {
+              "target": "Salve",
+              "native": "Hallo (freundlich-neutral)",
+              "note": "tagsüber & abends"
+            },
+            {
+              "target": "Mi scusi / Scusa",
+              "native": "Entschuldigen Sie / Entschuldige",
+              "note": "Sie vs. Du"
+            },
+            {
+              "target": "Grazie mille · Prego",
+              "native": "Vielen Dank · Gern geschehen",
+              "note": "Per favore = Bitte (beim Bitten)"
+            }
           ],
           "tip": "Merke: „Per favore“ sagst du, wenn du etwas möchtest. „Prego“ ist die Antwort auf „Grazie“ – oder wenn dir jemand den Vortritt lässt."
         },
@@ -33,7 +89,12 @@
           "difficulty": 1,
           "promptLabel": "Welche Begrüßung passt?",
           "prompt": "Du betrittst um 19 Uhr eine kleine Trattoria. Wie begrüßt du den Kellner?",
-          "options": ["Buonasera!", "Buongiorno!", "Ciao amico!", "Prego!"],
+          "options": [
+            "Buonasera!",
+            "Buongiorno!",
+            "Ciao amico!",
+            "Prego!"
+          ],
           "answer": "Buonasera!",
           "explanation": "Ab dem späten Nachmittag (ca. 17–18 Uhr) wechselt man in Italien zu „Buonasera“."
         },
@@ -61,9 +122,19 @@
           "title": "Wenn es dir zu schnell geht",
           "intro": "Mit diesen zwei Sätzen bleibst du in jedem Gespräch entspannt, statt direkt auf Englisch umzuschalten.",
           "examples": [
-            { "target": "Parlo un po' d'italiano.", "native": "Ich spreche ein bisschen Italienisch." },
-            { "target": "Può ripetere più lentamente?", "native": "Können Sie das langsamer wiederholen?", "note": "Sie-Form" },
-            { "target": "Non ho capito.", "native": "Ich habe es nicht verstanden." }
+            {
+              "target": "Parlo un po' d'italiano.",
+              "native": "Ich spreche ein bisschen Italienisch."
+            },
+            {
+              "target": "Può ripetere più lentamente?",
+              "native": "Können Sie das langsamer wiederholen?",
+              "note": "Sie-Form"
+            },
+            {
+              "target": "Non ho capito.",
+              "native": "Ich habe es nicht verstanden."
+            }
           ]
         },
         {
@@ -78,9 +149,18 @@
           },
           "prompt": "Das war viel zu schnell. Wie reagierst du höflich?",
           "options": [
-            { "text": "Mi scusi, può ripetere più lentamente?", "translation": "Entschuldigen Sie, können Sie das langsamer wiederholen?" },
-            { "text": "Prego, buona serata!", "translation": "Bitte sehr, schönen Abend!" },
-            { "text": "Ciao, grazie mille!", "translation": "Tschüss, vielen Dank!" }
+            {
+              "text": "Mi scusi, può ripetere più lentamente?",
+              "translation": "Entschuldigen Sie, können Sie das langsamer wiederholen?"
+            },
+            {
+              "text": "Prego, buona serata!",
+              "translation": "Bitte sehr, schönen Abend!"
+            },
+            {
+              "text": "Ciao, grazie mille!",
+              "translation": "Tschüss, vielen Dank!"
+            }
           ],
           "answer": "Mi scusi, può ripetere più lentamente?",
           "explanation": "Mit „Mi scusi“ + „può ripetere più lentamente?“ schalten Italiener fast immer freundlich einen Gang runter."
@@ -91,9 +171,38 @@
           "difficulty": 2,
           "prompt": "Entschuldigen Sie, ich spreche ein bisschen Italienisch.",
           "targetText": "Mi scusi, parlo un po' d'italiano.",
-          "blocks": ["Mi scusi,", "parlo", "un po'", "d'italiano", "Prego,", "grazie"],
-          "solution": ["Mi scusi,", "parlo", "un po'", "d'italiano"],
+          "blocks": [
+            "Mi scusi,",
+            "parlo",
+            "un po'",
+            "d'italiano",
+            "Prego,",
+            "grazie"
+          ],
+          "solution": [
+            "Mi scusi,",
+            "parlo",
+            "un po'",
+            "d'italiano"
+          ],
           "tip": "Im Italienischen lässt man „io“ (ich) meistens weg – „parlo“ bedeutet bereits „ich spreche“."
+        },
+        {
+          "id": "m1_d1_l1",
+          "type": "listening",
+          "difficulty": 2,
+          "context": "An der Hotel-Rezeption",
+          "audioText": "Buonasera! Benvenuto a Roma, ecco la sua chiave.",
+          "transcriptNative": "Guten Abend! Willkommen in Rom, hier ist Ihr Schlüssel.",
+          "prompt": "Wann und wo hörst du diesen Satz?",
+          "options": [
+            "Abends bei der Ankunft im Hotel in Rom",
+            "Morgens beim Bezahlen in einer Bäckerei",
+            "Mittags beim Nachfragen am Bahnhof",
+            "Beim Verabschieden nach dem Abendessen"
+          ],
+          "answer": "Abends bei der Ankunft im Hotel in Rom",
+          "explanation": "„Buonasera“ (Guten Abend) + „Benvenuto a Roma“ (Willkommen in Rom) + „chiave“ (Schlüssel)."
         },
         {
           "id": "m1_d1_s2",
@@ -101,21 +210,68 @@
           "difficulty": 3,
           "prompt": "Vielen Dank und schönen Tag noch!",
           "targetText": "Grazie mille e buona giornata!",
-          "blocks": ["Grazie mille", "e", "buona", "giornata", "per favore", "notte"],
-          "solution": ["Grazie mille", "e", "buona", "giornata"],
+          "blocks": [
+            "Grazie mille",
+            "e",
+            "buona",
+            "giornata",
+            "per favore",
+            "notte"
+          ],
+          "solution": [
+            "Grazie mille",
+            "e",
+            "buona",
+            "giornata"
+          ],
           "tip": "„Buona giornata!“ beim Hinausgehen aus Läden oder Cafés klingt sofort herzlich und authentisch."
         }
       ]
     },
     "day_2": {
       "vocabulary": [
-        { "term": "Vorrei", "translation": "Ich hätte gern / Ich möchte", "grammar": "Verb (Kond.)", "example": "Vorrei un caffè macchiato." },
-        { "term": "un caffè", "translation": "ein Espresso", "grammar": "m.", "example": "Un caffè al banco, per favore." },
-        { "term": "un cornetto", "translation": "ein Croissant", "grammar": "m.", "example": "Vorrei un cornetto alla crema." },
-        { "term": "un bicchiere d'acqua", "translation": "ein Glas Wasser", "grammar": "m.", "example": "Mi dà anche un bicchiere d'acqua?" },
-        { "term": "senza zucchero", "translation": "ohne Zucker", "grammar": "Phrase", "example": "Un cappuccino senza zucchero." },
-        { "term": "al banco", "translation": "am Tresen (günstiger!)", "grammar": "Ort", "example": "Lo prendo al banco." },
-        { "term": "al tavolo", "translation": "am Tisch", "grammar": "Ort", "example": "Ci sediamo al tavolo." }
+        {
+          "term": "Vorrei",
+          "translation": "Ich hätte gern / Ich möchte",
+          "grammar": "Verb (Kond.)",
+          "example": "Vorrei un caffè macchiato."
+        },
+        {
+          "term": "un caffè",
+          "translation": "ein Espresso",
+          "grammar": "m.",
+          "example": "Un caffè al banco, per favore."
+        },
+        {
+          "term": "un cornetto",
+          "translation": "ein Croissant",
+          "grammar": "m.",
+          "example": "Vorrei un cornetto alla crema."
+        },
+        {
+          "term": "un bicchiere d'acqua",
+          "translation": "ein Glas Wasser",
+          "grammar": "m.",
+          "example": "Mi dà anche un bicchiere d'acqua?"
+        },
+        {
+          "term": "senza zucchero",
+          "translation": "ohne Zucker",
+          "grammar": "Phrase",
+          "example": "Un cappuccino senza zucchero."
+        },
+        {
+          "term": "al banco",
+          "translation": "am Tresen (günstiger!)",
+          "grammar": "Ort",
+          "example": "Lo prendo al banco."
+        },
+        {
+          "term": "al tavolo",
+          "translation": "am Tisch",
+          "grammar": "Ort",
+          "example": "Ci sediamo al tavolo."
+        }
       ],
       "content": [
         {
@@ -125,9 +281,21 @@
           "title": "„Vorrei…“ + un / una",
           "intro": "Vergiss steifes „Io voglio“ (ich will – das klingt fordernd!). Mit „Vorrei…“ bestellst du überall in Italien höflich und perfekt.",
           "examples": [
-            { "target": "Vorrei un caffè macchiato.", "native": "Ich hätte gern einen Espresso mit etwas Milchschaum.", "note": "un = männlich" },
-            { "target": "Vorrei una spremuta d'arancia.", "native": "Ich hätte gern einen frisch gepressten O-Saft.", "note": "una = weiblich" },
-            { "target": "Un bicchiere d'acqua, per favore.", "native": "Ein Glas Wasser, bitte.", "note": "d'acqua = von Wasser" }
+            {
+              "target": "Vorrei un caffè macchiato.",
+              "native": "Ich hätte gern einen Espresso mit etwas Milchschaum.",
+              "note": "un = männlich"
+            },
+            {
+              "target": "Vorrei una spremuta d'arancia.",
+              "native": "Ich hätte gern einen frisch gepressten O-Saft.",
+              "note": "una = weiblich"
+            },
+            {
+              "target": "Un bicchiere d'acqua, per favore.",
+              "native": "Ein Glas Wasser, bitte.",
+              "note": "d'acqua = von Wasser"
+            }
           ],
           "tip": "Gut zu wissen: In Italien heißt „un caffè“ immer ein Espresso. Und am Tresen („al banco“) zahlst du oft nur die Hälfte wie am Tisch („al tavolo“)!"
         },
@@ -137,7 +305,12 @@
           "difficulty": 1,
           "promptLabel": "Richtiger Artikel",
           "prompt": "Welcher unbestimmte Artikel passt zu „spremuta“ (weiblich) und „cornetto“ (männlich)?",
-          "options": ["una spremuta · un cornetto", "un spremuta · una cornetto", "uno spremuta · un' cornetto", "il spremuta · la cornetto"],
+          "options": [
+            "una spremuta · un cornetto",
+            "un spremuta · una cornetto",
+            "uno spremuta · un' cornetto",
+            "il spremuta · la cornetto"
+          ],
           "answer": "una spremuta · un cornetto",
           "explanation": "Nomen auf -a sind meist weiblich (una), Nomen auf -o meist männlich (un)."
         },
@@ -153,9 +326,18 @@
           },
           "prompt": "Du willst kurz im Stehen am Tresen trinken. Was sagst du?",
           "options": [
-            { "text": "Al banco, grazie!", "translation": "Am Tresen, danke!" },
-            { "text": "Senza zucchero, prego.", "translation": "Ohne Zucker, bitte sehr." },
-            { "text": "Buonasera, un tavolo!", "translation": "Guten Abend, ein Tisch!" }
+            {
+              "text": "Al banco, grazie!",
+              "translation": "Am Tresen, danke!"
+            },
+            {
+              "text": "Senza zucchero, prego.",
+              "translation": "Ohne Zucker, bitte sehr."
+            },
+            {
+              "text": "Buonasera, un tavolo!",
+              "translation": "Guten Abend, ein Tisch!"
+            }
           ],
           "answer": "Al banco, grazie!",
           "explanation": "„Al banco“ (am Tresen) ist der klassische italienische Kurz-Stopp am Morgen."
@@ -166,11 +348,41 @@
           "difficulty": 2,
           "prompt": "Ich hätte gern einen Espresso und ein Croissant.",
           "targetText": "Vorrei un caffè e un cornetto.",
-          "blocks": ["Vorrei", "un", "caffè", "e", "un", "cornetto", "una", "senza"],
-          "solution": ["Vorrei", "un", "caffè", "e", "un", "cornetto"],
+          "blocks": [
+            "Vorrei",
+            "un",
+            "caffè",
+            "e",
+            "un",
+            "cornetto",
+            "una",
+            "senza"
+          ],
+          "solution": [
+            "Vorrei",
+            "un",
+            "caffè",
+            "e",
+            "un",
+            "cornetto"
+          ],
           "solutions": [
-            ["Vorrei", "un", "caffè", "e", "un", "cornetto"],
-            ["Vorrei", "un", "cornetto", "e", "un", "caffè"]
+            [
+              "Vorrei",
+              "un",
+              "caffè",
+              "e",
+              "un",
+              "cornetto"
+            ],
+            [
+              "Vorrei",
+              "un",
+              "cornetto",
+              "e",
+              "un",
+              "caffè"
+            ]
           ]
         },
         {
@@ -179,8 +391,39 @@
           "difficulty": 3,
           "prompt": "Einen Cappuccino ohne Zucker, bitte.",
           "targetText": "Un cappuccino senza zucchero, per favore.",
-          "blocks": ["Un", "cappuccino", "senza", "zucchero,", "per favore", "con", "prego"],
-          "solution": ["Un", "cappuccino", "senza", "zucchero,", "per favore"]
+          "blocks": [
+            "Un",
+            "cappuccino",
+            "senza",
+            "zucchero,",
+            "per favore",
+            "con",
+            "prego"
+          ],
+          "solution": [
+            "Un",
+            "cappuccino",
+            "senza",
+            "zucchero,",
+            "per favore"
+          ]
+        },
+        {
+          "id": "m1_d2_l1",
+          "type": "listening",
+          "difficulty": 2,
+          "context": "In der Bar am Morgen",
+          "audioText": "Un cappuccino senza zucchero e un cornetto, al banco per favore.",
+          "transcriptNative": "Einen Cappuccino ohne Zucker und ein Croissant, am Tresen bitte.",
+          "prompt": "Was bestellt die Person?",
+          "options": [
+            "Cappuccino ohne Zucker & Croissant am Tresen",
+            "Espresso mit Zucker & Orangensaft am Tisch",
+            "Zwei Cappuccino & ein Glas Wasser am Tresen",
+            "Ein Croissant & Wasser ohne Kohlensäure am Tisch"
+          ],
+          "answer": "Cappuccino ohne Zucker & Croissant am Tresen",
+          "explanation": "„senza zucchero“ = ohne Zucker, „al banco“ = am Tresen."
         },
         {
           "id": "m1_d2_s3",
@@ -188,21 +431,70 @@
           "difficulty": 3,
           "prompt": "Ich hätte auch gern ein Glas Wasser.",
           "targetText": "Vorrei anche un bicchiere d'acqua.",
-          "blocks": ["Vorrei", "anche", "un", "bicchiere", "d'acqua", "una", "al banco"],
-          "solution": ["Vorrei", "anche", "un", "bicchiere", "d'acqua"],
+          "blocks": [
+            "Vorrei",
+            "anche",
+            "un",
+            "bicchiere",
+            "d'acqua",
+            "una",
+            "al banco"
+          ],
+          "solution": [
+            "Vorrei",
+            "anche",
+            "un",
+            "bicchiere",
+            "d'acqua"
+          ],
           "tip": "„Anche“ bedeutet „auch“ – ideal, wenn dir beim Bestellen noch etwas einfällt."
         }
       ]
     },
     "day_3": {
       "vocabulary": [
-        { "term": "Quanto costa?", "translation": "Wie viel kostet das?", "grammar": "Frage", "example": "Scusi, quanto costa questa giacca?" },
-        { "term": "Quanto viene?", "translation": "Was macht das zusammen?", "grammar": "Frage", "example": "Quanto viene in tutto?" },
-        { "term": "Posso pagare…", "translation": "Kann/Darf ich … bezahlen?", "grammar": "Verb", "example": "Posso pagare con la carta?" },
-        { "term": "con la carta", "translation": "mit Karte", "grammar": "Phrase", "example": "Pago con la carta." },
-        { "term": "in contanti", "translation": "in bar", "grammar": "Phrase", "example": "Preferisco pagare in contanti." },
-        { "term": "lo scontrino", "translation": "der Kassenbon", "grammar": "m.", "example": "Ecco lo scontrino." },
-        { "term": "venti / cinquanta", "translation": "zwanzig / fünfzig", "grammar": "Zahl", "example": "Sono venticinque euro." }
+        {
+          "term": "Quanto costa?",
+          "translation": "Wie viel kostet das?",
+          "grammar": "Frage",
+          "example": "Scusi, quanto costa questa giacca?"
+        },
+        {
+          "term": "Quanto viene?",
+          "translation": "Was macht das zusammen?",
+          "grammar": "Frage",
+          "example": "Quanto viene in tutto?"
+        },
+        {
+          "term": "Posso pagare…",
+          "translation": "Kann/Darf ich … bezahlen?",
+          "grammar": "Verb",
+          "example": "Posso pagare con la carta?"
+        },
+        {
+          "term": "con la carta",
+          "translation": "mit Karte",
+          "grammar": "Phrase",
+          "example": "Pago con la carta."
+        },
+        {
+          "term": "in contanti",
+          "translation": "in bar",
+          "grammar": "Phrase",
+          "example": "Preferisco pagare in contanti."
+        },
+        {
+          "term": "lo scontrino",
+          "translation": "der Kassenbon",
+          "grammar": "m.",
+          "example": "Ecco lo scontrino."
+        },
+        {
+          "term": "venti / cinquanta",
+          "translation": "zwanzig / fünfzig",
+          "grammar": "Zahl",
+          "example": "Sono venticinque euro."
+        }
       ],
       "content": [
         {
@@ -212,10 +504,23 @@
           "title": "Preise in Sekunden verstehen",
           "intro": "Zahlen im Italienischen folgen einer klaren Logik: Zehner + Einer einfach aneinanderhängen (vor 1 und 8 fällt der Endvokal weg: venti + uno = ventuno).",
           "examples": [
-            { "target": "uno · due · tre · quattro · cinque", "native": "1 · 2 · 3 · 4 · 5" },
-            { "target": "sei · sette · otto · nove · dieci", "native": "6 · 7 · 8 · 9 · 10" },
-            { "target": "venti · trenta · cinquanta · cento", "native": "20 · 30 · 50 · 100" },
-            { "target": "tre euro e cinquanta", "native": "3,50 €", "note": "„euro“ bleibt im Plural unverändert!" }
+            {
+              "target": "uno · due · tre · quattro · cinque",
+              "native": "1 · 2 · 3 · 4 · 5"
+            },
+            {
+              "target": "sei · sette · otto · nove · dieci",
+              "native": "6 · 7 · 8 · 9 · 10"
+            },
+            {
+              "target": "venti · trenta · cinquanta · cento",
+              "native": "20 · 30 · 50 · 100"
+            },
+            {
+              "target": "tre euro e cinquanta",
+              "native": "3,50 €",
+              "note": "„euro“ bleibt im Plural unverändert!"
+            }
           ]
         },
         {
@@ -226,7 +531,12 @@
           "targetText": "Sono dodici euro e cinquanta.",
           "audioText": "Sono dodici euro e cinquanta.",
           "prompt": "Welcher Betrag wird genannt?",
-          "options": ["12,50 €", "2,50 €", "20,50 €", "12,15 €"],
+          "options": [
+            "12,50 €",
+            "2,50 €",
+            "20,50 €",
+            "12,15 €"
+          ],
           "answer": "12,50 €",
           "explanation": "dodici = 12, cinquanta = 50."
         },
@@ -237,9 +547,18 @@
           "title": "„Posso + Infinitiv?“ – Darf / Kann ich…?",
           "intro": "Mit „Posso…?“ + Grundform bildest du ab sofort dutzende höfliche Alltagsfragen ohne neue Konjugation.",
           "examples": [
-            { "target": "Posso pagare con la carta?", "native": "Kann ich mit Karte zahlen?" },
-            { "target": "Posso avere lo scontrino?", "native": "Kann ich den Kassenbon bekommen?" },
-            { "target": "Posso sedermi qui?", "native": "Darf ich mich hier hinsetzen?" }
+            {
+              "target": "Posso pagare con la carta?",
+              "native": "Kann ich mit Karte zahlen?"
+            },
+            {
+              "target": "Posso avere lo scontrino?",
+              "native": "Kann ich den Kassenbon bekommen?"
+            },
+            {
+              "target": "Posso sedermi qui?",
+              "native": "Darf ich mich hier hinsetzen?"
+            }
           ]
         },
         {
@@ -254,9 +573,18 @@
           },
           "prompt": "Du möchtest mit Karte zahlen. Was antwortest du?",
           "options": [
-            { "text": "Con la carta, per favore.", "translation": "Mit Karte, bitte." },
-            { "text": "In contanti, quanto costa?", "translation": "In bar, was kostet es?" },
-            { "text": "Al banco, grazie mille.", "translation": "Am Tresen, vielen Dank." }
+            {
+              "text": "Con la carta, per favore.",
+              "translation": "Mit Karte, bitte."
+            },
+            {
+              "text": "In contanti, quanto costa?",
+              "translation": "In bar, was kostet es?"
+            },
+            {
+              "text": "Al banco, grazie mille.",
+              "translation": "Am Tresen, vielen Dank."
+            }
           ],
           "answer": "Con la carta, per favore."
         },
@@ -266,8 +594,20 @@
           "difficulty": 2,
           "prompt": "Entschuldigung, wie viel kostet das?",
           "targetText": "Scusi, quanto costa questo?",
-          "blocks": ["Scusi,", "quanto", "costa", "questo?", "dove", "quando"],
-          "solution": ["Scusi,", "quanto", "costa", "questo?"]
+          "blocks": [
+            "Scusi,",
+            "quanto",
+            "costa",
+            "questo?",
+            "dove",
+            "quando"
+          ],
+          "solution": [
+            "Scusi,",
+            "quanto",
+            "costa",
+            "questo?"
+          ]
         },
         {
           "id": "m1_d3_s2",
@@ -275,8 +615,39 @@
           "difficulty": 3,
           "prompt": "Kann ich mit Karte bezahlen?",
           "targetText": "Posso pagare con la carta?",
-          "blocks": ["Posso", "pagare", "con", "la", "carta?", "in", "contanti"],
-          "solution": ["Posso", "pagare", "con", "la", "carta?"]
+          "blocks": [
+            "Posso",
+            "pagare",
+            "con",
+            "la",
+            "carta?",
+            "in",
+            "contanti"
+          ],
+          "solution": [
+            "Posso",
+            "pagare",
+            "con",
+            "la",
+            "carta?"
+          ]
+        },
+        {
+          "id": "m1_d3_l1",
+          "type": "listening",
+          "difficulty": 2,
+          "context": "An der Supermarktkasse",
+          "audioText": "In tutto sono diciotto euro e cinquanta. Paga con la carta?",
+          "transcriptNative": "Zusammen sind es 18,50 €. Zahlen Sie mit Karte?",
+          "prompt": "Wie hoch ist der Betrag und was wird gefragt?",
+          "options": [
+            "18,50 € – ob du mit Karte zahlst",
+            "8,50 € – ob du eine Tüte brauchst",
+            "28,50 € – ob du bar zahlst",
+            "18,15 € – ob du den Bon möchtest"
+          ],
+          "answer": "18,50 € – ob du mit Karte zahlst",
+          "explanation": "„diciotto“ = 18, „cinquanta“ = 50, „paga con la carta?“ = zahlen Sie mit Karte?"
         },
         {
           "id": "m1_d3_s3",
@@ -284,21 +655,72 @@
           "difficulty": 3,
           "prompt": "Ich zahle in bar, behalten Sie das Wechselgeld.",
           "targetText": "Pago in contanti, tenga il resto.",
-          "blocks": ["Pago", "in", "contanti,", "tenga", "il", "resto", "la", "carta"],
-          "solution": ["Pago", "in", "contanti,", "tenga", "il", "resto"],
+          "blocks": [
+            "Pago",
+            "in",
+            "contanti,",
+            "tenga",
+            "il",
+            "resto",
+            "la",
+            "carta"
+          ],
+          "solution": [
+            "Pago",
+            "in",
+            "contanti,",
+            "tenga",
+            "il",
+            "resto"
+          ],
           "tip": "„Tenga il resto“ (wörtlich: Behalten Sie den Rest) ist die typische Trinkgeld-Phrase."
         }
       ]
     },
     "day_4": {
       "vocabulary": [
-        { "term": "Dov'è…?", "translation": "Wo ist…?", "grammar": "Frage", "example": "Dov'è il bagno?" },
-        { "term": "la stazione", "translation": "der Bahnhof", "grammar": "f.", "example": "La stazione è a dieci minuti a piedi." },
-        { "term": "la farmacia", "translation": "die Apotheke", "grammar": "f.", "example": "C'è una farmacia qui vicino?" },
-        { "term": "sempre dritto", "translation": "immer geradeaus", "grammar": "Richtung", "example": "Vada sempre dritto." },
-        { "term": "a destra / a sinistra", "translation": "rechts / links", "grammar": "Richtung", "example": "Poi giri a sinistra." },
-        { "term": "vicino / lontano", "translation": "nah / weit weg", "grammar": "Adjektiv", "example": "È lontano da qui?" },
-        { "term": "a piedi", "translation": "zu Fuß", "grammar": "Phrase", "example": "Ci vado a piedi." }
+        {
+          "term": "Dov'è…?",
+          "translation": "Wo ist…?",
+          "grammar": "Frage",
+          "example": "Dov'è il bagno?"
+        },
+        {
+          "term": "la stazione",
+          "translation": "der Bahnhof",
+          "grammar": "f.",
+          "example": "La stazione è a dieci minuti a piedi."
+        },
+        {
+          "term": "la farmacia",
+          "translation": "die Apotheke",
+          "grammar": "f.",
+          "example": "C'è una farmacia qui vicino?"
+        },
+        {
+          "term": "sempre dritto",
+          "translation": "immer geradeaus",
+          "grammar": "Richtung",
+          "example": "Vada sempre dritto."
+        },
+        {
+          "term": "a destra / a sinistra",
+          "translation": "rechts / links",
+          "grammar": "Richtung",
+          "example": "Poi giri a sinistra."
+        },
+        {
+          "term": "vicino / lontano",
+          "translation": "nah / weit weg",
+          "grammar": "Adjektiv",
+          "example": "È lontano da qui?"
+        },
+        {
+          "term": "a piedi",
+          "translation": "zu Fuß",
+          "grammar": "Phrase",
+          "example": "Ci vado a piedi."
+        }
       ],
       "content": [
         {
@@ -308,10 +730,22 @@
           "title": "Nach Orten fragen mit „Dov'è…?“",
           "intro": "„Dove“ (wo) + „è“ (ist) verschmilzt immer zu „Dov'è“. Für die Mehrzahl sagst du „Dove sono…?“.",
           "examples": [
-            { "target": "Dov'è il bagno, per favore?", "native": "Wo ist die Toilette, bitte?" },
-            { "target": "Dov'è la fermata dell'autobus?", "native": "Wo ist die Bushaltestelle?" },
-            { "target": "È lontano da qui?", "native": "Ist es weit von hier?" },
-            { "target": "Sempre dritto, poi a destra.", "native": "Immer geradeaus, dann rechts." }
+            {
+              "target": "Dov'è il bagno, per favore?",
+              "native": "Wo ist die Toilette, bitte?"
+            },
+            {
+              "target": "Dov'è la fermata dell'autobus?",
+              "native": "Wo ist die Bushaltestelle?"
+            },
+            {
+              "target": "È lontano da qui?",
+              "native": "Ist es weit von hier?"
+            },
+            {
+              "target": "Sempre dritto, poi a destra.",
+              "native": "Immer geradeaus, dann rechts."
+            }
           ]
         },
         {
@@ -342,9 +776,15 @@
           },
           "prompt": "Was hast du gerade erfahren?",
           "options": [
-            { "text": "Der Bahnhof ist ganz nah – 5 Minuten zu Fuß." },
-            { "text": "Der Bahnhof ist weit weg – du brauchst den Bus." },
-            { "text": "Der Bahnhof hat in 5 Minuten geschlossen." }
+            {
+              "text": "Der Bahnhof ist ganz nah – 5 Minuten zu Fuß."
+            },
+            {
+              "text": "Der Bahnhof ist weit weg – du brauchst den Bus."
+            },
+            {
+              "text": "Der Bahnhof hat in 5 Minuten geschlossen."
+            }
           ],
           "answer": "Der Bahnhof ist ganz nah – 5 Minuten zu Fuß."
         },
@@ -354,8 +794,20 @@
           "difficulty": 2,
           "prompt": "Entschuldigen Sie, wo ist der Bahnhof?",
           "targetText": "Mi scusi, dov'è la stazione?",
-          "blocks": ["Mi scusi,", "dov'è", "la", "stazione?", "il", "quanto"],
-          "solution": ["Mi scusi,", "dov'è", "la", "stazione?"]
+          "blocks": [
+            "Mi scusi,",
+            "dov'è",
+            "la",
+            "stazione?",
+            "il",
+            "quanto"
+          ],
+          "solution": [
+            "Mi scusi,",
+            "dov'è",
+            "la",
+            "stazione?"
+          ]
         },
         {
           "id": "m1_d4_s2",
@@ -363,11 +815,41 @@
           "difficulty": 3,
           "prompt": "Ist die Apotheke weit von hier?",
           "targetText": "La farmacia è lontana da qui?",
-          "blocks": ["La", "farmacia", "è", "lontana", "da", "qui?", "vicino", "il"],
-          "solution": ["La", "farmacia", "è", "lontana", "da", "qui?"],
+          "blocks": [
+            "La",
+            "farmacia",
+            "è",
+            "lontana",
+            "da",
+            "qui?",
+            "vicino",
+            "il"
+          ],
+          "solution": [
+            "La",
+            "farmacia",
+            "è",
+            "lontana",
+            "da",
+            "qui?"
+          ],
           "solutions": [
-            ["La", "farmacia", "è", "lontana", "da", "qui?"],
-            ["è", "lontana", "La", "farmacia", "da", "qui?"]
+            [
+              "La",
+              "farmacia",
+              "è",
+              "lontana",
+              "da",
+              "qui?"
+            ],
+            [
+              "è",
+              "lontana",
+              "La",
+              "farmacia",
+              "da",
+              "qui?"
+            ]
           ],
           "tip": "Weil „la farmacia“ weiblich ist, bekommt auch das Adjektiv ein -a: „lontana“."
         },
@@ -377,20 +859,69 @@
           "difficulty": 3,
           "prompt": "Immer geradeaus, dann rechts.",
           "targetText": "Sempre dritto, poi a destra.",
-          "blocks": ["Sempre", "dritto,", "poi", "a", "destra", "sinistra", "piedi"],
-          "solution": ["Sempre", "dritto,", "poi", "a", "destra"]
+          "blocks": [
+            "Sempre",
+            "dritto,",
+            "poi",
+            "a",
+            "destra",
+            "sinistra",
+            "piedi"
+          ],
+          "solution": [
+            "Sempre",
+            "dritto,",
+            "poi",
+            "a",
+            "destra"
+          ]
         }
       ]
     },
     "day_5": {
       "vocabulary": [
-        { "term": "Mi chiamo…", "translation": "Ich heiße…", "grammar": "Phrase", "example": "Piacere, mi chiamo Lukas." },
-        { "term": "Piacere!", "translation": "Freut mich!", "grammar": "Höflich", "example": "Piacere di conoscerti!" },
-        { "term": "Sono di…", "translation": "Ich komme aus… (Stadt)", "grammar": "Phrase", "example": "Sono di Monaco." },
-        { "term": "Abito a…", "translation": "Ich wohne in… (Stadt)", "grammar": "Verb", "example": "Abito a Berlino." },
-        { "term": "in vacanza", "translation": "im Urlaub", "grammar": "Phrase", "example": "Siamo qui in vacanza." },
-        { "term": "per lavoro", "translation": "beruflich / zur Arbeit", "grammar": "Phrase", "example": "Sono a Milano per lavoro." },
-        { "term": "Ho … anni", "translation": "Ich bin … Jahre alt", "grammar": "Phrase", "example": "Ho ventotto anni." }
+        {
+          "term": "Mi chiamo…",
+          "translation": "Ich heiße…",
+          "grammar": "Phrase",
+          "example": "Piacere, mi chiamo Lukas."
+        },
+        {
+          "term": "Piacere!",
+          "translation": "Freut mich!",
+          "grammar": "Höflich",
+          "example": "Piacere di conoscerti!"
+        },
+        {
+          "term": "Sono di…",
+          "translation": "Ich komme aus… (Stadt)",
+          "grammar": "Phrase",
+          "example": "Sono di Monaco."
+        },
+        {
+          "term": "Abito a…",
+          "translation": "Ich wohne in… (Stadt)",
+          "grammar": "Verb",
+          "example": "Abito a Berlino."
+        },
+        {
+          "term": "in vacanza",
+          "translation": "im Urlaub",
+          "grammar": "Phrase",
+          "example": "Siamo qui in vacanza."
+        },
+        {
+          "term": "per lavoro",
+          "translation": "beruflich / zur Arbeit",
+          "grammar": "Phrase",
+          "example": "Sono a Milano per lavoro."
+        },
+        {
+          "term": "Ho … anni",
+          "translation": "Ich bin … Jahre alt",
+          "grammar": "Phrase",
+          "example": "Ho ventotto anni."
+        }
       ],
       "content": [
         {
@@ -400,9 +931,20 @@
           "title": "essere (sein) & avere (haben)",
           "intro": "Mit „essere“ sagst du wer du bist und woher du kommst. Mit „avere“ sagst du im Italienischen auch dein Alter und Hunger/Durst!",
           "examples": [
-            { "target": "Sono di Amburgo, ma abito a Berlino.", "native": "Ich komme aus Hamburg, wohne aber in Berlin.", "note": "sono = ich bin" },
-            { "target": "Sono qui in vacanza per una settimana.", "native": "Ich bin eine Woche im Urlaub hier." },
-            { "target": "Ho trenta anni.", "native": "Ich bin 30 Jahre alt.", "note": "wörtlich: Ich habe 30 Jahre!" }
+            {
+              "target": "Sono di Amburgo, ma abito a Berlino.",
+              "native": "Ich komme aus Hamburg, wohne aber in Berlin.",
+              "note": "sono = ich bin"
+            },
+            {
+              "target": "Sono qui in vacanza per una settimana.",
+              "native": "Ich bin eine Woche im Urlaub hier."
+            },
+            {
+              "target": "Ho trenta anni.",
+              "native": "Ich bin 30 Jahre alt.",
+              "note": "wörtlich: Ich habe 30 Jahre!"
+            }
           ],
           "tip": "Vor Städten steht „a“ (abito a Roma), vor Ländern „in“ (abito in Germania)."
         },
@@ -412,7 +954,12 @@
           "difficulty": 1,
           "promptLabel": "Achtung: Sein oder Haben?",
           "prompt": "Wie sagst du korrekt „Ich bin 25 Jahre alt“?",
-          "options": ["Ho venticinque anni.", "Sono venticinque anni.", "Faccio venticinque anni.", "Abito venticinque anni."],
+          "options": [
+            "Ho venticinque anni.",
+            "Sono venticinque anni.",
+            "Faccio venticinque anni.",
+            "Abito venticinque anni."
+          ],
           "answer": "Ho venticinque anni.",
           "explanation": "Im Italienischen „hat“ man seine Jahre – genau wie Hunger (ho fame) und Durst (ho sete)."
         },
@@ -428,9 +975,18 @@
           },
           "prompt": "Wie stellst du dich freundlich vor?",
           "options": [
-            { "text": "Piacere! Sono qui in vacanza, vengo dalla Germania.", "translation": "Freut mich! Ich bin im Urlaub hier, ich komme aus Deutschland." },
-            { "text": "Prego, costa dieci euro.", "translation": "Bitte sehr, es kostet zehn Euro." },
-            { "text": "Sempre dritto e poi a destra.", "translation": "Immer geradeaus und dann rechts." }
+            {
+              "text": "Piacere! Sono qui in vacanza, vengo dalla Germania.",
+              "translation": "Freut mich! Ich bin im Urlaub hier, ich komme aus Deutschland."
+            },
+            {
+              "text": "Prego, costa dieci euro.",
+              "translation": "Bitte sehr, es kostet zehn Euro."
+            },
+            {
+              "text": "Sempre dritto e poi a destra.",
+              "translation": "Immer geradeaus und dann rechts."
+            }
           ],
           "answer": "Piacere! Sono qui in vacanza, vengo dalla Germania."
         },
@@ -440,8 +996,27 @@
           "difficulty": 2,
           "prompt": "Ich wohne in Berlin und ich bin im Urlaub hier.",
           "targetText": "Abito a Berlino e sono qui in vacanza.",
-          "blocks": ["Abito", "a", "Berlino", "e", "sono", "qui", "in", "vacanza", "ho"],
-          "solution": ["Abito", "a", "Berlino", "e", "sono", "qui", "in", "vacanza"]
+          "blocks": [
+            "Abito",
+            "a",
+            "Berlino",
+            "e",
+            "sono",
+            "qui",
+            "in",
+            "vacanza",
+            "ho"
+          ],
+          "solution": [
+            "Abito",
+            "a",
+            "Berlino",
+            "e",
+            "sono",
+            "qui",
+            "in",
+            "vacanza"
+          ]
         },
         {
           "id": "m1_d5_s2",
@@ -449,15 +1024,39 @@
           "difficulty": 3,
           "prompt": "Ich bin beruflich in Mailand.",
           "targetText": "Sono a Milano per lavoro.",
-          "blocks": ["Sono", "a", "Milano", "per", "lavoro", "in", "vacanza"],
-          "solution": ["Sono", "a", "Milano", "per", "lavoro"]
+          "blocks": [
+            "Sono",
+            "a",
+            "Milano",
+            "per",
+            "lavoro",
+            "in",
+            "vacanza"
+          ],
+          "solution": [
+            "Sono",
+            "a",
+            "Milano",
+            "per",
+            "lavoro"
+          ]
         }
       ]
     },
     "day_6": {
       "vocabulary": [
-        { "term": "Tutto bene?", "translation": "Alles gut?", "grammar": "Smalltalk", "example": "Ciao, tutto bene? — Sì, grazie!" },
-        { "term": "Qui vicino", "translation": "Hier in der Nähe", "grammar": "Ort", "example": "C'è un bar qui vicino?" }
+        {
+          "term": "Tutto bene?",
+          "translation": "Alles gut?",
+          "grammar": "Smalltalk",
+          "example": "Ciao, tutto bene? — Sì, grazie!"
+        },
+        {
+          "term": "Qui vicino",
+          "translation": "Hier in der Nähe",
+          "grammar": "Ort",
+          "example": "C'è un bar qui vicino?"
+        }
       ],
       "content": [
         {
@@ -486,9 +1085,18 @@
           },
           "prompt": "Bestelle freundlich einen Espresso und ein Croissant.",
           "options": [
-            { "text": "Buongiorno! Vorrei un caffè e un cornetto, per favore.", "translation": "Guten Morgen! Ich hätte gern einen Espresso und ein Croissant, bitte." },
-            { "text": "Buonasera! Dov'è il cornetto?", "translation": "Guten Abend! Wo ist das Croissant?" },
-            { "text": "Ciao, abito a Bologna.", "translation": "Hallo, ich wohne in Bologna." }
+            {
+              "text": "Buongiorno! Vorrei un caffè e un cornetto, per favore.",
+              "translation": "Guten Morgen! Ich hätte gern einen Espresso und ein Croissant, bitte."
+            },
+            {
+              "text": "Buonasera! Dov'è il cornetto?",
+              "translation": "Guten Abend! Wo ist das Croissant?"
+            },
+            {
+              "text": "Ciao, abito a Bologna.",
+              "translation": "Hallo, ich wohne in Bologna."
+            }
           ],
           "answer": "Buongiorno! Vorrei un caffè e un cornetto, per favore."
         },
@@ -500,8 +1108,25 @@
           "contextHint": "Szene 2 · An der Kasse",
           "prompt": "Wie viel macht das? Kann ich mit Karte zahlen?",
           "targetText": "Quanto viene? Posso pagare con la carta?",
-          "blocks": ["Quanto", "viene?", "Posso", "pagare", "con", "la", "carta?", "contanti"],
-          "solution": ["Quanto", "viene?", "Posso", "pagare", "con", "la", "carta?"]
+          "blocks": [
+            "Quanto",
+            "viene?",
+            "Posso",
+            "pagare",
+            "con",
+            "la",
+            "carta?",
+            "contanti"
+          ],
+          "solution": [
+            "Quanto",
+            "viene?",
+            "Posso",
+            "pagare",
+            "con",
+            "la",
+            "carta?"
+          ]
         },
         {
           "id": "m1_d6_s2",
@@ -511,8 +1136,45 @@
           "contextHint": "Szene 3 · Auf der Straße",
           "prompt": "Entschuldigen Sie, wo ist der Bahnhof? Ist er weit von hier?",
           "targetText": "Mi scusi, dov'è la stazione? È lontana da qui?",
-          "blocks": ["Mi scusi,", "dov'è", "la", "stazione?", "È", "lontana", "da", "qui?", "destra"],
-          "solution": ["Mi scusi,", "dov'è", "la", "stazione?", "È", "lontana", "da", "qui?"]
+          "blocks": [
+            "Mi scusi,",
+            "dov'è",
+            "la",
+            "stazione?",
+            "È",
+            "lontana",
+            "da",
+            "qui?",
+            "destra"
+          ],
+          "solution": [
+            "Mi scusi,",
+            "dov'è",
+            "la",
+            "stazione?",
+            "È",
+            "lontana",
+            "da",
+            "qui?"
+          ]
+        },
+        {
+          "id": "m1_d6_l1",
+          "type": "listening",
+          "difficulty": 3,
+          "keepOrder": true,
+          "context": "Hör-Check · Wegbeschreibung in Bologna",
+          "audioText": "Vada sempre dritto fino alla piazza, poi giri a sinistra: la stazione è vicina.",
+          "transcriptNative": "Gehen Sie immer geradeaus bis zum Platz, dann biegen Sie links ab: der Bahnhof ist nah.",
+          "prompt": "Wie kommst du zum Bahnhof?",
+          "options": [
+            "Geradeaus bis zum Platz, dann links – ganz nah",
+            "Sofort rechts abbiegen, etwa 30 Minuten zu Fuß",
+            "Geradeaus bis zum Platz, dann rechts zur Apotheke",
+            "Zurück zur Bar und dort den Bus nehmen"
+          ],
+          "answer": "Geradeaus bis zum Platz, dann links – ganz nah",
+          "explanation": "„sempre dritto“ = immer geradeaus, „a sinistra“ = links, „vicina“ = nah."
         },
         {
           "id": "m1_d6_d2",
@@ -527,9 +1189,18 @@
           },
           "prompt": "Antworte locker und herzlich.",
           "options": [
-            { "text": "Grazie mille! Parlo un po' d'italiano, vengo dalla Germania.", "translation": "Vielen Dank! Ich spreche ein bisschen Italienisch, ich komme aus Deutschland." },
-            { "text": "Tenga il resto, buona serata!", "translation": "Behalten Sie das Wechselgeld, schönen Abend!" },
-            { "text": "Un bicchiere d'acqua senza zucchero.", "translation": "Ein Glas Wasser ohne Zucker." }
+            {
+              "text": "Grazie mille! Parlo un po' d'italiano, vengo dalla Germania.",
+              "translation": "Vielen Dank! Ich spreche ein bisschen Italienisch, ich komme aus Deutschland."
+            },
+            {
+              "text": "Tenga il resto, buona serata!",
+              "translation": "Behalten Sie das Wechselgeld, schönen Abend!"
+            },
+            {
+              "text": "Un bicchiere d'acqua senza zucchero.",
+              "translation": "Ein Glas Wasser ohne Zucker."
+            }
           ],
           "answer": "Grazie mille! Parlo un po' d'italiano, vengo dalla Germania."
         }

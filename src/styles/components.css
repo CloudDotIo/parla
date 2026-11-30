@@ -2533,3 +2533,625 @@
   gap: 10px;
   margin-top: 6px;
 }
+
+/* ==========================================================================
+   GAMIFICATION: RANKS, ELO, DAILY QUESTS, LISTENING, DECK MASTERY & SYNC
+   ========================================================================== */
+
+/* Rank Pills & Emblems */
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.rank-pill--bronze {
+  background-color: var(--rank-bronze-bg);
+  color: var(--rank-bronze-ink);
+  border-color: var(--rank-bronze-border);
+}
+
+.rank-pill--silver {
+  background-color: var(--rank-silver-bg);
+  color: var(--rank-silver-ink);
+  border-color: var(--rank-silver-border);
+}
+
+.rank-pill--gold {
+  background-color: var(--rank-gold-bg);
+  color: var(--rank-gold-ink);
+  border-color: var(--rank-gold-border);
+}
+
+.rank-pill--platinum {
+  background-color: var(--rank-platinum-bg);
+  color: var(--rank-platinum-ink);
+  border-color: var(--rank-platinum-border);
+}
+
+.rank-pill--diamond {
+  background-color: var(--rank-diamond-bg);
+  color: var(--rank-diamond-ink);
+  border-color: var(--rank-diamond-border);
+}
+
+.rank-emblem {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid transparent;
+}
+
+.rank-emblem--bronze {
+  background-color: var(--rank-bronze-bg);
+  color: var(--rank-bronze-ink);
+  border-color: var(--rank-bronze-border);
+}
+
+.rank-emblem--silver {
+  background-color: var(--rank-silver-bg);
+  color: var(--rank-silver-ink);
+  border-color: var(--rank-silver-border);
+}
+
+.rank-emblem--gold {
+  background-color: var(--rank-gold-bg);
+  color: var(--rank-gold-ink);
+  border-color: var(--rank-gold-border);
+}
+
+.rank-emblem--platinum {
+  background-color: var(--rank-platinum-bg);
+  color: var(--rank-platinum-ink);
+  border-color: var(--rank-platinum-border);
+}
+
+.rank-emblem--diamond {
+  background-color: var(--rank-diamond-bg);
+  color: var(--rank-diamond-ink);
+  border-color: var(--rank-diamond-border);
+}
+
+.hero-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hero-elo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--hero-chip-bg);
+  border: 1px solid var(--hero-chip-border);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--hero-ink);
+}
+
+.streak-mult-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: rgba(240, 180, 91, 0.22);
+  color: #F5C97B;
+  font-size: 0.66rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+/* Daily Quests Card */
+.quests-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quests-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quests-card__title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.quests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+}
+
+.quest-row.is-done {
+  background-color: var(--success-soft);
+}
+
+.quest-row__left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.quest-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.quest-row.is-done .quest-check {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--ink-inverse);
+}
+
+.quest-row__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.quest-row.is-done .quest-row__title {
+  color: var(--success-ink);
+}
+
+.quest-row__xp {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-ink);
+  background-color: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.quest-row.is-done .quest-row__xp {
+  background-color: var(--bg-surface);
+  color: var(--success-ink);
+}
+
+/* Listening Task */
+.listening-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.listening-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.listening-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--ink-inverse);
+  border-bottom: 3px solid var(--accent-ledge);
+  font-size: 0.96rem;
+  font-weight: 800;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.listening-play-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.listening-play-btn:active {
+  transform: translateY(1.5px);
+}
+
+.listening-transcript {
+  width: 100%;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.listening-transcript__target {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.listening-transcript__native {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-top: 5px;
+}
+
+/* Deck Mastery Row */
+.deck-mastery-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.deck-mastery-row__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Lesson Complete Reward Badges */
+.reward-banner {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reward-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  max-width: 310px;
+  line-height: 1.45;
+}
+
+.reward-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.reward-chip {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.reward-chip--pos {
+  background-color: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-ink);
+}
+
+.reward-chip--neg {
+  background-color: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+/* Rank & Level Profile Card */
+.rank-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rank-summary-row__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-elo-big {
+  text-align: right;
+}
+
+.rank-elo-big__num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1;
+}
+
+.rank-elo-big__lbl {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.level-mini-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+/* Sync Modal (Cross-Device Transfer Code) */
+.sync-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: var(--bg-recessed);
+  padding: 4px;
+  border-radius: var(--radius-md);
+}
+
+.sync-tab {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sync-tab.is-active {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.sync-code-box {
+  background-color: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  word-break: break-all;
+  color: var(--ink-primary);
+  max-height: 110px;
+  overflow-y: auto;
+  user-select: all;
+}
+
+.sync-textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  background-color: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+}
+
+.sync-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.sync-preview {
+  background-color: var(--success-soft);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--success-ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sync-error {
+  background-color: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+.mistake-cta-card {
+  width: 100%;
+  background-color: var(--danger-soft);
+  border: 1.5px solid var(--danger-border);
+  border-bottom: 3px solid var(--danger);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: transform 0.12s ease;
+}
+
+.mistake-cta-card:active {
+  transform: translateY(1.5px);
+}
+
+/* 6-Digit Live P2P Sync & QR Code */
+.sync-tabs--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.sync-subtabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sync-subtab {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.sync-subtab.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.sync-big-code-card {
+  background-color: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-big-code {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.sync-countdown {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sync-digit-input {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.sync-digit-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.sync-verify-box {
+  background-color: var(--gold-soft);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.sync-verify-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-ink);
+}
+
+.sync-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.sync-qr-frame {
+  background-color: #FFFDF9;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-qr-img {
+  width: 196px;
+  height: 196px;
+  display: block;
+  border-radius: 8px;
+}

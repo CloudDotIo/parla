@@ -3,6 +3,7 @@ import { resolveTaskType } from '../../utils/lessonProcessor.js';
 import { ProgressBar } from '../common/ProgressBar.jsx';
 import { TheoryTask } from './tasks/TheoryTask.jsx';
 import { ChoiceTask } from './tasks/ChoiceTask.jsx';
+import { ListeningTask } from './tasks/ListeningTask.jsx';
 import { DialogueTask } from './tasks/DialogueTask.jsx';
 import { SentenceTask } from './tasks/SentenceTask.jsx';
 import { FlashcardTask } from './tasks/FlashcardTask.jsx';
@@ -36,6 +37,7 @@ export function LessonSessionView({ session, language, speak }) {
 
   const taskType = resolveTaskType(task);
   const isReview = session.phase === 'review';
+  const isMistakeMode = session.sessionMode === 'mistakes';
 
   return (
     <div className="lesson-shell">
@@ -52,12 +54,14 @@ export function LessonSessionView({ session, language, speak }) {
         <div style={{ flex: 1 }}>
           <ProgressBar
             value={session.progressPercent}
-            variant={isReview ? 'danger' : 'default'}
+            variant={isReview || isMistakeMode ? 'danger' : 'default'}
           />
         </div>
 
         {isReview ? (
           <span className="review-banner-pill">Wiederholung</span>
+        ) : isMistakeMode ? (
+          <span className="review-banner-pill">Stolperstellen</span>
         ) : session.combo >= 2 ? (
           <span className="combo-pill animate-pop">
             <Flame size={13} fill="currentColor" />
@@ -75,6 +79,17 @@ export function LessonSessionView({ session, language, speak }) {
 
         {taskType === 'choice' && (
           <ChoiceTask
+            key={`${task.id}_${session.index}`}
+            task={task}
+            selectedChoice={session.selectedChoice}
+            feedback={session.feedback}
+            speak={speak}
+            onSelect={session.submitChoice}
+          />
+        )}
+
+        {taskType === 'listening' && (
+          <ListeningTask
             key={`${task.id}_${session.index}`}
             task={task}
             selectedChoice={session.selectedChoice}
@@ -121,7 +136,6 @@ export function LessonSessionView({ session, language, speak }) {
         )}
       </div>
 
-      {/* Bottom Primary Action (nur wenn kein Feedback-Drawer offen) */}
       {!session.feedback && taskType === 'theory' && (
         <div className="lesson-footer">
           <button type="button" onClick={session.advance} className="btn btn--primary btn--full">

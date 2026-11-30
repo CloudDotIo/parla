@@ -6,26 +6,39 @@ import {
   Flame,
   Gauge,
   Moon,
+  Play,
   RotateCcw,
+  Smartphone,
   Star,
   Sun,
   Volume2,
 } from 'lucide-react';
 import { ProgressBar } from '../common/ProgressBar.jsx';
+import { RankBadge } from '../common/RankBadge.jsx';
 import { ConfirmModal } from '../common/ConfirmModal.jsx';
+import { SyncModal } from './SyncModal.jsx';
 
 export function ProfileView({
   language,
   manifest,
   completedLessons,
   xp,
+  elo,
+  levelInfo,
+  rankInfo,
   streak,
+  streakBonus,
   topMistakes,
+  practiceableMistakeCount,
   preferences,
+  onStartMistakePractice,
   onTogglePreference,
   onResetProgress,
+  getExportSnapshot,
+  onImportSnapshot,
 }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [syncOpen, setSyncOpen] = useState(false);
 
   const totalCoreLessons = useMemo(() => {
     if (!manifest?.modules) return 0;
@@ -77,12 +90,54 @@ export function ProfileView({
       </header>
 
       <div className="profile-body">
+        {/* Skill-Elo & Liga-Rang */}
+        <section className="surface-card">
+          <div className="rank-summary-row">
+            <div className="rank-summary-row__left">
+              <RankBadge rank={rankInfo.current} variant="emblem" />
+              <div>
+                <div className="level-card__eyebrow">Sprach-Rang</div>
+                <h2 className="level-card__title" style={{ marginTop: '1px' }}>
+                  {rankInfo.current.name}
+                  {rankInfo.current.nativeName ? ` · ${rankInfo.current.nativeName}` : ''}
+                </h2>
+              </div>
+            </div>
+
+            <div className="rank-elo-big">
+              <div className="rank-elo-big__num">{elo}</div>
+              <div className="rank-elo-big__lbl">Elo</div>
+            </div>
+          </div>
+
+          <ProgressBar value={rankInfo.progressPercent} variant="gold" />
+          <div className="level-mini-row" style={{ marginTop: '7px', marginBottom: '10px' }}>
+            <span>
+              {rankInfo.next
+                ? `Noch ${rankInfo.eloToNext} Elo bis ${rankInfo.next.name}`
+                : 'Höchster Rang erreicht'}
+            </span>
+            <span>{rankInfo.progressPercent}%</span>
+          </div>
+
+          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '10px' }}>
+            <div className="level-mini-row" style={{ marginTop: 0 }}>
+              <span>Level {levelInfo.level}</span>
+              <span>
+                {levelInfo.currentLevelXp} / {levelInfo.nextLevelXp} XP
+              </span>
+            </div>
+            <ProgressBar value={levelInfo.progressPercent} variant="default" />
+          </div>
+        </section>
+
+        {/* Alltags-Stufe */}
         <section className="surface-card level-card">
           <div className="level-card__icon" aria-hidden="true">
             <Award size={23} />
           </div>
           <div>
-            <div className="level-card__eyebrow">Aktuelle Stufe</div>
+            <div className="level-card__eyebrow">Aktuelle Alltags-Stufe</div>
             <h2 className="level-card__title">{currentSkill.title}</h2>
             <p className="level-card__desc">{currentSkill.description}</p>
           </div>
@@ -102,7 +157,9 @@ export function ProfileView({
               <Flame size={20} fill="currentColor" />
             </div>
             <div className="kpi-card__value">{streak}</div>
-            <div className="kpi-card__label">Tage Streak</div>
+            <div className="kpi-card__label">
+              Streak {streakBonus?.multiplier > 1 ? `(${streakBonus.label} XP)` : ''}
+            </div>
           </div>
         </section>
 
@@ -135,10 +192,19 @@ export function ProfileView({
 
         {topMistakes.length > 0 && (
           <section className="surface-card">
-            <h2 className="card-title">
-              <BarChart3 size={18} style={{ color: 'var(--danger)' }} />
-              <span>Häufigste Stolperstellen</span>
-            </h2>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+              }}
+            >
+              <h2 className="card-title">
+                <BarChart3 size={18} style={{ color: 'var(--danger)' }} />
+                <span>Häufigste Stolperstellen</span>
+              </h2>
+            </div>
 
             <div className="mistake-list">
               {topMistakes.map((item) => (
@@ -151,11 +217,41 @@ export function ProfileView({
                 </div>
               ))}
             </div>
+
+            {practiceableMistakeCount > 0 && (
+              <div style={{ marginTop: '14px' }}>
+                <button
+                  type="button"
+                  onClick={onStartMistakePractice}
+                  className="btn btn--primary btn--full btn--sm"
+                >
+                  <Play size={15} fill="currentColor" />
+                  <span>Stolperstellen jetzt üben ({practiceableMistakeCount})</span>
+                </button>
+              </div>
+            )}
           </section>
         )}
 
         <section className="settings-group">
-          <div className="settings-label">Einstellungen</div>
+          <div className="settings-label">Einstellungen & Daten</div>
+
+          <button
+            type="button"
+            onClick={() => setSyncOpen(true)}
+            className="setting-row"
+          >
+            <div className="setting-row__left">
+              <div className="setting-icon">
+                <Smartphone size={18} />
+              </div>
+              <div>
+                <div className="setting-title">Gerätewechsel</div>
+                <div className="setting-desc">6-Stellen Live-Code, QR-Code oder Offline-Code</div>
+              </div>
+            </div>
+            <span className="toggle-chip">Sync</span>
+          </button>
 
           <button
             type="button"
@@ -226,7 +322,7 @@ export function ProfileView({
               <div>
                 <div className="setting-title">Fortschritt zurücksetzen</div>
                 <div className="setting-desc">
-                  Löscht alle XP, Lektionen und Statistiken für {language.targetLanguage.name}.
+                  Löscht alle XP, Elo, Lektionen und Statistiken für {language.targetLanguage.name}.
                 </div>
               </div>
             </div>
@@ -234,10 +330,18 @@ export function ProfileView({
         </section>
       </div>
 
+      <SyncModal
+        open={syncOpen}
+        language={language}
+        getExportSnapshot={getExportSnapshot}
+        onImportSnapshot={onImportSnapshot}
+        onClose={() => setSyncOpen(false)}
+      />
+
       <ConfirmModal
         open={confirmOpen}
         title="Fortschritt zurücksetzen?"
-        description={`Alle gespeicherten Lektionen, XP, Streaks und Fehlerstatistiken für ${language.targetLanguage.name} werden unwiderruflich gelöscht.`}
+        description={`Alle gespeicherten Lektionen, XP, Elo, Streaks und Fehlerstatistiken für ${language.targetLanguage.name} werden unwiderruflich gelöscht.`}
         confirmLabel="Ja, zurücksetzen"
         cancelLabel="Abbrechen"
         danger

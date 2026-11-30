@@ -8,6 +8,7 @@ export function DeckSessionView({
   session,
   speak,
   soundEnabled,
+  onRateCard,
   onRecordMistake,
   onCompleteDeck,
   onExit,
@@ -15,9 +16,14 @@ export function DeckSessionView({
   const [queue, setQueue] = useState(() => session.cards);
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [ratingsCount, setRatingsCount] = useState(0);
+  const [goodRatingsCount, setGoodRatingsCount] = useState(0);
   const [completedStats, setCompletedStats] = useState(null);
 
   if (completedStats) {
+    const totalXp = completedStats.totalEarnedXp ?? completedStats.earnedXp ?? 0;
+    const eloDelta = completedStats.eloDelta || 0;
+
     return (
       <div className="lesson-shell">
         <div className="celebrate-screen animate-enter">
@@ -26,16 +32,31 @@ export function DeckSessionView({
           </div>
           <h2 className="celebrate-title">Deck abgeschlossen!</h2>
           <p className="celebrate-sub">{session.title}</p>
-          <div className="complete-stats" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <div className="complete-stats">
             <div className="complete-stat">
-              <div className="complete-stat__val">+{completedStats.earnedXp}</div>
+              <div className="complete-stat__val">+{totalXp}</div>
               <div className="complete-stat__lbl">XP</div>
+            </div>
+            <div className="complete-stat">
+              <div className="complete-stat__val">
+                {eloDelta > 0 ? `+${eloDelta}` : eloDelta}
+              </div>
+              <div className="complete-stat__lbl">Elo ({completedStats.newElo})</div>
             </div>
             <div className="complete-stat">
               <div className="complete-stat__val">+{completedStats.minutes}m</div>
               <div className="complete-stat__lbl">Heute</div>
             </div>
           </div>
+
+          {completedStats.questBonusXp > 0 && (
+            <div className="reward-chips">
+              <span className="reward-chip reward-chip--pos">
+                Tages-Quest +{completedStats.questBonusXp} XP
+              </span>
+            </div>
+          )}
+
           <div style={{ width: '100%', maxWidth: '300px', marginTop: '8px' }}>
             <button type="button" onClick={onExit} className="btn btn--success btn--full">
               Zurück zu den Decks
@@ -55,6 +76,12 @@ export function DeckSessionView({
 
   const handleRate = (rating) => {
     setIsFlipped(false);
+    if (onRateCard) onRateCard(card.id, rating);
+
+    const nextRatings = ratingsCount + 1;
+    const nextGood = goodRatingsCount + (rating === 'again' ? 0 : 1);
+    setRatingsCount(nextRatings);
+    setGoodRatingsCount(nextGood);
 
     setTimeout(() => {
       let nextQueue = queue;
@@ -70,7 +97,8 @@ export function DeckSessionView({
       if (index < nextQueue.length - 1) {
         setIndex((prev) => prev + 1);
       } else {
-        const stats = onCompleteDeck(session.cards.length);
+        const accuracy = Math.round((nextGood / nextRatings) * 100);
+        const stats = onCompleteDeck(session.cards.length, accuracy);
         playSoundEffect('complete', soundEnabled);
         setCompletedStats(stats);
       }
@@ -117,7 +145,6 @@ export function DeckSessionView({
             aria-label="Karte umdrehen"
           >
             <div className={`flip-card ${isFlipped ? 'is-flipped' : ''}`}>
-              {/* Vorderseite */}
               <div className="flip-face flashcard-surface">
                 <div className="flashcard-top-bar">
                   {card.tag ? <span className="lesson-pill">{card.tag}</span> : <span />}
@@ -139,7 +166,6 @@ export function DeckSessionView({
                 <span className="flashcard-flip-cue">Antippen zum Aufdecken</span>
               </div>
 
-              {/* Rückseite */}
               <div className="flip-face flip-face--back flashcard-surface flashcard-surface--back">
                 <div className="flashcard-top-bar">
                   <span className="flashcard-flip-cue">Bedeutung</span>

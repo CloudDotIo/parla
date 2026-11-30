@@ -128,5 +128,13 @@ export const italianConfig = {
     },
   ],
 
+  ranks: [
+    { id: 'bronze', name: 'Bronze', nativeName: 'Bronzo', minElo: 0, minLevel: 1 },
+    { id: 'silver', name: 'Silber', nativeName: 'Argento', minElo: 950, minLevel: 5 },
+    { id: 'gold', name: 'Gold', nativeName: 'Oro', minElo: 1150, minLevel: 10 },
+    { id: 'platinum', name: 'Platin', nativeName: 'Platino', minElo: 1380, minLevel: 15 },
+    { id: 'diamond', name: 'Diamant', nativeName: 'Diamante', minElo: 1620, minLevel: 20 },
+  ],
+
   defaultChoicePool: ['Buongiorno', 'Grazie mille', 'Scusi', 'Per favore', 'Prego', 'Arrivederci'],
 };

@@ -79,13 +79,31 @@ export function getAlternativeSolutions(userTokens, task) {
 }
 
 /**
+ * Entfernt temporäre Sitzungs-Felder vor dem Speichern einer Stolperstelle.
+ */
+export function sanitizeTaskForStorage(item) {
+  if (!item || typeof item !== 'object') return null;
+  const copy = { ...item };
+  delete copy._shuffledBlocks;
+  delete copy._shuffledOptions;
+  delete copy._mistakeType;
+
+  // Deck-Karten zu übbaren Flashcards normalisieren
+  if (!copy.type && copy.front && copy.back) {
+    copy.type = 'flashcard';
+  }
+  return copy;
+}
+
+/**
  * Extrahiert eine stabile ID und eine lesbare Beschriftung für die Fehlerstatistik.
  */
 export function getMistakeMeta(item) {
-  const id = item.id || item.front || item.targetText || item.prompt || 'item';
+  const id = item.id || item.front || item.targetText || item.audioText || item.prompt || 'item';
   const label =
     item.targetText ||
     item.front ||
+    (item.type === 'listening' ? item.audioText || item.context : null) ||
     (item.incoming?.target ? `${item.incoming.target}` : null) ||
     item.prompt ||
     item.answer ||

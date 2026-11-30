@@ -3,12 +3,42 @@
   "lessons": {
     "day_13": {
       "vocabulary": [
-        { "term": "mi sveglio", "translation": "ich wache auf", "grammar": "Verb (refl.)", "example": "Mi sveglio alle sette." },
-        { "term": "lavoro da casa", "translation": "ich arbeite von zu Hause", "grammar": "Phrase", "example": "Di solito lavoro da casa." },
-        { "term": "di solito", "translation": "normalerweise / meistens", "grammar": "Adverb", "example": "Di solito cucino la sera." },
-        { "term": "cucinare", "translation": "kochen", "grammar": "Verb (-are)", "example": "Mi piace cucinare per gli amici." },
-        { "term": "nel tempo libero", "translation": "in der Freizeit", "grammar": "Phrase", "example": "Nel tempo libero vado a correre." },
-        { "term": "riposarmi", "translation": "mich ausruhen", "grammar": "Verb (refl.)", "example": "Stasera voglio solo riposarmi." }
+        {
+          "term": "mi sveglio",
+          "translation": "ich wache auf",
+          "grammar": "Verb (refl.)",
+          "example": "Mi sveglio alle sette."
+        },
+        {
+          "term": "lavoro da casa",
+          "translation": "ich arbeite von zu Hause",
+          "grammar": "Phrase",
+          "example": "Di solito lavoro da casa."
+        },
+        {
+          "term": "di solito",
+          "translation": "normalerweise / meistens",
+          "grammar": "Adverb",
+          "example": "Di solito cucino la sera."
+        },
+        {
+          "term": "cucinare",
+          "translation": "kochen",
+          "grammar": "Verb (-are)",
+          "example": "Mi piace cucinare per gli amici."
+        },
+        {
+          "term": "nel tempo libero",
+          "translation": "in der Freizeit",
+          "grammar": "Phrase",
+          "example": "Nel tempo libero vado a correre."
+        },
+        {
+          "term": "riposarmi",
+          "translation": "mich ausruhen",
+          "grammar": "Verb (refl.)",
+          "example": "Stasera voglio solo riposarmi."
+        }
       ],
       "content": [
         {
@@ -18,10 +48,23 @@
           "title": "Präsens & Reflexivverben im Alltag",
           "intro": "Für fast alle regelmäßigen Verben gilt: „ich“ endet immer auf -o, „du“ immer auf -i! Bei Reflexivverben (sich wecken, sich fertigmachen) setzt du einfach „mi“ (mich) oder „ti“ (dich) davor.",
           "examples": [
-            { "target": "Mi sveglio alle sette e preparo il caffè.", "native": "Ich wache um sieben auf und mache Kaffee.", "note": "svegliarsi → mi sveglio" },
-            { "target": "Di solito lavoro da casa.", "native": "Normalerweise arbeite ich im Homeoffice." },
-            { "target": "Nel tempo libero vado a correre.", "native": "In der Freizeit gehe ich joggen." },
-            { "target": "La sera cucino qualcosa di semplice.", "native": "Abends koche ich etwas Einfaches." }
+            {
+              "target": "Mi sveglio alle sette e preparo il caffè.",
+              "native": "Ich wache um sieben auf und mache Kaffee.",
+              "note": "svegliarsi → mi sveglio"
+            },
+            {
+              "target": "Di solito lavoro da casa.",
+              "native": "Normalerweise arbeite ich im Homeoffice."
+            },
+            {
+              "target": "Nel tempo libero vado a correre.",
+              "native": "In der Freizeit gehe ich joggen."
+            },
+            {
+              "target": "La sera cucino qualcosa di semplice.",
+              "native": "Abends koche ich etwas Einfaches."
+            }
           ]
         },
         {
@@ -51,9 +94,18 @@
           },
           "prompt": "Antworte, dass du meistens von zu Hause arbeitest.",
           "options": [
-            { "text": "Di solito lavoro da casa, ma il martedì vado in ufficio.", "translation": "Meistens arbeite ich von zu Hause, aber dienstags gehe ich ins Büro." },
-            { "text": "Sì, lavoro al binario quattro.", "translation": "Ja, ich arbeite auf Gleis vier." },
-            { "text": "Vorrei un ufficio senza zucchero.", "translation": "Ich hätte gern ein Büro ohne Zucker." }
+            {
+              "text": "Di solito lavoro da casa, ma il martedì vado in ufficio.",
+              "translation": "Meistens arbeite ich von zu Hause, aber dienstags gehe ich ins Büro."
+            },
+            {
+              "text": "Sì, lavoro al binario quattro.",
+              "translation": "Ja, ich arbeite auf Gleis vier."
+            },
+            {
+              "text": "Vorrei un ufficio senza zucchero.",
+              "translation": "Ich hätte gern ein Büro ohne Zucker."
+            }
           ],
           "answer": "Di solito lavoro da casa, ma il martedì vado in ufficio."
         },
@@ -63,11 +115,37 @@
           "difficulty": 2,
           "prompt": "Normalerweise wache ich um sieben auf.",
           "targetText": "Di solito mi sveglio alle sette.",
-          "blocks": ["Di solito", "mi", "sveglio", "alle", "sette", "ti", "svegli"],
-          "solution": ["Di solito", "mi", "sveglio", "alle", "sette"],
+          "blocks": [
+            "Di solito",
+            "mi",
+            "sveglio",
+            "alle",
+            "sette",
+            "ti",
+            "svegli"
+          ],
+          "solution": [
+            "Di solito",
+            "mi",
+            "sveglio",
+            "alle",
+            "sette"
+          ],
           "solutions": [
-            ["Di solito", "mi", "sveglio", "alle", "sette"],
-            ["mi", "sveglio", "alle", "sette", "Di solito"]
+            [
+              "Di solito",
+              "mi",
+              "sveglio",
+              "alle",
+              "sette"
+            ],
+            [
+              "mi",
+              "sveglio",
+              "alle",
+              "sette",
+              "Di solito"
+            ]
           ]
         },
         {
@@ -76,19 +154,68 @@
           "difficulty": 3,
           "prompt": "In der Freizeit gehe ich gern joggen.",
           "targetText": "Nel tempo libero mi piace andare a correre.",
-          "blocks": ["Nel", "tempo", "libero", "mi", "piace", "andare", "a", "correre", "cucinare"],
-          "solution": ["Nel", "tempo", "libero", "mi", "piace", "andare", "a", "correre"]
+          "blocks": [
+            "Nel",
+            "tempo",
+            "libero",
+            "mi",
+            "piace",
+            "andare",
+            "a",
+            "correre",
+            "cucinare"
+          ],
+          "solution": [
+            "Nel",
+            "tempo",
+            "libero",
+            "mi",
+            "piace",
+            "andare",
+            "a",
+            "correre"
+          ]
         }
       ]
     },
     "day_14": {
       "vocabulary": [
-        { "term": "ieri", "translation": "gestern", "grammar": "Zeit", "example": "Ieri ho incontrato un amico." },
-        { "term": "sono andato / andata", "translation": "ich bin gegangen/gefahren", "grammar": "Passato", "example": "Ieri sono andato al mare." },
-        { "term": "ho mangiato", "translation": "ich habe gegessen", "grammar": "Passato", "example": "Abbiamo mangiato benissimo!" },
-        { "term": "ho visto", "translation": "ich habe gesehen", "grammar": "Passato", "example": "Ho visto un bel film." },
-        { "term": "ho dimenticato", "translation": "ich habe vergessen", "grammar": "Passato", "example": "Ho dimenticato le chiavi a casa!" },
-        { "term": "ho fatto", "translation": "ich habe gemacht", "grammar": "Passato", "example": "Cosa hai fatto ieri?" }
+        {
+          "term": "ieri",
+          "translation": "gestern",
+          "grammar": "Zeit",
+          "example": "Ieri ho incontrato un amico."
+        },
+        {
+          "term": "sono andato / andata",
+          "translation": "ich bin gegangen/gefahren",
+          "grammar": "Passato",
+          "example": "Ieri sono andato al mare."
+        },
+        {
+          "term": "ho mangiato",
+          "translation": "ich habe gegessen",
+          "grammar": "Passato",
+          "example": "Abbiamo mangiato benissimo!"
+        },
+        {
+          "term": "ho visto",
+          "translation": "ich habe gesehen",
+          "grammar": "Passato",
+          "example": "Ho visto un bel film."
+        },
+        {
+          "term": "ho dimenticato",
+          "translation": "ich habe vergessen",
+          "grammar": "Passato",
+          "example": "Ho dimenticato le chiavi a casa!"
+        },
+        {
+          "term": "ho fatto",
+          "translation": "ich habe gemacht",
+          "grammar": "Passato",
+          "example": "Cosa hai fatto ieri?"
+        }
       ],
       "content": [
         {
@@ -98,10 +225,24 @@
           "title": "Das Passato Prossimo",
           "intro": "Für alles, was gestern oder letzte Woche passiert ist, brauchst du fast immer nur „avere“ (ho, hai, ha, abbiamo…) + Endung -ato/-uto/-ito. Nur bei Verben der Bewegung (gehen, kommen, ankommen) nimmt man „essere“!",
           "examples": [
-            { "target": "Cosa hai fatto ieri?", "native": "Was hast du gestern gemacht?", "note": "fare → fatto" },
-            { "target": "Abbiamo mangiato in un bel locale.", "native": "Wir haben in einem schönen Lokal gegessen." },
-            { "target": "Sono andato al mare con gli amici.", "native": "Ich bin mit Freunden ans Meer gefahren.", "note": "Frauen sagen: sono andata" },
-            { "target": "Ho dimenticato il caricabatterie!", "native": "Ich habe das Ladegerät vergessen!" }
+            {
+              "target": "Cosa hai fatto ieri?",
+              "native": "Was hast du gestern gemacht?",
+              "note": "fare → fatto"
+            },
+            {
+              "target": "Abbiamo mangiato in un bel locale.",
+              "native": "Wir haben in einem schönen Lokal gegessen."
+            },
+            {
+              "target": "Sono andato al mare con gli amici.",
+              "native": "Ich bin mit Freunden ans Meer gefahren.",
+              "note": "Frauen sagen: sono andata"
+            },
+            {
+              "target": "Ho dimenticato il caricabatterie!",
+              "native": "Ich habe das Ladegerät vergessen!"
+            }
           ],
           "tip": "Mit „essere“ passt sich das Ende ans Geschlecht an: ein Mann sagt „sono andato“, eine Frau „sono andata“, mehrere Personen „siamo andati/e“."
         },
@@ -132,9 +273,18 @@
           },
           "prompt": "Erzähle kurz von einem schönen Wochenende.",
           "options": [
-            { "text": "Benissimo! Sono andato al mare e ho mangiato del pesce fresco.", "translation": "Super! Ich bin ans Meer gefahren und habe frischen Fisch gegessen." },
-            { "text": "Vorrei prenotare un fine settimana.", "translation": "Ich möchte ein Wochenende reservieren." },
-            { "text": "Il binario è in ritardo.", "translation": "Das Gleis hat Verspätung." }
+            {
+              "text": "Benissimo! Sono andato al mare e ho mangiato del pesce fresco.",
+              "translation": "Super! Ich bin ans Meer gefahren und habe frischen Fisch gegessen."
+            },
+            {
+              "text": "Vorrei prenotare un fine settimana.",
+              "translation": "Ich möchte ein Wochenende reservieren."
+            },
+            {
+              "text": "Il binario è in ritardo.",
+              "translation": "Das Gleis hat Verspätung."
+            }
           ],
           "answer": "Benissimo! Sono andato al mare e ho mangiato del pesce fresco."
         },
@@ -144,8 +294,41 @@
           "difficulty": 3,
           "prompt": "Ich habe die Schlüssel zu Hause vergessen!",
           "targetText": "Ho dimenticato le chiavi a casa!",
-          "blocks": ["Ho", "dimenticato", "le", "chiavi", "a", "casa!", "Sono", "la"],
-          "solution": ["Ho", "dimenticato", "le", "chiavi", "a", "casa!"]
+          "blocks": [
+            "Ho",
+            "dimenticato",
+            "le",
+            "chiavi",
+            "a",
+            "casa!",
+            "Sono",
+            "la"
+          ],
+          "solution": [
+            "Ho",
+            "dimenticato",
+            "le",
+            "chiavi",
+            "a",
+            "casa!"
+          ]
+        },
+        {
+          "id": "m3_d14_l1",
+          "type": "listening",
+          "difficulty": 3,
+          "context": "Sprachnachricht von Giulia",
+          "audioText": "Ieri siamo andati in centro, abbiamo visto un film bellissimo e poi abbiamo mangiato una pizza.",
+          "transcriptNative": "Gestern sind wir ins Zentrum gegangen, haben einen tollen Film gesehen und danach Pizza gegessen.",
+          "prompt": "Was hat Giulia gestern gemacht?",
+          "options": [
+            "Ins Zentrum gegangen, Film geschaut und Pizza gegessen",
+            "Ans Meer gefahren und Fisch gekocht",
+            "Von zu Hause gearbeitet und die Schlüssel vergessen",
+            "Einen Ausflug nach Mailand mit dem Zug gemacht"
+          ],
+          "answer": "Ins Zentrum gegangen, Film geschaut und Pizza gegessen",
+          "explanation": "Drei Passato-Prossimo-Formen auf einmal: siamo andati, abbiamo visto, abbiamo mangiato!"
         },
         {
           "id": "m3_d14_s2",
@@ -153,20 +336,66 @@
           "difficulty": 3,
           "prompt": "Gestern haben wir einen schönen Film gesehen.",
           "targetText": "Ieri abbiamo visto un bel film.",
-          "blocks": ["Ieri", "abbiamo", "visto", "un", "bel", "film", "siamo", "veduto"],
-          "solution": ["Ieri", "abbiamo", "visto", "un", "bel", "film"],
+          "blocks": [
+            "Ieri",
+            "abbiamo",
+            "visto",
+            "un",
+            "bel",
+            "film",
+            "siamo",
+            "veduto"
+          ],
+          "solution": [
+            "Ieri",
+            "abbiamo",
+            "visto",
+            "un",
+            "bel",
+            "film"
+          ],
           "tip": "„vedere“ hat das unregelmäßige Partizip „visto“ (gesehen)."
         }
       ]
     },
     "day_15": {
       "vocabulary": [
-        { "term": "Secondo me", "translation": "Meiner Meinung nach", "grammar": "Phrase", "example": "Secondo me è una buona idea." },
-        { "term": "Preferisco…", "translation": "Ich bevorzuge / Ich mag lieber…", "grammar": "Verb", "example": "Preferisco il treno all'aereo." },
-        { "term": "troppo caro", "translation": "zu teuer", "grammar": "Adjektiv", "example": "Questo hotel è troppo caro." },
-        { "term": "più comodo", "translation": "bequemer / praktischer", "grammar": "Komparativ", "example": "Il treno è più comodo." },
-        { "term": "Hai ragione", "translation": "Du hast recht", "grammar": "Phrase", "example": "Sì, hai ragione!" },
-        { "term": "Non sono d'accordo", "translation": "Ich bin anderer Meinung", "grammar": "Phrase", "example": "Scusa, ma non sono d'accordo." }
+        {
+          "term": "Secondo me",
+          "translation": "Meiner Meinung nach",
+          "grammar": "Phrase",
+          "example": "Secondo me è una buona idea."
+        },
+        {
+          "term": "Preferisco…",
+          "translation": "Ich bevorzuge / Ich mag lieber…",
+          "grammar": "Verb",
+          "example": "Preferisco il treno all'aereo."
+        },
+        {
+          "term": "troppo caro",
+          "translation": "zu teuer",
+          "grammar": "Adjektiv",
+          "example": "Questo hotel è troppo caro."
+        },
+        {
+          "term": "più comodo",
+          "translation": "bequemer / praktischer",
+          "grammar": "Komparativ",
+          "example": "Il treno è più comodo."
+        },
+        {
+          "term": "Hai ragione",
+          "translation": "Du hast recht",
+          "grammar": "Phrase",
+          "example": "Sì, hai ragione!"
+        },
+        {
+          "term": "Non sono d'accordo",
+          "translation": "Ich bin anderer Meinung",
+          "grammar": "Phrase",
+          "example": "Scusa, ma non sono d'accordo."
+        }
       ],
       "content": [
         {
@@ -176,10 +405,22 @@
           "title": "„Secondo me“ & Vergleiche mit „più / meno“",
           "intro": "Mit „Secondo me…“ (Meiner Meinung nach) teilst du deine Sicht ganz locker – ohne komplizierte Nebensätze! Und Vergleiche bildest du einfach mit „più … di“ (mehr … als) oder „meno … di“.",
           "examples": [
-            { "target": "Secondo me conviene prendere il treno.", "native": "Meiner Meinung nach lohnt es sich, den Zug zu nehmen." },
-            { "target": "Questo posto è più tranquillo di quello.", "native": "Dieser Ort ist ruhiger als jener." },
-            { "target": "Preferisco mangiare fuori stasera.", "native": "Ich gehe heute Abend lieber auswärts essen." },
-            { "target": "Hai ragione, è troppo caro.", "native": "Du hast recht, es ist zu teuer." }
+            {
+              "target": "Secondo me conviene prendere il treno.",
+              "native": "Meiner Meinung nach lohnt es sich, den Zug zu nehmen."
+            },
+            {
+              "target": "Questo posto è più tranquillo di quello.",
+              "native": "Dieser Ort ist ruhiger als jener."
+            },
+            {
+              "target": "Preferisco mangiare fuori stasera.",
+              "native": "Ich gehe heute Abend lieber auswärts essen."
+            },
+            {
+              "target": "Hai ragione, è troppo caro.",
+              "native": "Du hast recht, es ist zu teuer."
+            }
           ]
         },
         {
@@ -210,9 +451,18 @@
           },
           "prompt": "Schlage vor, die U-Bahn zu nehmen, weil sie praktischer ist.",
           "options": [
-            { "text": "Secondo me è più comodo andare in metro, non c'è parcheggio.", "translation": "Meiner Meinung nach ist die U-Bahn praktischer, es gibt keine Parkplätze." },
-            { "text": "Ho dimenticato il treno ieri.", "translation": "Ich habe gestern den Zug vergessen." },
-            { "text": "Basta così, due etti di metro.", "translation": "Das reicht, 200 Gramm U-Bahn." }
+            {
+              "text": "Secondo me è più comodo andare in metro, non c'è parcheggio.",
+              "translation": "Meiner Meinung nach ist die U-Bahn praktischer, es gibt keine Parkplätze."
+            },
+            {
+              "text": "Ho dimenticato il treno ieri.",
+              "translation": "Ich habe gestern den Zug vergessen."
+            },
+            {
+              "text": "Basta così, due etti di metro.",
+              "translation": "Das reicht, 200 Gramm U-Bahn."
+            }
           ],
           "answer": "Secondo me è più comodo andare in metro, non c'è parcheggio."
         },
@@ -222,8 +472,25 @@
           "difficulty": 2,
           "prompt": "Meiner Meinung nach ist dieses Restaurant zu teuer.",
           "targetText": "Secondo me questo ristorante è troppo caro.",
-          "blocks": ["Secondo", "me", "questo", "ristorante", "è", "troppo", "caro", "più"],
-          "solution": ["Secondo", "me", "questo", "ristorante", "è", "troppo", "caro"]
+          "blocks": [
+            "Secondo",
+            "me",
+            "questo",
+            "ristorante",
+            "è",
+            "troppo",
+            "caro",
+            "più"
+          ],
+          "solution": [
+            "Secondo",
+            "me",
+            "questo",
+            "ristorante",
+            "è",
+            "troppo",
+            "caro"
+          ]
         },
         {
           "id": "m3_d15_s2",
@@ -231,20 +498,64 @@
           "difficulty": 3,
           "prompt": "Du hast recht, ich bevorzuge diesen Tisch.",
           "targetText": "Hai ragione, preferisco questo tavolo.",
-          "blocks": ["Hai", "ragione,", "preferisco", "questo", "tavolo", "Sei", "meno"],
-          "solution": ["Hai", "ragione,", "preferisco", "questo", "tavolo"],
+          "blocks": [
+            "Hai",
+            "ragione,",
+            "preferisco",
+            "questo",
+            "tavolo",
+            "Sei",
+            "meno"
+          ],
+          "solution": [
+            "Hai",
+            "ragione,",
+            "preferisco",
+            "questo",
+            "tavolo"
+          ],
           "tip": "Auch bei „recht haben“ nutzt Italienisch „avere“: „Hai ragione!“"
         }
       ]
     },
     "day_16": {
       "vocabulary": [
-        { "term": "Non mi sento bene", "translation": "Ich fühle mich nicht wohl", "grammar": "Phrase", "example": "Stamattina non mi sento bene." },
-        { "term": "Ho mal di testa", "translation": "Ich habe Kopfschmerzen", "grammar": "Phrase", "example": "Ho un forte mal di testa." },
-        { "term": "la febbre", "translation": "das Fieber", "grammar": "f.", "example": "Credo di avere un po' di febbre." },
-        { "term": "Ho bisogno di…", "translation": "Ich brauche…", "grammar": "Phrase", "example": "Ho bisogno di qualcosa per la gola." },
-        { "term": "Ho perso…", "translation": "Ich habe … verloren", "grammar": "Passato", "example": "Ho perso il portafoglio!" },
-        { "term": "Può aiutarmi?", "translation": "Können Sie mir helfen?", "grammar": "Frage", "example": "Mi scusi, può aiutarmi?" }
+        {
+          "term": "Non mi sento bene",
+          "translation": "Ich fühle mich nicht wohl",
+          "grammar": "Phrase",
+          "example": "Stamattina non mi sento bene."
+        },
+        {
+          "term": "Ho mal di testa",
+          "translation": "Ich habe Kopfschmerzen",
+          "grammar": "Phrase",
+          "example": "Ho un forte mal di testa."
+        },
+        {
+          "term": "la febbre",
+          "translation": "das Fieber",
+          "grammar": "f.",
+          "example": "Credo di avere un po' di febbre."
+        },
+        {
+          "term": "Ho bisogno di…",
+          "translation": "Ich brauche…",
+          "grammar": "Phrase",
+          "example": "Ho bisogno di qualcosa per la gola."
+        },
+        {
+          "term": "Ho perso…",
+          "translation": "Ich habe … verloren",
+          "grammar": "Passato",
+          "example": "Ho perso il portafoglio!"
+        },
+        {
+          "term": "Può aiutarmi?",
+          "translation": "Können Sie mir helfen?",
+          "grammar": "Frage",
+          "example": "Mi scusi, può aiutarmi?"
+        }
       ],
       "content": [
         {
@@ -254,10 +565,23 @@
           "title": "Apotheke, Schmerzen & „Ho bisogno di…“",
           "intro": "Hoffentlich brauchst du diese Sätze selten – aber wenn doch, bist du froh, sie sofort parat zu haben! Schmerzen drückt man immer mit „Ho mal di + Körperteil“ aus.",
           "examples": [
-            { "target": "Ho mal di testa / mal di gola / mal di stomaco.", "native": "Ich habe Kopf- / Hals- / Bauchschmerzen." },
-            { "target": "Ho bisogno di qualcosa per la tosse.", "native": "Ich brauche etwas gegen Husten.", "note": "bisogno di = Bedarf an" },
-            { "target": "Ho perso il telefono / il portafoglio.", "native": "Ich habe mein Handy / meine Geldbörse verloren." },
-            { "target": "Mi scusi, può aiutarmi?", "native": "Entschuldigen Sie, können Sie mir helfen?" }
+            {
+              "target": "Ho mal di testa / mal di gola / mal di stomaco.",
+              "native": "Ich habe Kopf- / Hals- / Bauchschmerzen."
+            },
+            {
+              "target": "Ho bisogno di qualcosa per la tosse.",
+              "native": "Ich brauche etwas gegen Husten.",
+              "note": "bisogno di = Bedarf an"
+            },
+            {
+              "target": "Ho perso il telefono / il portafoglio.",
+              "native": "Ich habe mein Handy / meine Geldbörse verloren."
+            },
+            {
+              "target": "Mi scusi, può aiutarmi?",
+              "native": "Entschuldigen Sie, können Sie mir helfen?"
+            }
           ]
         },
         {
@@ -289,9 +613,18 @@
           },
           "prompt": "Du hast Kopfschmerzen und brauchst etwas dagegen.",
           "options": [
-            { "text": "Buongiorno, ho mal di testa. Ho bisogno di qualcosa per il dolore.", "translation": "Guten Tag, ich habe Kopfschmerzen. Ich brauche etwas gegen die Schmerzen." },
-            { "text": "Buongiorno, vorrei un tavolo vicino alla finestra.", "translation": "Guten Tag, ich hätte gern einen Tisch am Fenster." },
-            { "text": "Sì, sono molto d'accordo.", "translation": "Ja, ich bin sehr einverstanden." }
+            {
+              "text": "Buongiorno, ho mal di testa. Ho bisogno di qualcosa per il dolore.",
+              "translation": "Guten Tag, ich habe Kopfschmerzen. Ich brauche etwas gegen die Schmerzen."
+            },
+            {
+              "text": "Buongiorno, vorrei un tavolo vicino alla finestra.",
+              "translation": "Guten Tag, ich hätte gern einen Tisch am Fenster."
+            },
+            {
+              "text": "Sì, sono molto d'accordo.",
+              "translation": "Ja, ich bin sehr einverstanden."
+            }
           ],
           "answer": "Buongiorno, ho mal di testa. Ho bisogno di qualcosa per il dolore."
         },
@@ -301,8 +634,43 @@
           "difficulty": 3,
           "prompt": "Ich fühle mich nicht wohl, ich habe Fieber.",
           "targetText": "Non mi sento bene, ho la febbre.",
-          "blocks": ["Non", "mi", "sento", "bene,", "ho", "la", "febbre", "sono", "il"],
-          "solution": ["Non", "mi", "sento", "bene,", "ho", "la", "febbre"]
+          "blocks": [
+            "Non",
+            "mi",
+            "sento",
+            "bene,",
+            "ho",
+            "la",
+            "febbre",
+            "sono",
+            "il"
+          ],
+          "solution": [
+            "Non",
+            "mi",
+            "sento",
+            "bene,",
+            "ho",
+            "la",
+            "febbre"
+          ]
+        },
+        {
+          "id": "m3_d16_l1",
+          "type": "listening",
+          "difficulty": 3,
+          "context": "In der Apotheke",
+          "audioText": "Per il mal di gola le consiglio queste pastiglie: una ogni quattro ore.",
+          "transcriptNative": "Gegen die Halsschmerzen empfehle ich Ihnen diese Lutschtabletten: eine alle vier Stunden.",
+          "prompt": "Wogegen ist das Mittel und wie oft nimmst du es?",
+          "options": [
+            "Gegen Halsschmerzen – eine Tablette alle 4 Stunden",
+            "Gegen Kopfschmerzen – vier Tabletten am Morgen",
+            "Gegen Fieber – zweimal täglich nach dem Essen",
+            "Gegen Husten – nur vor dem Schlafengehen"
+          ],
+          "answer": "Gegen Halsschmerzen – eine Tablette alle 4 Stunden",
+          "explanation": "„mal di gola“ = Halsschmerzen, „ogni quattro ore“ = alle vier Stunden."
         },
         {
           "id": "m3_d16_s2",
@@ -310,19 +678,63 @@
           "difficulty": 3,
           "prompt": "Entschuldigen Sie, ich habe meine Geldbörse verloren.",
           "targetText": "Mi scusi, ho perso il portafoglio.",
-          "blocks": ["Mi scusi,", "ho", "perso", "il", "portafoglio", "sono", "la"],
-          "solution": ["Mi scusi,", "ho", "perso", "il", "portafoglio"]
+          "blocks": [
+            "Mi scusi,",
+            "ho",
+            "perso",
+            "il",
+            "portafoglio",
+            "sono",
+            "la"
+          ],
+          "solution": [
+            "Mi scusi,",
+            "ho",
+            "perso",
+            "il",
+            "portafoglio"
+          ]
         }
       ]
     },
     "day_17": {
       "vocabulary": [
-        { "term": "Ti va di…?", "translation": "Hast du Lust auf / zu…?", "grammar": "Phrase", "example": "Ti va di prendere un aperitivo?" },
-        { "term": "Ci vediamo…", "translation": "Wir sehen uns…", "grammar": "Verb (refl.)", "example": "Ci vediamo alle sette in piazza!" },
-        { "term": "Volentieri!", "translation": "Sehr gern!", "grammar": "Reaktion", "example": "Vieni a cena? — Volentieri!" },
-        { "term": "Mi dispiace", "translation": "Es tut mir leid", "grammar": "Phrase", "example": "Mi dispiace, oggi non riesco." },
-        { "term": "non riesco", "translation": "ich schaffe es nicht", "grammar": "Verb", "example": "Stasera non riesco a venire." },
-        { "term": "Facciamo domani?", "translation": "Machen wir es morgen?", "grammar": "Vorschlag", "example": "Se sei stanco, facciamo domani?" }
+        {
+          "term": "Ti va di…?",
+          "translation": "Hast du Lust auf / zu…?",
+          "grammar": "Phrase",
+          "example": "Ti va di prendere un aperitivo?"
+        },
+        {
+          "term": "Ci vediamo…",
+          "translation": "Wir sehen uns…",
+          "grammar": "Verb (refl.)",
+          "example": "Ci vediamo alle sette in piazza!"
+        },
+        {
+          "term": "Volentieri!",
+          "translation": "Sehr gern!",
+          "grammar": "Reaktion",
+          "example": "Vieni a cena? — Volentieri!"
+        },
+        {
+          "term": "Mi dispiace",
+          "translation": "Es tut mir leid",
+          "grammar": "Phrase",
+          "example": "Mi dispiace, oggi non riesco."
+        },
+        {
+          "term": "non riesco",
+          "translation": "ich schaffe es nicht",
+          "grammar": "Verb",
+          "example": "Stasera non riesco a venire."
+        },
+        {
+          "term": "Facciamo domani?",
+          "translation": "Machen wir es morgen?",
+          "grammar": "Vorschlag",
+          "example": "Se sei stanco, facciamo domani?"
+        }
       ],
       "content": [
         {
@@ -332,10 +744,22 @@
           "title": "Einladen mit „Ti va di…?“ & charmant verschieben",
           "intro": "Niemand in Italien fragt steif „Vuoi bere qualcosa con me?“. Die echte, super sympathische Frage lautet „Ti va di…?“ (Hast du Lust…?).",
           "examples": [
-            { "target": "Ti va di prendere un aperitivo stasera?", "native": "Hast du Lust, heute Abend einen Aperitivo zu trinken?" },
-            { "target": "Volentieri! A che ora ci vediamo?", "native": "Sehr gern! Wann treffen wir uns?" },
-            { "target": "Mi dispiace, oggi non riesco.", "native": "Tut mir leid, heute schaffe ich es nicht." },
-            { "target": "Facciamo giovedì?", "native": "Wollen wir Donnerstag machen?" }
+            {
+              "target": "Ti va di prendere un aperitivo stasera?",
+              "native": "Hast du Lust, heute Abend einen Aperitivo zu trinken?"
+            },
+            {
+              "target": "Volentieri! A che ora ci vediamo?",
+              "native": "Sehr gern! Wann treffen wir uns?"
+            },
+            {
+              "target": "Mi dispiace, oggi non riesco.",
+              "native": "Tut mir leid, heute schaffe ich es nicht."
+            },
+            {
+              "target": "Facciamo giovedì?",
+              "native": "Wollen wir Donnerstag machen?"
+            }
           ]
         },
         {
@@ -350,9 +774,18 @@
           },
           "prompt": "Du hast total Lust! Wie antwortest du?",
           "options": [
-            { "text": "Volentieri! Ci vediamo alle sei davanti al duomo?", "translation": "Sehr gern! Sehen wir uns um sechs vor dem Dom?" },
-            { "text": "Mi dispiace, ho mal di testa.", "translation": "Tut mir leid, ich habe Kopfschmerzen." },
-            { "text": "Posso avere lo scontrino?", "translation": "Kann ich den Kassenbon haben?" }
+            {
+              "text": "Volentieri! Ci vediamo alle sei davanti al duomo?",
+              "translation": "Sehr gern! Sehen wir uns um sechs vor dem Dom?"
+            },
+            {
+              "text": "Mi dispiace, ho mal di testa.",
+              "translation": "Tut mir leid, ich habe Kopfschmerzen."
+            },
+            {
+              "text": "Posso avere lo scontrino?",
+              "translation": "Kann ich den Kassenbon haben?"
+            }
           ],
           "answer": "Volentieri! Ci vediamo alle sei davanti al duomo?"
         },
@@ -368,9 +801,18 @@
           },
           "prompt": "Du schaffst es heute nicht, willst aber direkt morgen vorschlagen.",
           "options": [
-            { "text": "Mi dispiace tantissimo, oggi non riesco. Facciamo domani?", "translation": "Tut mir riesig leid, heute schaffe ich es nicht. Machen wir es morgen?" },
-            { "text": "Non mi piace la stazione.", "translation": "Ich mag den Bahnhof nicht." },
-            { "text": "Prego, buona giornata!", "translation": "Bitte sehr, schönen Tag noch!" }
+            {
+              "text": "Mi dispiace tantissimo, oggi non riesco. Facciamo domani?",
+              "translation": "Tut mir riesig leid, heute schaffe ich es nicht. Machen wir es morgen?"
+            },
+            {
+              "text": "Non mi piace la stazione.",
+              "translation": "Ich mag den Bahnhof nicht."
+            },
+            {
+              "text": "Prego, buona giornata!",
+              "translation": "Bitte sehr, schönen Tag noch!"
+            }
           ],
           "answer": "Mi dispiace tantissimo, oggi non riesco. Facciamo domani?"
         },
@@ -380,8 +822,24 @@
           "difficulty": 3,
           "prompt": "Hast du Lust, einen Kaffee zu trinken?",
           "targetText": "Ti va di prendere un caffè?",
-          "blocks": ["Ti", "va", "di", "prendere", "un", "caffè?", "Mi", "da"],
-          "solution": ["Ti", "va", "di", "prendere", "un", "caffè?"]
+          "blocks": [
+            "Ti",
+            "va",
+            "di",
+            "prendere",
+            "un",
+            "caffè?",
+            "Mi",
+            "da"
+          ],
+          "solution": [
+            "Ti",
+            "va",
+            "di",
+            "prendere",
+            "un",
+            "caffè?"
+          ]
         },
         {
           "id": "m3_d17_s2",
@@ -389,14 +847,35 @@
           "difficulty": 3,
           "prompt": "Wir sehen uns um sieben auf dem Platz.",
           "targetText": "Ci vediamo alle sette in piazza.",
-          "blocks": ["Ci", "vediamo", "alle", "sette", "in", "piazza", "Mi", "a"],
-          "solution": ["Ci", "vediamo", "alle", "sette", "in", "piazza"]
+          "blocks": [
+            "Ci",
+            "vediamo",
+            "alle",
+            "sette",
+            "in",
+            "piazza",
+            "Mi",
+            "a"
+          ],
+          "solution": [
+            "Ci",
+            "vediamo",
+            "alle",
+            "sette",
+            "in",
+            "piazza"
+          ]
         }
       ]
     },
     "day_18": {
       "vocabulary": [
-        { "term": "Che bello!", "translation": "Wie schön!", "grammar": "Reaktion", "example": "Che bello rivederti!" }
+        {
+          "term": "Che bello!",
+          "translation": "Wie schön!",
+          "grammar": "Reaktion",
+          "example": "Che bello rivederti!"
+        }
       ],
       "content": [
         {
@@ -420,8 +899,33 @@
           "contextHint": "Szene 1 · Treffen ausmachen",
           "prompt": "Hast du heute Abend Lust auf einen Aperitivo? Wir sehen uns um sieben.",
           "targetText": "Ti va di fare un aperitivo stasera? Ci vediamo alle sette.",
-          "blocks": ["Ti", "va", "di", "fare", "un", "aperitivo", "stasera?", "Ci", "vediamo", "alle", "sette", "domani"],
-          "solution": ["Ti", "va", "di", "fare", "un", "aperitivo", "stasera?", "Ci", "vediamo", "alle", "sette"]
+          "blocks": [
+            "Ti",
+            "va",
+            "di",
+            "fare",
+            "un",
+            "aperitivo",
+            "stasera?",
+            "Ci",
+            "vediamo",
+            "alle",
+            "sette",
+            "domani"
+          ],
+          "solution": [
+            "Ti",
+            "va",
+            "di",
+            "fare",
+            "un",
+            "aperitivo",
+            "stasera?",
+            "Ci",
+            "vediamo",
+            "alle",
+            "sette"
+          ]
         },
         {
           "id": "m3_d18_d1",
@@ -436,9 +940,18 @@
           },
           "prompt": "Erzähle natürlich in der Vergangenheit.",
           "options": [
-            { "text": "Ieri sono andato in centro e ho visto una mostra bellissima!", "translation": "Gestern bin ich ins Zentrum gegangen und habe eine wunderschöne Ausstellung gesehen!" },
-            { "text": "Domani vado al binario tre.", "translation": "Morgen gehe ich zu Gleis drei." },
-            { "text": "Ho bisogno di una busta.", "translation": "Ich brauche eine Tüte." }
+            {
+              "text": "Ieri sono andato in centro e ho visto una mostra bellissima!",
+              "translation": "Gestern bin ich ins Zentrum gegangen und habe eine wunderschöne Ausstellung gesehen!"
+            },
+            {
+              "text": "Domani vado al binario tre.",
+              "translation": "Morgen gehe ich zu Gleis drei."
+            },
+            {
+              "text": "Ho bisogno di una busta.",
+              "translation": "Ich brauche eine Tüte."
+            }
           ],
           "answer": "Ieri sono andato in centro e ho visto una mostra bellissima!"
         },
@@ -450,8 +963,31 @@
           "contextHint": "Szene 3 · Lokal auswählen",
           "prompt": "Meiner Meinung nach ist dieses Lokal ruhiger und weniger teuer.",
           "targetText": "Secondo me questo locale è più tranquillo e meno caro.",
-          "blocks": ["Secondo", "me", "questo", "locale", "è", "più", "tranquillo", "e", "meno", "caro", "troppo"],
-          "solution": ["Secondo", "me", "questo", "locale", "è", "più", "tranquillo", "e", "meno", "caro"]
+          "blocks": [
+            "Secondo",
+            "me",
+            "questo",
+            "locale",
+            "è",
+            "più",
+            "tranquillo",
+            "e",
+            "meno",
+            "caro",
+            "troppo"
+          ],
+          "solution": [
+            "Secondo",
+            "me",
+            "questo",
+            "locale",
+            "è",
+            "più",
+            "tranquillo",
+            "e",
+            "meno",
+            "caro"
+          ]
         },
         {
           "id": "m3_d18_d2",
@@ -466,9 +1002,18 @@
           },
           "prompt": "Sag ihr, dass du dein Portemonnaie im Hotel vergessen hast.",
           "options": [
-            { "text": "Che stupido, ho dimenticato il portafoglio in albergo!", "translation": "Wie blöd, ich habe mein Portemonnaie im Hotel vergessen!" },
-            { "text": "Di solito mi sveglio alle sette.", "translation": "Normalerweise wache ich um sieben auf." },
-            { "text": "A che ora chiude la febbre?", "translation": "Wann schließt das Fieber?" }
+            {
+              "text": "Che stupido, ho dimenticato il portafoglio in albergo!",
+              "translation": "Wie blöd, ich habe mein Portemonnaie im Hotel vergessen!"
+            },
+            {
+              "text": "Di solito mi sveglio alle sette.",
+              "translation": "Normalerweise wache ich um sieben auf."
+            },
+            {
+              "text": "A che ora chiude la febbre?",
+              "translation": "Wann schließt das Fieber?"
+            }
           ],
           "answer": "Che stupido, ho dimenticato il portafoglio in albergo!"
         }

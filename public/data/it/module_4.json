@@ -3,12 +3,42 @@
   "lessons": {
     "day_19": {
       "vocabulary": [
-        { "term": "Sto arrivando", "translation": "Ich bin gerade auf dem Weg", "grammar": "Gerundium", "example": "Aspettami, sto arrivando!" },
-        { "term": "Sto pensando di…", "translation": "Ich überlege gerade…", "grammar": "Gerundium", "example": "Sto pensando di cambiare lavoro." },
-        { "term": "il mese prossimo", "translation": "nächsten Monat", "grammar": "Zeit", "example": "Il mese prossimo vado in Sicilia." },
-        { "term": "Spero di…", "translation": "Ich hoffe zu…", "grammar": "Verb", "example": "Spero di trovare un po' di tempo." },
-        { "term": "Appena arrivo", "translation": "Sobald ich ankomme", "grammar": "Konjunktion", "example": "Appena arrivo ti scrivo." },
-        { "term": "Vedremo!", "translation": "Wir werden sehen!", "grammar": "Futur", "example": "Piove domani? Vedremo!" }
+        {
+          "term": "Sto arrivando",
+          "translation": "Ich bin gerade auf dem Weg",
+          "grammar": "Gerundium",
+          "example": "Aspettami, sto arrivando!"
+        },
+        {
+          "term": "Sto pensando di…",
+          "translation": "Ich überlege gerade…",
+          "grammar": "Gerundium",
+          "example": "Sto pensando di cambiare lavoro."
+        },
+        {
+          "term": "il mese prossimo",
+          "translation": "nächsten Monat",
+          "grammar": "Zeit",
+          "example": "Il mese prossimo vado in Sicilia."
+        },
+        {
+          "term": "Spero di…",
+          "translation": "Ich hoffe zu…",
+          "grammar": "Verb",
+          "example": "Spero di trovare un po' di tempo."
+        },
+        {
+          "term": "Appena arrivo",
+          "translation": "Sobald ich ankomme",
+          "grammar": "Konjunktion",
+          "example": "Appena arrivo ti scrivo."
+        },
+        {
+          "term": "Vedremo!",
+          "translation": "Wir werden sehen!",
+          "grammar": "Futur",
+          "example": "Piove domani? Vedremo!"
+        }
       ],
       "content": [
         {
@@ -18,10 +48,23 @@
           "title": "„Stare + -ando/-endo“ & Pläne schmieden",
           "intro": "Genau wie im Englischen (-ing) zeigt „stare + Gerundium“, was du GERADE in diesem Moment machst. Und für Pläne in der nahen Zukunft reicht im gesprochenen Italienisch fast immer das normale Präsens!",
           "examples": [
-            { "target": "Sto arrivando!", "native": "Ich komme gerade / bin gleich da!", "note": "arrivare → arrivando" },
-            { "target": "Sto preparando la cena.", "native": "Ich mache gerade Abendessen." },
-            { "target": "Il mese prossimo vado in Sicilia.", "native": "Nächsten Monat fahre ich nach Sizilien." },
-            { "target": "Appena arrivo ti scrivo un messaggio.", "native": "Sobald ich ankomme, schreibe ich dir." }
+            {
+              "target": "Sto arrivando!",
+              "native": "Ich komme gerade / bin gleich da!",
+              "note": "arrivare → arrivando"
+            },
+            {
+              "target": "Sto preparando la cena.",
+              "native": "Ich mache gerade Abendessen."
+            },
+            {
+              "target": "Il mese prossimo vado in Sicilia.",
+              "native": "Nächsten Monat fahre ich nach Sizilien."
+            },
+            {
+              "target": "Appena arrivo ti scrivo un messaggio.",
+              "native": "Sobald ich ankomme, schreibe ich dir."
+            }
           ]
         },
         {
@@ -30,7 +73,12 @@
           "difficulty": 2,
           "promptLabel": "Gerade im Moment",
           "prompt": "Dein Freund ruft an und fragt „Dove sei?“. Du läufst schon in die Straße ein. Was sagst du?",
-          "options": ["Sto arrivando!", "Sono arrivato ieri!", "Arrivo il mese prossimo!", "Vorrei arrivare!"],
+          "options": [
+            "Sto arrivando!",
+            "Sono arrivato ieri!",
+            "Arrivo il mese prossimo!",
+            "Vorrei arrivare!"
+          ],
           "answer": "Sto arrivando!",
           "explanation": "„Sto arrivando!“ ist DER Klassiker für „Bin schon fast da / komme gerade!“."
         },
@@ -40,8 +88,24 @@
           "difficulty": 3,
           "prompt": "Nächsten Monat fahre ich nach Sizilien.",
           "targetText": "Il mese prossimo vado in Sicilia.",
-          "blocks": ["Il", "mese", "prossimo", "vado", "in", "Sicilia", "a", "sono"],
-          "solution": ["Il", "mese", "prossimo", "vado", "in", "Sicilia"]
+          "blocks": [
+            "Il",
+            "mese",
+            "prossimo",
+            "vado",
+            "in",
+            "Sicilia",
+            "a",
+            "sono"
+          ],
+          "solution": [
+            "Il",
+            "mese",
+            "prossimo",
+            "vado",
+            "in",
+            "Sicilia"
+          ]
         },
         {
           "id": "m4_d19_s2",
@@ -49,20 +113,62 @@
           "difficulty": 3,
           "prompt": "Sobald ich ankomme, schreibe ich dir.",
           "targetText": "Appena arrivo ti scrivo.",
-          "blocks": ["Appena", "arrivo", "ti", "scrivo", "mi", "quando"],
-          "solution": ["Appena", "arrivo", "ti", "scrivo"],
+          "blocks": [
+            "Appena",
+            "arrivo",
+            "ti",
+            "scrivo",
+            "mi",
+            "quando"
+          ],
+          "solution": [
+            "Appena",
+            "arrivo",
+            "ti",
+            "scrivo"
+          ],
           "tip": "„ti scrivo“ = ich schreibe dir. Das Pronomen steht direkt vor dem Verb!"
         }
       ]
     },
     "day_20": {
       "vocabulary": [
-        { "term": "Posso provarlo?", "translation": "Kann ich es anprobieren?", "grammar": "Pronomen", "example": "Mi piace questo maglione, posso provarlo?" },
-        { "term": "una taglia più grande", "translation": "eine Nummer größer", "grammar": "Shopping", "example": "Avete una taglia più grande?" },
-        { "term": "Mi sta bene?", "translation": "Steht es mir?", "grammar": "Phrase", "example": "Che dici, mi sta bene questo colore?" },
-        { "term": "lo / la / li / le", "translation": "ihn / sie / sie (Pl.)", "grammar": "Pronomen", "example": "Lo prendo! (Ich nehme es!)" },
-        { "term": "cambiarlo", "translation": "es umtauschen", "grammar": "Verb", "example": "Se non va bene, posso cambiarlo?" },
-        { "term": "Do solo un'occhiata", "translation": "Ich schaue mich nur um", "grammar": "Phrase", "example": "Grazie, do solo un'occhiata." }
+        {
+          "term": "Posso provarlo?",
+          "translation": "Kann ich es anprobieren?",
+          "grammar": "Pronomen",
+          "example": "Mi piace questo maglione, posso provarlo?"
+        },
+        {
+          "term": "una taglia più grande",
+          "translation": "eine Nummer größer",
+          "grammar": "Shopping",
+          "example": "Avete una taglia più grande?"
+        },
+        {
+          "term": "Mi sta bene?",
+          "translation": "Steht es mir?",
+          "grammar": "Phrase",
+          "example": "Che dici, mi sta bene questo colore?"
+        },
+        {
+          "term": "lo / la / li / le",
+          "translation": "ihn / sie / sie (Pl.)",
+          "grammar": "Pronomen",
+          "example": "Lo prendo! (Ich nehme es!)"
+        },
+        {
+          "term": "cambiarlo",
+          "translation": "es umtauschen",
+          "grammar": "Verb",
+          "example": "Se non va bene, posso cambiarlo?"
+        },
+        {
+          "term": "Do solo un'occhiata",
+          "translation": "Ich schaue mich nur um",
+          "grammar": "Phrase",
+          "example": "Grazie, do solo un'occhiata."
+        }
       ],
       "content": [
         {
@@ -72,10 +178,25 @@
           "title": "Direkte Pronomen: lo, la, li, le",
           "intro": "Statt jedes Nomen ständig zu wiederholen, ersetzt du es mit lo (ihn/es), la (sie), li (sie, m. Pl.) oder le (sie, w. Pl.). Vor einem konjugierten Verb stehen sie davor – an einem Infinitiv hängen sie hinten dran!",
           "examples": [
-            { "target": "Questo maglione è bello — lo prendo!", "native": "Dieser Pullover ist schön — ich nehme ihn!", "note": "lo vor prendo" },
-            { "target": "Posso provarlo?", "native": "Kann ich ihn anprobieren?", "note": "provare + lo = provarlo" },
-            { "target": "Questa giacca mi piace, posso provarla?", "native": "Diese Jacke gefällt mir, kann ich sie anprobieren?", "note": "provare + la = provarla" },
-            { "target": "Avete una taglia più piccola?", "native": "Haben Sie eine kleinere Größe?" }
+            {
+              "target": "Questo maglione è bello — lo prendo!",
+              "native": "Dieser Pullover ist schön — ich nehme ihn!",
+              "note": "lo vor prendo"
+            },
+            {
+              "target": "Posso provarlo?",
+              "native": "Kann ich ihn anprobieren?",
+              "note": "provare + lo = provarlo"
+            },
+            {
+              "target": "Questa giacca mi piace, posso provarla?",
+              "native": "Diese Jacke gefällt mir, kann ich sie anprobieren?",
+              "note": "provare + la = provarla"
+            },
+            {
+              "target": "Avete una taglia più piccola?",
+              "native": "Haben Sie eine kleinere Größe?"
+            }
           ]
         },
         {
@@ -84,7 +205,12 @@
           "difficulty": 2,
           "promptLabel": "Pronomen richtig einsetzen",
           "prompt": "Du probierst eine Jacke (la giacca, weiblich) an und willst sie kaufen. Was sagst du?",
-          "options": ["Perfetta, la prendo!", "Perfetta, lo prendo!", "Perfetta, li prendo!", "Perfetta, mi prendo!"],
+          "options": [
+            "Perfetta, la prendo!",
+            "Perfetta, lo prendo!",
+            "Perfetta, li prendo!",
+            "Perfetta, mi prendo!"
+          ],
           "answer": "Perfetta, la prendo!",
           "explanation": "„la giacca“ ist weiblich Einzahl → das Pronomen ist „la“."
         },
@@ -100,9 +226,18 @@
           },
           "prompt": "Es ist ein bisschen eng – frage nach einer Nummer größer.",
           "options": [
-            { "text": "È un po' stretta, avete una taglia più grande?", "translation": "Es ist etwas eng, haben Sie eine Nummer größer?" },
-            { "text": "Sì, la colazione è inclusa.", "translation": "Ja, das Frühstück ist inbegriffen." },
-            { "text": "Scusi, ho perso il biglietto.", "translation": "Entschuldigung, ich habe das Ticket verloren." }
+            {
+              "text": "È un po' stretta, avete una taglia più grande?",
+              "translation": "Es ist etwas eng, haben Sie eine Nummer größer?"
+            },
+            {
+              "text": "Sì, la colazione è inclusa.",
+              "translation": "Ja, das Frühstück ist inbegriffen."
+            },
+            {
+              "text": "Scusi, ho perso il biglietto.",
+              "translation": "Entschuldigung, ich habe das Ticket verloren."
+            }
           ],
           "answer": "È un po' stretta, avete una taglia più grande?"
         },
@@ -112,11 +247,31 @@
           "difficulty": 3,
           "prompt": "Entschuldigung, kann ich es anprobieren?",
           "targetText": "Scusi, posso provarlo?",
-          "blocks": ["Scusi,", "posso", "provarlo?", "provare?", "lo", "cambiarlo?"],
-          "solution": ["Scusi,", "posso", "provarlo?"],
+          "blocks": [
+            "Scusi,",
+            "posso",
+            "provarlo?",
+            "provare?",
+            "lo",
+            "cambiarlo?"
+          ],
+          "solution": [
+            "Scusi,",
+            "posso",
+            "provarlo?"
+          ],
           "solutions": [
-            ["Scusi,", "posso", "provarlo?"],
-            ["Scusi,", "lo", "posso", "provare?"]
+            [
+              "Scusi,",
+              "posso",
+              "provarlo?"
+            ],
+            [
+              "Scusi,",
+              "lo",
+              "posso",
+              "provare?"
+            ]
           ],
           "tip": "Beides ist perfekt Italienisch: „posso provarlo?“ und „lo posso provare?“!"
         },
@@ -126,19 +281,61 @@
           "difficulty": 3,
           "prompt": "Danke, ich schaue mich nur um.",
           "targetText": "Grazie, do solo un'occhiata.",
-          "blocks": ["Grazie,", "do", "solo", "un'occhiata", "faccio", "una"],
-          "solution": ["Grazie,", "do", "solo", "un'occhiata"]
+          "blocks": [
+            "Grazie,",
+            "do",
+            "solo",
+            "un'occhiata",
+            "faccio",
+            "una"
+          ],
+          "solution": [
+            "Grazie,",
+            "do",
+            "solo",
+            "un'occhiata"
+          ]
         }
       ]
     },
     "day_21": {
       "vocabulary": [
-        { "term": "Pronto?", "translation": "Hallo? (am Telefon)", "grammar": "Telefon", "example": "Pronto, chi parla?" },
-        { "term": "ti mando", "translation": "ich schicke dir", "grammar": "Verb", "example": "Ti mando la posizione su WhatsApp." },
-        { "term": "ti richiamo dopo", "translation": "ich rufe dich später zurück", "grammar": "Phrase", "example": "Sono in riunione, ti richiamo dopo." },
-        { "term": "Scusa il ritardo", "translation": "Entschuldige die Verspätung", "grammar": "Phrase", "example": "Scusa il ritardo, c'era traffico!" },
-        { "term": "la posizione", "translation": "der Standort", "grammar": "f.", "example": "Mi mandi la posizione?" },
-        { "term": "in riunione", "translation": "in einem Meeting", "grammar": "Arbeit", "example": "Adesso non posso, sono in riunione." }
+        {
+          "term": "Pronto?",
+          "translation": "Hallo? (am Telefon)",
+          "grammar": "Telefon",
+          "example": "Pronto, chi parla?"
+        },
+        {
+          "term": "ti mando",
+          "translation": "ich schicke dir",
+          "grammar": "Verb",
+          "example": "Ti mando la posizione su WhatsApp."
+        },
+        {
+          "term": "ti richiamo dopo",
+          "translation": "ich rufe dich später zurück",
+          "grammar": "Phrase",
+          "example": "Sono in riunione, ti richiamo dopo."
+        },
+        {
+          "term": "Scusa il ritardo",
+          "translation": "Entschuldige die Verspätung",
+          "grammar": "Phrase",
+          "example": "Scusa il ritardo, c'era traffico!"
+        },
+        {
+          "term": "la posizione",
+          "translation": "der Standort",
+          "grammar": "f.",
+          "example": "Mi mandi la posizione?"
+        },
+        {
+          "term": "in riunione",
+          "translation": "in einem Meeting",
+          "grammar": "Arbeit",
+          "example": "Adesso non posso, sono in riunione."
+        }
       ],
       "content": [
         {
@@ -148,10 +345,22 @@
           "title": "Indirekte Pronomen im Alltag: mi, ti, le, gli",
           "intro": "Sobald du telefonierst oder textest, brauchst du „mir / dir / Ihnen“: mi = mir, ti = dir, gli = ihm, le = ihr / Ihnen. Sie stehen direkt vor dem Verb!",
           "examples": [
-            { "target": "Pronto, chi parla?", "native": "Hallo, wer spricht?" },
-            { "target": "Ti mando la posizione su WhatsApp.", "native": "Ich schicke dir den Standort per WhatsApp." },
-            { "target": "Mi chiami quando sei pronto?", "native": "Rufst du mich an, wenn du fertig bist?" },
-            { "target": "Sono in riunione, ti richiamo tra dieci minuti.", "native": "Ich bin im Meeting, ich rufe dich in 10 Minuten zurück." }
+            {
+              "target": "Pronto, chi parla?",
+              "native": "Hallo, wer spricht?"
+            },
+            {
+              "target": "Ti mando la posizione su WhatsApp.",
+              "native": "Ich schicke dir den Standort per WhatsApp."
+            },
+            {
+              "target": "Mi chiami quando sei pronto?",
+              "native": "Rufst du mich an, wenn du fertig bist?"
+            },
+            {
+              "target": "Sono in riunione, ti richiamo tra dieci minuti.",
+              "native": "Ich bin im Meeting, ich rufe dich in 10 Minuten zurück."
+            }
           ]
         },
         {
@@ -166,9 +375,18 @@
           },
           "prompt": "Du sitzt gerade im Meeting und rufst gleich zurück.",
           "options": [
-            { "text": "Scusa, sono in riunione adesso! Ti richiamo tra venti minuti.", "translation": "Sorry, ich bin gerade im Meeting! Ich rufe dich in zwanzig Minuten zurück." },
-            { "text": "Sì, la taglia M mi sta bene.", "translation": "Ja, Größe M steht mir gut." },
-            { "text": "Vorrei pagare in contanti.", "translation": "Ich möchte in bar zahlen." }
+            {
+              "text": "Scusa, sono in riunione adesso! Ti richiamo tra venti minuti.",
+              "translation": "Sorry, ich bin gerade im Meeting! Ich rufe dich in zwanzig Minuten zurück."
+            },
+            {
+              "text": "Sì, la taglia M mi sta bene.",
+              "translation": "Ja, Größe M steht mir gut."
+            },
+            {
+              "text": "Vorrei pagare in contanti.",
+              "translation": "Ich möchte in bar zahlen."
+            }
           ],
           "answer": "Scusa, sono in riunione adesso! Ti richiamo tra venti minuti."
         },
@@ -178,8 +396,41 @@
           "difficulty": 3,
           "prompt": "Ich schicke dir den Standort auf WhatsApp.",
           "targetText": "Ti mando la posizione su WhatsApp.",
-          "blocks": ["Ti", "mando", "la", "posizione", "su", "WhatsApp", "Mi", "il"],
-          "solution": ["Ti", "mando", "la", "posizione", "su", "WhatsApp"]
+          "blocks": [
+            "Ti",
+            "mando",
+            "la",
+            "posizione",
+            "su",
+            "WhatsApp",
+            "Mi",
+            "il"
+          ],
+          "solution": [
+            "Ti",
+            "mando",
+            "la",
+            "posizione",
+            "su",
+            "WhatsApp"
+          ]
+        },
+        {
+          "id": "m4_d21_l1",
+          "type": "listening",
+          "difficulty": 3,
+          "context": "Sprachnachricht von Marco",
+          "audioText": "Scusa il ritardo! C'era tantissimo traffico, ma sto arrivando adesso. Ti mando la posizione.",
+          "transcriptNative": "Entschuldige die Verspätung! Es war riesiger Verkehr, aber ich bin gleich da. Ich schicke dir den Standort.",
+          "prompt": "Was sagt Marco?",
+          "options": [
+            "Er steckt im Verkehr, ist aber gleich da und schickt seinen Standort.",
+            "Er ist im Meeting und ruft erst morgen zurück.",
+            "Er wartet schon seit zehn Minuten vor dem Bahnhof.",
+            "Er muss das Treffen wegen Regen absagen."
+          ],
+          "answer": "Er steckt im Verkehr, ist aber gleich da und schickt seinen Standort.",
+          "explanation": "„c'era tantissimo traffico“ + „sto arrivando“ + „ti mando la posizione“."
         },
         {
           "id": "m4_d21_s2",
@@ -187,20 +438,66 @@
           "difficulty": 3,
           "prompt": "Entschuldige die Verspätung, es war viel Verkehr!",
           "targetText": "Scusa il ritardo, c'era molto traffico!",
-          "blocks": ["Scusa", "il", "ritardo,", "c'era", "molto", "traffico!", "c'è", "un"],
-          "solution": ["Scusa", "il", "ritardo,", "c'era", "molto", "traffico!"],
+          "blocks": [
+            "Scusa",
+            "il",
+            "ritardo,",
+            "c'era",
+            "molto",
+            "traffico!",
+            "c'è",
+            "un"
+          ],
+          "solution": [
+            "Scusa",
+            "il",
+            "ritardo,",
+            "c'era",
+            "molto",
+            "traffico!"
+          ],
           "tip": "„c'era“ ist die Vergangenheitsform von „c'è“ (es gab / es war)."
         }
       ]
     },
     "day_22": {
       "vocabulary": [
-        { "term": "perché", "translation": "weil / warum", "grammar": "Verbinder", "example": "Resto a casa perché piove." },
-        { "term": "quindi", "translation": "deshalb / folglich", "grammar": "Verbinder", "example": "È tardi, quindi prendo un taxi." },
-        { "term": "invece", "translation": "hingegen / stattdessen", "grammar": "Verbinder", "example": "Io preferisco il mare, lui invece la montagna." },
-        { "term": "purtroppo", "translation": "leider", "grammar": "Adverb", "example": "Purtroppo il museo è chiuso." },
-        { "term": "anche se", "translation": "obwohl / auch wenn", "grammar": "Verbinder", "example": "Esco anche se fa freddo." },
-        { "term": "mentre", "translation": "während", "grammar": "Verbinder", "example": "Ascolto musica mentre cucino." }
+        {
+          "term": "perché",
+          "translation": "weil / warum",
+          "grammar": "Verbinder",
+          "example": "Resto a casa perché piove."
+        },
+        {
+          "term": "quindi",
+          "translation": "deshalb / folglich",
+          "grammar": "Verbinder",
+          "example": "È tardi, quindi prendo un taxi."
+        },
+        {
+          "term": "invece",
+          "translation": "hingegen / stattdessen",
+          "grammar": "Verbinder",
+          "example": "Io preferisco il mare, lui invece la montagna."
+        },
+        {
+          "term": "purtroppo",
+          "translation": "leider",
+          "grammar": "Adverb",
+          "example": "Purtroppo il museo è chiuso."
+        },
+        {
+          "term": "anche se",
+          "translation": "obwohl / auch wenn",
+          "grammar": "Verbinder",
+          "example": "Esco anche se fa freddo."
+        },
+        {
+          "term": "mentre",
+          "translation": "während",
+          "grammar": "Verbinder",
+          "example": "Ascolto musica mentre cucino."
+        }
       ],
       "content": [
         {
@@ -210,10 +507,26 @@
           "title": "6 Satzverbinder, die sofort nach B1 klingen",
           "intro": "Der größte Sprung vom Anfänger zum flüssigen Sprechen sind nicht 1.000 seltene Nomen, sondern kleine Verbinder zwischen deinen Gedanken!",
           "examples": [
-            { "target": "Resto a casa perché sono stanco.", "native": "Ich bleibe zu Hause, weil ich müde bin.", "note": "Grund" },
-            { "target": "Piove forte, quindi prendiamo l'autobus.", "native": "Es regnet stark, deshalb nehmen wir den Bus.", "note": "Folge" },
-            { "target": "Purtroppo oggi è chiuso, invece domani è aperto.", "native": "Leider ist heute zu, morgen hingegen ist offen.", "note": "Kontrast" },
-            { "target": "Ascolto un podcast mentre cammino.", "native": "Ich höre einen Podcast, während ich laufe.", "note": "gleichzeitig" }
+            {
+              "target": "Resto a casa perché sono stanco.",
+              "native": "Ich bleibe zu Hause, weil ich müde bin.",
+              "note": "Grund"
+            },
+            {
+              "target": "Piove forte, quindi prendiamo l'autobus.",
+              "native": "Es regnet stark, deshalb nehmen wir den Bus.",
+              "note": "Folge"
+            },
+            {
+              "target": "Purtroppo oggi è chiuso, invece domani è aperto.",
+              "native": "Leider ist heute zu, morgen hingegen ist offen.",
+              "note": "Kontrast"
+            },
+            {
+              "target": "Ascolto un podcast mentre cammino.",
+              "native": "Ich höre einen Podcast, während ich laufe.",
+              "note": "gleichzeitig"
+            }
           ]
         },
         {
@@ -222,7 +535,12 @@
           "difficulty": 2,
           "promptLabel": "Welcher Verbinder passt?",
           "prompt": "Il treno è in ritardo, ___ arrivo alle nove invece delle otto.",
-          "options": ["quindi", "mentre", "perché", "purtroppo"],
+          "options": [
+            "quindi",
+            "mentre",
+            "perché",
+            "purtroppo"
+          ],
           "answer": "quindi",
           "explanation": "Der Zug hat Verspätung → logische Folge: „quindi“ (deshalb) komme ich um neun."
         },
@@ -232,8 +550,26 @@
           "difficulty": 3,
           "prompt": "Leider ist es spät, deshalb nehme ich ein Taxi.",
           "targetText": "Purtroppo è tardi, quindi prendo un taxi.",
-          "blocks": ["Purtroppo", "è", "tardi,", "quindi", "prendo", "un", "taxi", "mentre", "perché"],
-          "solution": ["Purtroppo", "è", "tardi,", "quindi", "prendo", "un", "taxi"]
+          "blocks": [
+            "Purtroppo",
+            "è",
+            "tardi,",
+            "quindi",
+            "prendo",
+            "un",
+            "taxi",
+            "mentre",
+            "perché"
+          ],
+          "solution": [
+            "Purtroppo",
+            "è",
+            "tardi,",
+            "quindi",
+            "prendo",
+            "un",
+            "taxi"
+          ]
         },
         {
           "id": "m4_d22_s2",
@@ -241,18 +577,62 @@
           "difficulty": 3,
           "prompt": "Ich gehe spazieren, obwohl es ein bisschen kalt ist.",
           "targetText": "Vado a camminare anche se fa un po' freddo.",
-          "blocks": ["Vado", "a", "camminare", "anche", "se", "fa", "un po'", "freddo", "caldo"],
-          "solution": ["Vado", "a", "camminare", "anche", "se", "fa", "un po'", "freddo"]
+          "blocks": [
+            "Vado",
+            "a",
+            "camminare",
+            "anche",
+            "se",
+            "fa",
+            "un po'",
+            "freddo",
+            "caldo"
+          ],
+          "solution": [
+            "Vado",
+            "a",
+            "camminare",
+            "anche",
+            "se",
+            "fa",
+            "un po'",
+            "freddo"
+          ]
         }
       ]
     },
     "day_23": {
       "vocabulary": [
-        { "term": "Potrebbe…?", "translation": "Könnten Sie…? (sehr höflich)", "grammar": "Konditional", "example": "Potrebbe chiudere la finestra?" },
-        { "term": "Le dispiace se…?", "translation": "Macht es Ihnen etwas aus, wenn…?", "grammar": "Höflich", "example": "Le dispiace se apro qui?" },
-        { "term": "Ti dispiace se…?", "translation": "Macht es dir etwas aus, wenn…?", "grammar": "Locker", "example": "Ti dispiace se ci sediamo fuori?" },
-        { "term": "Dovremmo…", "translation": "Wir sollten…", "grammar": "Konditional", "example": "Dovremmo partire presto." },
-        { "term": "Figurati! / Si figuri!", "translation": "Keine Ursache! (Du / Sie)", "grammar": "Reaktion", "example": "Grazie! — Ma figurati!" }
+        {
+          "term": "Potrebbe…?",
+          "translation": "Könnten Sie…? (sehr höflich)",
+          "grammar": "Konditional",
+          "example": "Potrebbe chiudere la finestra?"
+        },
+        {
+          "term": "Le dispiace se…?",
+          "translation": "Macht es Ihnen etwas aus, wenn…?",
+          "grammar": "Höflich",
+          "example": "Le dispiace se apro qui?"
+        },
+        {
+          "term": "Ti dispiace se…?",
+          "translation": "Macht es dir etwas aus, wenn…?",
+          "grammar": "Locker",
+          "example": "Ti dispiace se ci sediamo fuori?"
+        },
+        {
+          "term": "Dovremmo…",
+          "translation": "Wir sollten…",
+          "grammar": "Konditional",
+          "example": "Dovremmo partire presto."
+        },
+        {
+          "term": "Figurati! / Si figuri!",
+          "translation": "Keine Ursache! (Du / Sie)",
+          "grammar": "Reaktion",
+          "example": "Grazie! — Ma figurati!"
+        }
       ],
       "content": [
         {
@@ -262,10 +642,24 @@
           "title": "Höflich im Restaurant vs. Locker mit Freunden",
           "intro": "Mit ein paar Formen im Konditional klingst du sofort gebildet und angenehm – nie zu direkt, nie zu steif.",
           "examples": [
-            { "target": "Potrebbe portarci un po' di pane?", "native": "Könnten Sie uns etwas Brot bringen?", "note": "Sie-Form (höflich)" },
-            { "target": "Puoi passarmi l'acqua?", "native": "Kannst du mir das Wasser reichen?", "note": "Du-Form (Freunde)" },
-            { "target": "Le dispiace se mi siedo qui?", "native": "Macht es Ihnen etwas aus, wenn ich mich hier hinsetze?" },
-            { "target": "Dovremmo prenotare prima, il sabato è sempre pieno.", "native": "Wir sollten vorher reservieren, samstags ist es immer voll." }
+            {
+              "target": "Potrebbe portarci un po' di pane?",
+              "native": "Könnten Sie uns etwas Brot bringen?",
+              "note": "Sie-Form (höflich)"
+            },
+            {
+              "target": "Puoi passarmi l'acqua?",
+              "native": "Kannst du mir das Wasser reichen?",
+              "note": "Du-Form (Freunde)"
+            },
+            {
+              "target": "Le dispiace se mi siedo qui?",
+              "native": "Macht es Ihnen etwas aus, wenn ich mich hier hinsetze?"
+            },
+            {
+              "target": "Dovremmo prenotare prima, il sabato è sempre pieno.",
+              "native": "Wir sollten vorher reservieren, samstags ist es immer voll."
+            }
           ]
         },
         {
@@ -280,9 +674,18 @@
           },
           "prompt": "Du möchtest höflich fragen, ob es ihn stört, wenn du das Fenster etwas öffnest.",
           "options": [
-            { "text": "Grazie mille! Le dispiace se apro un po' il finestrino?", "translation": "Vielen Dank! Macht es Ihnen etwas aus, wenn ich das Fenster etwas öffne?" },
-            { "text": "Apri subito il finestrino!", "translation": "Mach sofort das Fenster auf!" },
-            { "text": "Boh, non lo so.", "translation": "Keine Ahnung, weiß ich nicht." }
+            {
+              "text": "Grazie mille! Le dispiace se apro un po' il finestrino?",
+              "translation": "Vielen Dank! Macht es Ihnen etwas aus, wenn ich das Fenster etwas öffne?"
+            },
+            {
+              "text": "Apri subito il finestrino!",
+              "translation": "Mach sofort das Fenster auf!"
+            },
+            {
+              "text": "Boh, non lo so.",
+              "translation": "Keine Ahnung, weiß ich nicht."
+            }
           ],
           "answer": "Grazie mille! Le dispiace se apro un po' il finestrino?"
         },
@@ -292,7 +695,12 @@
           "difficulty": 2,
           "promptLabel": "Herzlich antworten",
           "prompt": "Ein Freund bedankt sich überschwänglich bei dir: „Grazie davvero per l'aiuto!“. Was klingt am natürlichsten?",
-          "options": ["Ma figurati, è stato un piacere!", "Per favore, prego molto!", "Quanto viene?", "Ho ragione!"],
+          "options": [
+            "Ma figurati, è stato un piacere!",
+            "Per favore, prego molto!",
+            "Quanto viene?",
+            "Ho ragione!"
+          ],
           "answer": "Ma figurati, è stato un piacere!",
           "explanation": "„Ma figurati!“ (Aber gerne doch / Kein Ding!) ist unter Freunden viel wärmer als „Prego“."
         },
@@ -302,14 +710,29 @@
           "difficulty": 3,
           "prompt": "Wir sollten vorher reservieren.",
           "targetText": "Dovremmo prenotare prima.",
-          "blocks": ["Dovremmo", "prenotare", "prima", "Devo", "dopo"],
-          "solution": ["Dovremmo", "prenotare", "prima"]
+          "blocks": [
+            "Dovremmo",
+            "prenotare",
+            "prima",
+            "Devo",
+            "dopo"
+          ],
+          "solution": [
+            "Dovremmo",
+            "prenotare",
+            "prima"
+          ]
         }
       ]
     },
     "day_24": {
       "vocabulary": [
-        { "term": "A presto!", "translation": "Bis bald!", "grammar": "Abschied", "example": "Grazie di tutto, a presto!" }
+        {
+          "term": "A presto!",
+          "translation": "Bis bald!",
+          "grammar": "Abschied",
+          "example": "Grazie di tutto, a presto!"
+        }
       ],
       "content": [
         {
@@ -338,9 +761,18 @@
           },
           "prompt": "Sag, dass du gerade kommst und ihr sofort den Standort schickst.",
           "options": [
-            { "text": "Sto arrivando! Ti mando subito la posizione su WhatsApp.", "translation": "Ich bin schon auf dem Weg! Ich schicke dir sofort den Standort auf WhatsApp." },
-            { "text": "Ho dimenticato il binario ieri.", "translation": "Ich habe gestern das Gleis vergessen." },
-            { "text": "Vorrei due etti di stazione.", "translation": "Ich hätte gern 200 Gramm Bahnhof." }
+            {
+              "text": "Sto arrivando! Ti mando subito la posizione su WhatsApp.",
+              "translation": "Ich bin schon auf dem Weg! Ich schicke dir sofort den Standort auf WhatsApp."
+            },
+            {
+              "text": "Ho dimenticato il binario ieri.",
+              "translation": "Ich habe gestern das Gleis vergessen."
+            },
+            {
+              "text": "Vorrei due etti di stazione.",
+              "translation": "Ich hätte gern 200 Gramm Bahnhof."
+            }
           ],
           "answer": "Sto arrivando! Ti mando subito la posizione su WhatsApp."
         },
@@ -352,8 +784,24 @@
           "contextHint": "13:30 · Beim Stöbern in der Stadt",
           "prompt": "Diese Jacke gefällt mir, kann ich sie anprobieren?",
           "targetText": "Questa giacca mi piace, posso provarla?",
-          "blocks": ["Questa", "giacca", "mi", "piace,", "posso", "provarla?", "provarlo?", "piacciono"],
-          "solution": ["Questa", "giacca", "mi", "piace,", "posso", "provarla?"]
+          "blocks": [
+            "Questa",
+            "giacca",
+            "mi",
+            "piace,",
+            "posso",
+            "provarla?",
+            "provarlo?",
+            "piacciono"
+          ],
+          "solution": [
+            "Questa",
+            "giacca",
+            "mi",
+            "piace,",
+            "posso",
+            "provarla?"
+          ]
         },
         {
           "id": "m4_d24_s2",
@@ -363,8 +811,46 @@
           "contextHint": "17:45 · Planänderung wegen Regen",
           "prompt": "Leider regnet es, deshalb sollten wir ein ruhiges Lokal suchen.",
           "targetText": "Purtroppo piove, quindi dovremmo cercare un locale tranquillo.",
-          "blocks": ["Purtroppo", "piove,", "quindi", "dovremmo", "cercare", "un", "locale", "tranquillo", "mentre", "perché"],
-          "solution": ["Purtroppo", "piove,", "quindi", "dovremmo", "cercare", "un", "locale", "tranquillo"]
+          "blocks": [
+            "Purtroppo",
+            "piove,",
+            "quindi",
+            "dovremmo",
+            "cercare",
+            "un",
+            "locale",
+            "tranquillo",
+            "mentre",
+            "perché"
+          ],
+          "solution": [
+            "Purtroppo",
+            "piove,",
+            "quindi",
+            "dovremmo",
+            "cercare",
+            "un",
+            "locale",
+            "tranquillo"
+          ]
+        },
+        {
+          "id": "m4_d24_l1",
+          "type": "listening",
+          "difficulty": 4,
+          "keepOrder": true,
+          "context": "Hör-Check · Abendplanung",
+          "audioText": "Purtroppo il ristorante vicino alla piazza è pieno, quindi ho prenotato un altro posto molto tranquillo per le otto e mezza.",
+          "transcriptNative": "Leider ist das Restaurant am Platz voll, deshalb habe ich einen anderen sehr ruhigen Ort für 20:30 Uhr reserviert.",
+          "prompt": "Was ist passiert?",
+          "options": [
+            "Das erste Lokal war voll – stattdessen ist um 20:30 Uhr in einem ruhigen Lokal reserviert.",
+            "Das Lokal am Platz öffnet erst um 20:30 Uhr.",
+            "Die Reservierung wurde wegen schlechten Wetters abgesagt.",
+            "Es wurde für 19:30 Uhr draußen auf dem Platz reserviert."
+          ],
+          "answer": "Das erste Lokal war voll – stattdessen ist um 20:30 Uhr in einem ruhigen Lokal reserviert.",
+          "explanation": "„purtroppo“ (leider), „quindi“ (deshalb), „alle otto e mezza“ (20:30)."
         },
         {
           "id": "m4_d24_d2",
@@ -379,9 +865,18 @@
           },
           "prompt": "Antworte herzlich und erzähle von deinem nächsten Plan.",
           "options": [
-            { "text": "Ma figurati, è stato un piacere! Spero di tornare il mese prossimo, a presto!", "translation": "Aber gerne doch, es war mir ein Vergnügen! Ich hoffe nächsten Monat wiederzukommen, bis bald!" },
-            { "text": "Scusi, il Wi-Fi non funziona.", "translation": "Entschuldigung, das WLAN funktioniert nicht." },
-            { "text": "Solo andata, binario due.", "translation": "Nur Hinfahrt, Gleis zwei." }
+            {
+              "text": "Ma figurati, è stato un piacere! Spero di tornare il mese prossimo, a presto!",
+              "translation": "Aber gerne doch, es war mir ein Vergnügen! Ich hoffe nächsten Monat wiederzukommen, bis bald!"
+            },
+            {
+              "text": "Scusi, il Wi-Fi non funziona.",
+              "translation": "Entschuldigung, das WLAN funktioniert nicht."
+            },
+            {
+              "text": "Solo andata, binario due.",
+              "translation": "Nur Hinfahrt, Gleis zwei."
+            }
           ],
           "answer": "Ma figurati, è stato un piacere! Spero di tornare il mese prossimo, a presto!"
         }
