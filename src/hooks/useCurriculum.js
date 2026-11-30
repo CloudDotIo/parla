@@ -1,41 +1,48 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { fetchJsonCached } from '../services/dataLoader.js';
 
-export const useCurriculum = () => {
+/**
+ * Lädt das Kurs-Manifest und dynamisch die einzelnen Modul-Dateien für die aktive Sprache.
+ */
+export function useCurriculum(manifestUrl) {
   const [manifest, setManifest] = useState(null);
-  const [activeMonthData, setActiveMonthData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loadingLesson, setLoadingLesson] = useState(false);
+  const [error, setError] = useState(null);
 
-  // 1. Manifest laden beim Start
   useEffect(() => {
-    fetch('/data/curriculum_manifest.json')
-      .then(res => res.json())
-      .then(data => setManifest(data))
-      .catch(err => console.error("Manifest konnte nicht geladen werden:", err));
+    let active = true;
+
+    fetchJsonCached(manifestUrl)
+      .then((data) => {
+        if (active) {
+          setManifest(data);
+          setError(null);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.message);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [manifestUrl]);
+
+  const loadLessonContent = useCallback(async (moduleMeta, lessonId) => {
+    if (!moduleMeta?.contentFile) return null;
+    setLoadingLesson(true);
+    try {
+      const moduleData = await fetchJsonCached(moduleMeta.contentFile);
+      return moduleData.lessons?.[lessonId] || null;
+    } catch (err) {
+      console.error('Fehler beim Laden der Lektion:', err);
+      return null;
+    } finally {
+      setLoadingLesson(false);
+    }
   }, []);
 
-  // 2. Inhalte dynamisch laden
-  const loadLessonContent = async (monthId, lessonId) => {
-    // Wenn Daten schon da sind (Cache), direkt zurückgeben
-    if (activeMonthData && activeMonthData.monthId === monthId) {
-      return activeMonthData.lessons[lessonId];
-    }
-
-    setLoading(true);
-    try {
-      // Dynamisch die richtige Datei laden
-      const response = await fetch(`/data/${monthId}.json`);
-      const data = await response.json();
-      
-      setActiveMonthData(data); // Im State speichern
-      setLoading(false);
-      
-      return data.lessons[lessonId];
-    } catch (error) {
-      console.error("Fehler beim Laden der Lektion:", error);
-      setLoading(false);
-      return null;
-    }
-  };
-
-  return { manifest, loadLessonContent, loading };
-};
+  return { manifest, loadLessonContent, loadingLesson, error };
+}

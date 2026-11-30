@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Design Tokens — Warm Mediterranean Paper & Tactile Editorial System
+   Language packs can override --accent-* / --secondary-* via useLanguage().
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-outer: #EAE3D5;
+  --bg-canvas: #F6F2EA;
+  --bg-surface: #FFFDF9;
+  --bg-surface-hover: #FCF8F1;
+  --bg-recessed: #EDE7DC;
+  --bg-subtle: #F3EEE4;
+
+  /* Borders & Tactile Ledges */
+  --border-subtle: #E5DDD0;
+  --border-strong: #D5C9B7;
+  --ledge-neutral: #D4C8B5;
+
+  /* Ink */
+  --ink-primary: #241E1A;
+  --ink-secondary: #5B5149;
+  --ink-muted: #877C71;
+  --ink-inverse: #FFFDF9;
+
+  /* Primary Accent — Terracotta (overridable per language pack) */
+  --accent: #C25238;
+  --accent-hover: #AE452D;
+  --accent-ledge: #8F3520;
+  --accent-soft: #F9EAE5;
+  --accent-border: #E8C2B6;
+  --accent-ink: #993A24;
+
+  /* Success — Tuscan Olive */
+  --success: #3B7347;
+  --success-hover: #31623C;
+  --success-ledge: #264E2F;
+  --success-soft: #EAF3EC;
+  --success-border: #BDD7C2;
+  --success-ink: #295533;
+
+  /* Warm Highlight — Ochre / Gold (Streaks, XP, Specials) */
+  --gold: #C2821B;
+  --gold-ledge: #92600E;
+  --gold-soft: #FBF2E0;
+  --gold-border: #E8D1A3;
+  --gold-ink: #8C5A0B;
+
+  /* Info — Mediterranean Cobalt */
+  --info: #2E5C86;
+  --info-ledge: #214566;
+  --info-soft: #EAF1F7;
+  --info-border: #BDD2E5;
+  --info-ink: #23496B;
+
+  /* Error — Venetian Crimson */
+  --danger: #B83A3A;
+  --danger-hover: #9E2F2F;
+  --danger-ledge: #842525;
+  --danger-soft: #FBEAEA;
+  --danger-border: #E7BBBB;
+  --danger-ink: #8C2525;
+
+  /* Hero Surface (Rich warm terracotta clay — solid & grounded, never neon) */
+  --hero-bg: #2E3B32;
+  --hero-bg-accent: #3B4C40;
+  --hero-ink: #FFFDF9;
+  --hero-ink-muted: rgba(255, 253, 249, 0.76);
+  --hero-chip-bg: rgba(255, 253, 249, 0.11);
+  --hero-chip-border: rgba(255, 253, 249, 0.16);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation (warm physical shadows, zero neon glow) */
+  --shadow-card: 0 2px 8px rgba(36, 30, 26, 0.045), 0 1px 2px rgba(36, 30, 26, 0.03);
+  --shadow-elevated: 0 10px 28px rgba(36, 30, 26, 0.09), 0 2px 6px rgba(36, 30, 26, 0.04);
+  --shadow-drawer: 0 -8px 28px rgba(36, 30, 26, 0.12);
+
+  /* Layout */
+  --app-max-width: 480px;
+  --nav-height: 76px;
+}

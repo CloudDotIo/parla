@@ -1,0 +1,190 @@
+{
+  "title": "Italienisch Sprach-Guide",
+  "sections": [
+    {
+      "id": "phonetics",
+      "tabLabel": "Aussprache",
+      "kind": "phonetics",
+      "items": [
+        {
+          "pattern": "C + e / i",
+          "sound": "wie „tsch“",
+          "rule": "Steht ein e oder i direkt nach dem C, wird es weich wie deutsches „tsch“ gesprochen.",
+          "examples": [
+            { "term": "ciao", "phonetic": "tschau", "translation": "hallo / tschüss" },
+            { "term": "cena", "phonetic": "tsche-na", "translation": "Abendessen" },
+            { "term": "cento", "phonetic": "tschen-to", "translation": "hundert" }
+          ]
+        },
+        {
+          "pattern": "C + a / o / u · CH",
+          "sound": "wie „k“",
+          "rule": "Vor a, o, u klingt C hart wie „k“. Das H in CH hält das C auch vor e und i hart!",
+          "examples": [
+            { "term": "caffè", "phonetic": "kaf-fè", "translation": "Kaffee" },
+            { "term": "che ore sono", "phonetic": "ke o-re", "translation": "wie spät ist es" },
+            { "term": "bruschetta", "phonetic": "brus-ket-ta", "translation": "geröstetes Brot" }
+          ]
+        },
+        {
+          "pattern": "G + e / i",
+          "sound": "wie „dsch“",
+          "rule": "Genau wie beim C: Vor e oder i wird G weich wie „dsch“ (wie in Dschungel) gesprochen.",
+          "examples": [
+            { "term": "gelato", "phonetic": "dsche-la-to", "translation": "Eis" },
+            { "term": "giorno", "phonetic": "dschor-no", "translation": "Tag" },
+            { "term": "gentile", "phonetic": "dschen-ti-le", "translation": "freundlich" }
+          ]
+        },
+        {
+          "pattern": "GH + e / i",
+          "sound": "hartes „g“",
+          "rule": "Das stumme H macht das G vor e und i wieder hart (wie in „Garten“).",
+          "examples": [
+            { "term": "spaghetti", "phonetic": "spa-get-ti", "translation": "Spaghetti" },
+            { "term": "ghiaccio", "phonetic": "gjat-tscho", "translation": "Eiswürfel" },
+            { "term": "margherita", "phonetic": "mar-ge-ri-ta", "translation": "Margherita" }
+          ]
+        },
+        {
+          "pattern": "GN",
+          "sound": "wie „nj“",
+          "rule": "GN verschmilzt zu einem weichen „nj“-Laut (wie in Champagner oder Lasagne).",
+          "examples": [
+            { "term": "bagno", "phonetic": "ban-jo", "translation": "Toilette / Bad" },
+            { "term": "ogni giorno", "phonetic": "on-ji", "translation": "jeden Tag" },
+            { "term": "gnocchi", "phonetic": "njok-ki", "translation": "Gnocchi" }
+          ]
+        },
+        {
+          "pattern": "GL + i",
+          "sound": "weiches „lj“",
+          "rule": "GL vor i klingt wie ein weiches „lj“ (Zunge leicht an den Gaumen, fast wie in „Familie“).",
+          "examples": [
+            { "term": "biglietto", "phonetic": "bil-jet-to", "translation": "Fahrkarte / Ticket" },
+            { "term": "bottiglia", "phonetic": "bot-til-ja", "translation": "Flasche" },
+            { "term": "famiglia", "phonetic": "fa-mil-ja", "translation": "Familie" }
+          ]
+        },
+        {
+          "pattern": "SC + e / i",
+          "sound": "wie „sch“",
+          "rule": "SC vor e oder i spricht man als deutsches „sch“. Mit H (SCH) bleibt es hart: „sk“.",
+          "examples": [
+            { "term": "pesce", "phonetic": "pe-sche", "translation": "Fisch" },
+            { "term": "uscire", "phonetic": "u-schi-re", "translation": "ausgehen" },
+            { "term": "scusi", "phonetic": "sku-si", "translation": "Entschuldigung" }
+          ]
+        },
+        {
+          "pattern": "Z / ZZ",
+          "sound": "„ts“ oder „ds“",
+          "rule": "Ein Z klingt scharf wie „ts“ (Pizza, Stazione) oder weich wie „ds“ (Zero, Zaino).",
+          "examples": [
+            { "term": "stazione", "phonetic": "sta-tsjo-ne", "translation": "Bahnhof" },
+            { "term": "piazza", "phonetic": "pjat-tsa", "translation": "Platz" },
+            { "term": "zero", "phonetic": "dse-ro", "translation": "Null" }
+          ]
+        },
+        {
+          "pattern": "Doppelkonsonanten",
+          "sound": "deutlich lang",
+          "rule": "Doppelte Buchstaben werden wirklich länger gehalten – sie verändern manchmal die Bedeutung!",
+          "examples": [
+            { "term": "nonna", "phonetic": "non-na", "translation": "Oma (vs. nona = neunte)" },
+            { "term": "notte", "phonetic": "not-te", "translation": "Nacht (vs. note = Notizen)" },
+            { "term": "cappotto", "phonetic": "kap-pot-to", "translation": "Mantel" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "tabLabel": "Artikel & Fragen",
+      "kind": "tables",
+      "tables": [
+        {
+          "title": "Bestimmte Artikel (der / die / das)",
+          "description": "Tippe eine Zeile an, um das Beispiel zu hören.",
+          "columns": ["Artikel", "Wann?", "Beispiel"],
+          "rows": [
+            { "cells": ["il / i", "männlich (Standard)", "il caffè · i caffè"], "audioText": "il caffè" },
+            { "cells": ["lo / gli", "m. vor s+Kons., z, gn, ps", "lo scontrino · gli amici"], "audioText": "lo scontrino" },
+            { "cells": ["l' / gli", "männlich vor Vokal", "l'albergo · gli alberghi"], "audioText": "l'albergo" },
+            { "cells": ["la / le", "weiblich (Standard)", "la stazione · le stazioni"], "audioText": "la stazione" },
+            { "cells": ["l' / le", "weiblich vor Vokal", "l'acqua · le acque"], "audioText": "l'acqua" }
+          ]
+        },
+        {
+          "title": "Unbestimmte Artikel (ein / eine)",
+          "description": "Perfekt zum Bestellen mit „Vorrei…“.",
+          "columns": ["Artikel", "Wann?", "Beispiel"],
+          "rows": [
+            { "cells": ["un", "männlich (fast immer)", "un cornetto · un amico"], "audioText": "un cornetto" },
+            { "cells": ["uno", "m. vor s+Kons., z", "uno spritz · uno zaino"], "audioText": "uno spritz" },
+            { "cells": ["una", "weiblich vor Konsonant", "una birra · una camera"], "audioText": "una birra" },
+            { "cells": ["un'", "weiblich vor Vokal", "un'acqua · un'ora"], "audioText": "un'ora" }
+          ]
+        },
+        {
+          "title": "Die wichtigsten Fragewörter",
+          "description": "Damit kommst du in jedem Gespräch weiter.",
+          "columns": ["Italienisch", "Deutsch", "Alltagsbeispiel"],
+          "rows": [
+            { "cells": ["Dove?", "Wo?", "Dov'è la stazione?"], "audioText": "Dov'è la stazione?" },
+            { "cells": ["Quanto?", "Wie viel?", "Quanto costa questo?"], "audioText": "Quanto costa questo?" },
+            { "cells": ["Quando?", "Wann?", "Quando parte il treno?"], "audioText": "Quando parte il treno?" },
+            { "cells": ["A che ora?", "Um wie viel Uhr?", "A che ora apre?"], "audioText": "A che ora apre?" },
+            { "cells": ["Cosa / Che?", "Was?", "Cosa mi consiglia?"], "audioText": "Cosa mi consiglia?" },
+            { "cells": ["Come?", "Wie?", "Come si dice questo?"], "audioText": "Come si dice questo?" },
+            { "cells": ["Perché?", "Warum? / Weil", "Perché è chiuso?"], "audioText": "Perché è chiuso?" },
+            { "cells": ["Chi?", "Wer?", "Pronto, chi parla?"], "audioText": "Pronto, chi parla?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "tabLabel": "Verben & Zeiten",
+      "kind": "tables",
+      "tables": [
+        {
+          "title": "Präsens-Endungen (Regelmäßig)",
+          "description": "Pronomen (io, tu…) lässt man im Italienischen meist weg – die Endung verrät schon wer gemeint ist!",
+          "columns": ["Person", "-are (parlare)", "-ere (prendere)", "-ire (dormire)"],
+          "rows": [
+            { "cells": ["io (ich)", "parlo", "prendo", "dormo"], "audioText": "parlo, prendo, dormo" },
+            { "cells": ["tu (du)", "parli", "prendi", "dormi"], "audioText": "parli, prendi, dormi" },
+            { "cells": ["lui/lei (er/sie/Sie)", "parla", "prende", "dorme"], "audioText": "parla, prende, dorme" },
+            { "cells": ["noi (wir)", "parliamo", "prendiamo", "dormiamo"], "audioText": "parliamo, prendiamo, dormiamo" },
+            { "cells": ["voi (ihr)", "parlate", "prendete", "dormite"], "audioText": "parlate, prendete, dormite" },
+            { "cells": ["loro (sie)", "parlano", "prendono", "dormono"], "audioText": "parlano, prendono, dormono" }
+          ]
+        },
+        {
+          "title": "Vergangenheit (Passato Prossimo) auf einen Blick",
+          "description": "avere / essere im Präsens + Partizip (-ato / -uto / -ito). Bei Bewegung meist essere!",
+          "columns": ["Typ", "Muster", "Beispiel"],
+          "rows": [
+            { "cells": ["-are → -ato", "ho mangiato", "Ho mangiato benissimo."], "audioText": "Ho mangiato benissimo." },
+            { "cells": ["-ere → -uto", "ho avuto / venduto", "Ho avuto una bella giornata."], "audioText": "Ho avuto una bella giornata." },
+            { "cells": ["-ire → -ito", "ho capito / dormito", "Non ho capito bene."], "audioText": "Non ho capito bene." },
+            { "cells": ["Bewegung (essere)", "sono andato / andata", "Ieri sono andato al mare."], "audioText": "Ieri sono andato al mare." },
+            { "cells": ["Unregelmäßig", "ho fatto / visto / preso", "Ho preso il treno delle otto."], "audioText": "Ho preso il treno delle otto." }
+          ]
+        },
+        {
+          "title": "Höflichkeits-Booster (Konditional)",
+          "description": "Nur 4 Formen, mit denen du sofort extrem höflich und souverän klingst.",
+          "columns": ["Form", "Bedeutung", "Beispiel"],
+          "rows": [
+            { "cells": ["Vorrei…", "Ich hätte gern / möchte…", "Vorrei un tavolo per due."], "audioText": "Vorrei un tavolo per due." },
+            { "cells": ["Potrei…?", "Könnte/Dürfte ich…?", "Potrei avere il conto?"], "audioText": "Potrei avere il conto?" },
+            { "cells": ["Potrebbe…?", "Könnten Sie…?", "Potrebbe parlare più piano?"], "audioText": "Potrebbe parlare più piano?" },
+            { "cells": ["Mi piacerebbe…", "Ich würde gern…", "Mi piacerebbe tornare a Roma."], "audioText": "Mi piacerebbe tornare a Roma." }
+          ]
+        }
+      ]
+    }
+  ]
+}

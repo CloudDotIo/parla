@@ -1,0 +1,201 @@
+{
+  "id": "core_verbs",
+  "title": "Die 15 wichtigsten Alltagsverben",
+  "cards": [
+    {
+      "id": "v_essere",
+      "tag": "Unregelmäßig",
+      "front": "essere",
+      "subtitle": "Zustand, Herkunft, Ort",
+      "back": "sein",
+      "fields": [
+        { "label": "io / tu", "value": "sono / sei" },
+        { "label": "lui·lei / noi", "value": "è / siamo" }
+      ],
+      "example": "Sono in centro, arrivo tra cinque minuti.",
+      "exampleTranslation": "Ich bin im Zentrum, ich komme in fünf Minuten."
+    },
+    {
+      "id": "v_avere",
+      "tag": "Unregelmäßig",
+      "front": "avere",
+      "subtitle": "Besitz, Alter, Hunger/Durst",
+      "back": "haben",
+      "fields": [
+        { "label": "io / tu", "value": "ho / hai" },
+        { "label": "lui·lei / noi", "value": "ha / abbiamo" }
+      ],
+      "example": "Non ho tempo stasera, facciamo domani?",
+      "exampleTranslation": "Ich habe heute Abend keine Zeit, machen wir es morgen?"
+    },
+    {
+      "id": "v_fare",
+      "tag": "Allrounder",
+      "front": "fare",
+      "subtitle": "extrem vielseitig im Alltag",
+      "back": "machen / tun",
+      "fields": [
+        { "label": "io / tu", "value": "faccio / fai" },
+        { "label": "lui·lei / noi", "value": "fa / facciamo" }
+      ],
+      "example": "Cosa fai questo fine settimana?",
+      "exampleTranslation": "Was machst du dieses Wochenende?"
+    },
+    {
+      "id": "v_andare",
+      "tag": "Bewegung",
+      "front": "andare",
+      "subtitle": "gehen & fahren",
+      "back": "gehen / fahren",
+      "fields": [
+        { "label": "io / tu", "value": "vado / vai" },
+        { "label": "lui·lei / noi", "value": "va / andiamo" }
+      ],
+      "example": "Andiamo a piedi, è vicino.",
+      "exampleTranslation": "Gehen wir zu Fuß, es ist nah."
+    },
+    {
+      "id": "v_potere",
+      "tag": "Modalverb",
+      "front": "potere",
+      "subtitle": "Möglichkeit & Erlaubnis",
+      "back": "können / dürfen",
+      "fields": [
+        { "label": "io / tu", "value": "posso / puoi" },
+        { "label": "lui·lei / noi", "value": "può / possiamo" }
+      ],
+      "example": "Posso pagare con la carta?",
+      "exampleTranslation": "Kann ich mit Karte zahlen?"
+    },
+    {
+      "id": "v_volere",
+      "tag": "Modalverb",
+      "front": "volere",
+      "subtitle": "Wunsch (höflich: vorrei)",
+      "back": "wollen",
+      "fields": [
+        { "label": "io / tu", "value": "voglio / vuoi" },
+        { "label": "höflich (ich)", "value": "vorrei" }
+      ],
+      "example": "Vorrei prenotare un tavolo per due.",
+      "exampleTranslation": "Ich möchte einen Tisch für zwei reservieren."
+    },
+    {
+      "id": "v_dovere",
+      "tag": "Modalverb",
+      "front": "dovere",
+      "subtitle": "Notwendigkeit & Pflicht",
+      "back": "müssen",
+      "fields": [
+        { "label": "io / tu", "value": "devo / devi" },
+        { "label": "lui·lei / noi", "value": "deve / dobbiamo" }
+      ],
+      "example": "Devo scendere alla prossima fermata.",
+      "exampleTranslation": "Ich muss an der nächsten Haltestelle aussteigen."
+    },
+    {
+      "id": "v_prendere",
+      "tag": "Essen & ÖPNV",
+      "front": "prendere",
+      "subtitle": "bestellen, Verkehrsmittel nehmen",
+      "back": "nehmen / bestellen",
+      "fields": [
+        { "label": "io / tu", "value": "prendo / prendi" },
+        { "label": "lui·lei / noi", "value": "prende / prendiamo" }
+      ],
+      "example": "Prendo un caffè macchiato e un bicchiere d'acqua.",
+      "exampleTranslation": "Ich nehme einen Caffè Macchiato und ein Glas Wasser."
+    },
+    {
+      "id": "v_dire",
+      "tag": "Gespräch",
+      "front": "dire",
+      "subtitle": "sagen / meinen",
+      "back": "sagen",
+      "fields": [
+        { "label": "io / tu", "value": "dico / dici" },
+        { "label": "lui·lei / noi", "value": "dice / diciamo" }
+      ],
+      "example": "Come si dice questo in italiano?",
+      "exampleTranslation": "Wie sagt man das auf Italienisch?"
+    },
+    {
+      "id": "v_sapere",
+      "tag": "Wissen",
+      "front": "sapere",
+      "subtitle": "Fakten wissen / etwas können",
+      "back": "wissen / können",
+      "fields": [
+        { "label": "io / tu", "value": "so / sai" },
+        { "label": "lui·lei / noi", "value": "sa / sappiamo" }
+      ],
+      "example": "Scusi, sa a che ora parte il treno?",
+      "exampleTranslation": "Entschuldigung, wissen Sie, wann der Zug fährt?"
+    },
+    {
+      "id": "v_venire",
+      "tag": "Bewegung",
+      "front": "venire",
+      "subtitle": "kommen / mitkommen",
+      "back": "kommen",
+      "fields": [
+        { "label": "io / tu", "value": "vengo / vieni" },
+        { "label": "lui·lei / noi", "value": "viene / veniamo" }
+      ],
+      "example": "Vieni con noi stasera?",
+      "exampleTranslation": "Kommst du heute Abend mit uns mit?"
+    },
+    {
+      "id": "v_stare",
+      "tag": "Befinden",
+      "front": "stare",
+      "subtitle": "Befinden & Verlaufsform",
+      "back": "sich befinden / bleiben",
+      "fields": [
+        { "label": "io / tu", "value": "sto / stai" },
+        { "label": "lui·lei / noi", "value": "sta / stiamo" }
+      ],
+      "example": "Sto arrivando, dammi due minuti!",
+      "exampleTranslation": "Ich bin gerade auf dem Weg, gib mir zwei Minuten!"
+    },
+    {
+      "id": "v_dare",
+      "tag": "Alltag",
+      "front": "dare",
+      "subtitle": "geben / reichen",
+      "back": "geben",
+      "fields": [
+        { "label": "io / tu", "value": "do / dai" },
+        { "label": "lui·lei / noi", "value": "dà / diamo" }
+      ],
+      "example": "Mi dà mezzo chilo di pomodori?",
+      "exampleTranslation": "Geben Sie mir ein halbes Kilo Tomaten?"
+    },
+    {
+      "id": "v_vedere",
+      "tag": "Treffen",
+      "front": "vedere",
+      "subtitle": "sehen (ci vediamo = wir sehen uns)",
+      "back": "sehen",
+      "fields": [
+        { "label": "io / tu", "value": "vedo / vedi" },
+        { "label": "reflexiv (wir)", "value": "ci vediamo" }
+      ],
+      "example": "Ci vediamo alle sette davanti alla stazione.",
+      "exampleTranslation": "Wir sehen uns um sieben vor dem Bahnhof."
+    },
+    {
+      "id": "v_uscire",
+      "tag": "Freizeit",
+      "front": "uscire",
+      "subtitle": "hinausgehen / ausgehen",
+      "back": "ausgehen / hinausgehen",
+      "fields": [
+        { "label": "io / tu", "value": "esco / esci" },
+        { "label": "lui·lei / noi", "value": "esce / usciamo" }
+      ],
+      "example": "Stasera usciamo a cena con gli amici.",
+      "exampleTranslation": "Heute Abend gehen wir mit Freunden essen."
+    }
+  ]
+}

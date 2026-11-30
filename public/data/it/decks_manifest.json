@@ -1,0 +1,30 @@
+[
+  {
+    "id": "core_verbs",
+    "title": "Die 15 wichtigsten Alltagsverben",
+    "description": "Essere, avere, fare, andare, potere & Co. – mit den häufigsten Präsensformen und echtem Beispielsatz.",
+    "file": "/data/it/decks/core_verbs.json",
+    "cardCount": 15
+  },
+  {
+    "id": "survival_phrases",
+    "title": "Sofort-Sätze für jede Situation",
+    "description": "Nachfragen, Missverständnisse klären, höflich unterbrechen und Hilfe holen.",
+    "file": "/data/it/decks/survival_phrases.json",
+    "cardCount": 12
+  },
+  {
+    "id": "discourse_words",
+    "title": "Zauberwörter & Satzverbinder",
+    "description": "Allora, comunque, magari, piuttosto, purtroppo – die Wörter, die Gespräche lebendig machen.",
+    "file": "/data/it/decks/discourse_words.json",
+    "cardCount": 12
+  },
+  {
+    "id": "false_friends",
+    "title": "Falsche Freunde (DE ↔ IT)",
+    "description": "Camera ist kein Fotoapparat und caldo nicht kalt: 10 klassische Stolperfallen sicher vermeiden.",
+    "file": "/data/it/decks/false_friends.json",
+    "cardCount": 10
+  }
+]

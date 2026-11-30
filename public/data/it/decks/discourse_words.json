@@ -1,0 +1,162 @@
+{
+  "id": "discourse_words",
+  "title": "Zauberwörter & Satzverbinder",
+  "cards": [
+    {
+      "id": "dw_allora",
+      "tag": "Gesprächsstarter",
+      "front": "allora",
+      "subtitle": "Eines der häufigsten Wörter Italiens",
+      "back": "also / nun gut / dann",
+      "fields": [
+        { "label": "Funktion", "value": "Thema starten oder überlegen" },
+        { "label": "Kombination", "value": "Allora, cosa facciamo?" }
+      ],
+      "example": "Allora, ci vediamo alle otto davanti al cinema.",
+      "exampleTranslation": "Also, wir sehen uns um acht vor dem Kino."
+    },
+    {
+      "id": "dw_dai",
+      "tag": "Umgangssprache",
+      "front": "dai!",
+      "subtitle": "Je nach Tonfall ganz anders",
+      "back": "komm schon! / ach echt?",
+      "fields": [
+        { "label": "Überreden", "value": "Dai, vieni anche tu!" },
+        { "label": "Staunen", "value": "Ma dai! (Echt jetzt?!)" }
+      ],
+      "example": "Dai, prendiamo ancora un caffè!",
+      "exampleTranslation": "Komm schon, trinken wir noch einen Kaffee!"
+    },
+    {
+      "id": "dw_magari",
+      "tag": "Wunsch",
+      "front": "magari!",
+      "subtitle": "Hoffnung oder begeistertes Ja",
+      "back": "wäre das schön! / sehr gern! / vielleicht",
+      "fields": [
+        { "label": "Als Antwort", "value": "Magari! (Schön wär's!)" },
+        { "label": "Im Satz", "value": "Magari passiamo domani." }
+      ],
+      "example": "Hai vinto alla lotteria? — Magari!",
+      "exampleTranslation": "Hast du im Lotto gewonnen? — Schön wär's!"
+    },
+    {
+      "id": "dw_ecco",
+      "tag": "Zeigen",
+      "front": "ecco",
+      "subtitle": "Beim Überreichen oder Zustimmen",
+      "back": "hier bitte / genau / da ist es",
+      "fields": [
+        { "label": "Überreichen", "value": "Ecco il conto." },
+        { "label": "Zustimmen", "value": "Ecco, proprio così!" }
+      ],
+      "example": "Ecco le chiavi della camera.",
+      "exampleTranslation": "Hier bitte, die Zimmerschlüssel."
+    },
+    {
+      "id": "dw_boh",
+      "tag": "Locker",
+      "front": "boh",
+      "subtitle": "Nur unter Freunden / locker",
+      "back": "keine Ahnung / tja",
+      "fields": [
+        { "label": "Höflicher", "value": "Non lo so (Ich weiß es nicht)" },
+        { "label": "Tonfall", "value": "Schulterzucken als Wort" }
+      ],
+      "example": "A che ora arriva Marco? — Boh, non mi ha scritto.",
+      "exampleTranslation": "Wann kommt Marco? — Keine Ahnung, er hat mir nicht geschrieben."
+    },
+    {
+      "id": "dw_comunque",
+      "tag": "Verbinder",
+      "front": "comunque",
+      "subtitle": "Zurück zum Thema oder Trotzdem",
+      "back": "jedenfalls / wie auch immer / trotzdem",
+      "fields": [
+        { "label": "Einsatz", "value": "Thema abschließen" },
+        { "label": "Kombination", "value": "Comunque grazie!" }
+      ],
+      "example": "Pioveva, comunque siamo usciti lo stesso.",
+      "exampleTranslation": "Es hat geregnet, trotzdem sind wir rausgegangen."
+    },
+    {
+      "id": "dw_purtroppo",
+      "tag": "Bedauern",
+      "front": "purtroppo",
+      "subtitle": "Sehr nützlich bei Absagen",
+      "back": "leider",
+      "fields": [
+        { "label": "Gegenteil", "value": "per fortuna (zum Glück)" },
+        { "label": "Einsatz", "value": "höflich absagen" }
+      ],
+      "example": "Purtroppo oggi devo lavorare fino a tardi.",
+      "exampleTranslation": "Leider muss ich heute bis spät arbeiten."
+    },
+    {
+      "id": "dw_quindi",
+      "tag": "Verbinder",
+      "front": "quindi",
+      "subtitle": "Logische Folge",
+      "back": "deshalb / also / folglich",
+      "fields": [
+        { "label": "Ursache", "value": "perché (weil)" },
+        { "label": "Folge", "value": "quindi (deshalb)" }
+      ],
+      "example": "Il treno è in ritardo, quindi arrivo alle nove.",
+      "exampleTranslation": "Der Zug hat Verspätung, deshalb komme ich um neun."
+    },
+    {
+      "id": "dw_invece",
+      "tag": "Kontrast",
+      "front": "invece",
+      "subtitle": "Gegensatz elegant ausdrücken",
+      "back": "hingegen / stattdessen",
+      "fields": [
+        { "label": "Vergleich", "value": "Io bevo tè, lui invece caffè." },
+        { "label": "Alternative", "value": "invece di + Infinitiv" }
+      ],
+      "example": "Pensavo fosse caro, invece costa pochissimo.",
+      "exampleTranslation": "Ich dachte es sei teuer, stattdessen kostet es sehr wenig."
+    },
+    {
+      "id": "dw_mica",
+      "tag": "Umgangssprache",
+      "front": "mica",
+      "subtitle": "Verstärkt Verneinung oder Frage",
+      "back": "etwa / überhaupt nicht",
+      "fields": [
+        { "label": "Frage", "value": "Hai mica una penna?" },
+        { "label": "Betonung", "value": "Non è mica male! (Gar nicht schlecht!)" }
+      ],
+      "example": "Scusa, hai mica l'ora?",
+      "exampleTranslation": "Entschuldige, hast du zufällig die Uhrzeit?"
+    },
+    {
+      "id": "dw_figurati",
+      "tag": "Höflichkeit",
+      "front": "figurati!",
+      "subtitle": "Antwort auf Danke / Entschuldigung",
+      "back": "keine Ursache! / gern geschehen!",
+      "fields": [
+        { "label": "Sie-Form", "value": "Si figuri!" },
+        { "label": "Wirkung", "value": "viel herzlicher als nur Prego" }
+      ],
+      "example": "Grazie per l'aiuto! — Ma figurati!",
+      "exampleTranslation": "Danke für die Hilfe! — Aber gerne doch!"
+    },
+    {
+      "id": "dw_meno_male",
+      "tag": "Erleichterung",
+      "front": "meno male!",
+      "subtitle": "Wenn etwas gut ausgeht",
+      "back": "zum Glück! / Gott sei Dank!",
+      "fields": [
+        { "label": "Synonym", "value": "Per fortuna!" },
+        { "label": "Gegenteil", "value": "Peccato! (Schade!)" }
+      ],
+      "example": "Abbiamo trovato le chiavi — meno male!",
+      "exampleTranslation": "Wir haben die Schlüssel gefunden — zum Glück!"
+    }
+  ]
+}

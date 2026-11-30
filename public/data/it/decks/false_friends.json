@@ -1,0 +1,136 @@
+{
+  "id": "false_friends",
+  "title": "Falsche Freunde (DE ↔ IT)",
+  "cards": [
+    {
+      "id": "ff_camera",
+      "tag": "Achtung",
+      "front": "la camera",
+      "subtitle": "Klingt wie Kamera, ist aber…",
+      "back": "das Zimmer (besonders Schlaf-/Hotelzimmer)",
+      "fields": [
+        { "label": "Fotoapparat", "value": "la macchina fotografica" },
+        { "label": "Typisch", "value": "una camera doppia" }
+      ],
+      "example": "La nostra camera è al terzo piano.",
+      "exampleTranslation": "Unser Zimmer ist im dritten Stock."
+    },
+    {
+      "id": "ff_caldo",
+      "tag": "Achtung",
+      "front": "caldo",
+      "subtitle": "Klingt wie kalt, ist das Gegenteil!",
+      "back": "warm / heiß",
+      "fields": [
+        { "label": "Kalt heißt", "value": "freddo" },
+        { "label": "Es ist heiß", "value": "Fa caldo." }
+      ],
+      "example": "Oggi fa molto caldo, beviamo qualcosa di fresco.",
+      "exampleTranslation": "Heute ist es sehr heiß, trinken wir etwas Kühles."
+    },
+    {
+      "id": "ff_bravo",
+      "tag": "Achtung",
+      "front": "bravo / brava",
+      "subtitle": "Nicht „brav/artig“!",
+      "back": "gut / fähig / tüchtig",
+      "fields": [
+        { "label": "Kompliment", "value": "Sei molto bravo in cucina!" },
+        { "label": "Artig (Kind)", "value": "buono / educato" }
+      ],
+      "example": "È un medico molto bravo.",
+      "exampleTranslation": "Er ist ein sehr guter Arzt."
+    },
+    {
+      "id": "ff_parenti",
+      "tag": "Achtung",
+      "front": "i parenti",
+      "subtitle": "Nicht nur die Eltern!",
+      "back": "die Verwandten",
+      "fields": [
+        { "label": "Eltern heißen", "value": "i genitori" },
+        { "label": "Familie", "value": "la famiglia" }
+      ],
+      "example": "A Natale visitiamo tutti i parenti.",
+      "exampleTranslation": "An Weihnachten besuchen wir alle Verwandten."
+    },
+    {
+      "id": "ff_pronto",
+      "tag": "Telefon",
+      "front": "pronto",
+      "subtitle": "Mehr als nur „sofort“",
+      "back": "bereit / fertig · am Telefon: „Hallo?“",
+      "fields": [
+        { "label": "Am Telefon", "value": "Pronto, chi parla?" },
+        { "label": "Im Alltag", "value": "La cena è pronta!" }
+      ],
+      "example": "Sei pronto? Tra dieci minuti usciamo.",
+      "exampleTranslation": "Bist du fertig? In zehn Minuten gehen wir los."
+    },
+    {
+      "id": "ff_regalo",
+      "tag": "Achtung",
+      "front": "il regalo",
+      "subtitle": "Kein Möbelstück!",
+      "back": "das Geschenk",
+      "fields": [
+        { "label": "Regal heißt", "value": "lo scaffale" },
+        { "label": "Schenken", "value": "regalare" }
+      ],
+      "example": "Cerco un piccolo regalo per mia sorella.",
+      "exampleTranslation": "Ich suche ein kleines Geschenk für meine Schwester."
+    },
+    {
+      "id": "ff_fastidio",
+      "tag": "Achtung",
+      "front": "il fastidio",
+      "subtitle": "Hat nichts mit Fasten zu tun",
+      "back": "Störung / Unannehmlichkeit",
+      "fields": [
+        { "label": "Höflich fragen", "value": "Le dà fastidio se…?" },
+        { "label": "Nervig", "value": "fastidioso" }
+      ],
+      "example": "Ti dà fastidio se apro la finestra?",
+      "exampleTranslation": "Stört es dich, wenn ich das Fenster öffne?"
+    },
+    {
+      "id": "ff_gusto",
+      "tag": "Eisdiele",
+      "front": "il gusto",
+      "subtitle": "Wichtig in der Gelateria!",
+      "back": "der Geschmack / die Eissorte",
+      "fields": [
+        { "label": "Eis bestellen", "value": "Un cono con due gusti" },
+        { "label": "Beispiele", "value": "pistacchio, limone, nocciola" }
+      ],
+      "example": "Vorrei una coppetta con due gusti: pistacchio e stracciatella.",
+      "exampleTranslation": "Ich hätte gern einen Becher mit zwei Sorten: Pistazie und Stracciatella."
+    },
+    {
+      "id": "ff_fame",
+      "tag": "Achtung",
+      "front": "la fame",
+      "subtitle": "Nicht Englisch „fame“ (Ruhm)!",
+      "back": "der Hunger",
+      "fields": [
+        { "label": "Ich habe Hunger", "value": "Ho fame." },
+        { "label": "Durst", "value": "Ho sete." }
+      ],
+      "example": "Ho una fame incredibile, mangiamo qualcosa!",
+      "exampleTranslation": "Ich habe riesigen Hunger, essen wir etwas!"
+    },
+    {
+      "id": "ff_cantina",
+      "tag": "Achtung",
+      "front": "la cantina",
+      "subtitle": "Keine Betriebskantine!",
+      "back": "der Keller / Weinkeller",
+      "fields": [
+        { "label": "Kantine/Mensa", "value": "la mensa" },
+        { "label": "Weingut", "value": "la cantina vinicola" }
+      ],
+      "example": "La bicicletta è giù in cantina.",
+      "exampleTranslation": "Das Fahrrad steht unten im Keller."
+    }
+  ]
+}

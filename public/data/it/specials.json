@@ -1,0 +1,242 @@
+{
+  "moduleId": "specials",
+  "lessons": {
+    "magic_words": {
+      "vocabulary": [
+        { "term": "Allora", "translation": "Also / Nun gut / Dann", "grammar": "Partikel", "example": "Allora, da dove cominciamo?" },
+        { "term": "Dai!", "translation": "Komm schon! / Ach echt?", "grammar": "Partikel", "example": "Dai, vieni anche tu!" },
+        { "term": "Ecco", "translation": "Hier bitte / Genau!", "grammar": "Partikel", "example": "Ecco il caffè!" },
+        { "term": "Magari!", "translation": "Schön wär's! / Sehr gern!", "grammar": "Partikel", "example": "Andiamo al mare? — Magari!" },
+        { "term": "Boh", "translation": "Keine Ahnung (locker)", "grammar": "Umgangsspr.", "example": "Chi lo sa? Boh!" },
+        { "term": "Comunque", "translation": "Jedenfalls / Trotzdem", "grammar": "Verbinder", "example": "Comunque, grazie mille!" }
+      ],
+      "content": [
+        {
+          "id": "sp_mw_t1",
+          "type": "theory",
+          "badge": "Kling wie Einheimische",
+          "title": "6 Zauberwörter für echte Gespräche",
+          "intro": "Wenn du Italienern zuhörst, fallen dir sofort diese kleinen Wörter auf. Sie geben dir Zeit zum Nachdenken und lassen dein Italienisch sofort lebendig klingen!",
+          "points": [
+            "Tippe auf die Karte, um die Bedeutung und ein Beispiel zu sehen.",
+            "Drücke „Noch mal“, wenn du eine Karte gleich noch einmal wiederholen willst."
+          ]
+        },
+        {
+          "id": "sp_mw_f1",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Allora…",
+          "phonetic": "al-lo-ra",
+          "back": "Also… / Nun gut…",
+          "example": "Allora, cosa prendiamo da bere?",
+          "exampleTranslation": "Also, was nehmen wir zu trinken?"
+        },
+        {
+          "id": "sp_mw_f2",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Dai!",
+          "phonetic": "dai",
+          "back": "Komm schon! / Na los!",
+          "example": "Dai, restiamo ancora dieci minuti!",
+          "exampleTranslation": "Komm schon, bleiben wir noch zehn Minuten!"
+        },
+        {
+          "id": "sp_mw_f3",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Ecco!",
+          "phonetic": "ek-ko",
+          "back": "Hier bitte / Genau das!",
+          "example": "Ecco il tuo biglietto.",
+          "exampleTranslation": "Hier bitte, dein Ticket."
+        },
+        {
+          "id": "sp_mw_f4",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Magari!",
+          "phonetic": "ma-ga-ri",
+          "back": "Wäre das schön! / Sehr gern!",
+          "example": "Vuoi un po' di gelato? — Magari!",
+          "exampleTranslation": "Willst du etwas Eis? — Aber sehr gern!"
+        },
+        {
+          "id": "sp_mw_f5",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Boh",
+          "phonetic": "bo",
+          "back": "Keine Ahnung (nur locker!)",
+          "example": "A che ora apre? — Boh, controlliamo online.",
+          "exampleTranslation": "Wann macht es auf? — Keine Ahnung, schauen wir online."
+        },
+        {
+          "id": "sp_mw_f6",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Comunque",
+          "phonetic": "ko-mun-kwe",
+          "back": "Jedenfalls / Wie auch immer",
+          "example": "Comunque ci sentiamo domani!",
+          "exampleTranslation": "Jedenfalls hören wir uns morgen!"
+        }
+      ]
+    },
+    "reactions": {
+      "vocabulary": [
+        { "term": "Meno male!", "translation": "Zum Glück!", "grammar": "Reaktion", "example": "Non piove più — meno male!" },
+        { "term": "Ma dai!", "translation": "Echt jetzt?! / Ach was!", "grammar": "Reaktion", "example": "Ho incontrato Marco a Parigi. — Ma dai!" },
+        { "term": "Peccato!", "translation": "Schade!", "grammar": "Reaktion", "example": "È chiuso oggi? Peccato!" },
+        { "term": "Non ci credo!", "translation": "Das glaub ich nicht!", "grammar": "Reaktion", "example": "Hai trovato le chiavi? Non ci credo!" },
+        { "term": "Ci mancherebbe!", "translation": "Selbstverständlich! / Keine Ursache!", "grammar": "Höflich", "example": "Grazie per il passaggio! — Ci mancherebbe!" }
+      ],
+      "content": [
+        {
+          "id": "sp_re_t1",
+          "type": "theory",
+          "badge": "Aktiv zuhören",
+          "title": "Spontan reagieren wie Muttersprachler",
+          "intro": "Gute Gespräche bestehen zur Hälfte aus kurzen Reaktionen. Mit diesen 6 Ausdrücken zeigst du sofort Empathie, Staunen oder Erleichterung."
+        },
+        {
+          "id": "sp_re_f1",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Meno male!",
+          "phonetic": "me-no ma-le",
+          "back": "Zum Glück! / Gott sei Dank!",
+          "example": "Il treno è arrivato in orario, meno male!",
+          "exampleTranslation": "Der Zug kam pünktlich, zum Glück!"
+        },
+        {
+          "id": "sp_re_f2",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Ma dai!",
+          "phonetic": "ma dai",
+          "back": "Echt jetzt?! / Unglaublich!",
+          "example": "Parli italiano da tre mesi? Ma dai, sei bravissimo!",
+          "exampleTranslation": "Du sprichst seit drei Monaten Italienisch? Echt jetzt, mega gut!"
+        },
+        {
+          "id": "sp_re_f3",
+          "type": "flashcard",
+          "difficulty": 1,
+          "front": "Peccato!",
+          "phonetic": "pek-ka-to",
+          "back": "Schade!",
+          "example": "Non puoi venire stasera? Peccato!",
+          "exampleTranslation": "Du kannst heute Abend nicht kommen? Schade!"
+        },
+        {
+          "id": "sp_re_f4",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Non importa",
+          "phonetic": "non im-por-ta",
+          "back": "Macht nichts / Egal",
+          "example": "Ho dimenticato l'ombrello. — Non importa, smette subito.",
+          "exampleTranslation": "Ich habe den Schirm vergessen. — Macht nichts, es hört gleich auf."
+        },
+        {
+          "id": "sp_re_f5",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Assolutamente sì!",
+          "phonetic": "as-so-lu-ta-men-te sì",
+          "back": "Auf jeden Fall! / Absolut!",
+          "example": "Ti è piaciuta Firenze? — Assolutamente sì!",
+          "exampleTranslation": "Hat dir Florenz gefallen? — Auf jeden Fall!"
+        },
+        {
+          "id": "sp_re_f6",
+          "type": "flashcard",
+          "difficulty": 2,
+          "front": "Ci mancherebbe!",
+          "phonetic": "tschi man-ke-reb-be",
+          "back": "Aber selbstverständlich! / Gern doch!",
+          "example": "Scusa il disturbo! — Ci mancherebbe!",
+          "exampleTranslation": "Entschuldige die Störung! — Aber wo denkst du hin!"
+        }
+      ]
+    },
+    "food_culture": {
+      "vocabulary": [
+        { "term": "il coperto", "translation": "Gedeck-Pauschale im Restaurant", "grammar": "m.", "example": "Il coperto è di due euro." },
+        { "term": "pagare alla romana", "translation": "die Rechnung durch alle teilen", "grammar": "Phrase", "example": "Facciamo alla romana?" },
+        { "term": "Faccio io", "translation": "Ich übernehme / Geht auf mich", "grammar": "Phrase", "example": "No, dai, il caffè lo pago io — faccio io!" },
+        { "term": "caffè lungo / ristretto", "translation": "verlängerter / sehr kurzer Espresso", "grammar": "m.", "example": "Un caffè ristretto, per favore." },
+        { "term": "acqua naturale / frizzante", "translation": "stilles / sprudelndes Wasser", "grammar": "f.", "example": "Una bottiglia d'acqua naturale." }
+      ],
+      "content": [
+        {
+          "id": "sp_fc_t1",
+          "type": "theory",
+          "badge": "Kultur-Insider",
+          "title": "Kaffee, Wasser & Bezahlen ohne Missverständnisse",
+          "intro": "Mit diesen vier ungeschriebenen Regeln fühlst du dich in jeder Bar und Trattoria wie zu Hause:",
+          "examples": [
+            { "target": "Un caffè normale / lungo / macchiato", "native": "Espresso / verlängert / mit Milchschaum", "note": "Cappuccino meist vor 11 Uhr" },
+            { "target": "Acqua naturale o frizzante?", "native": "Stilles Wasser oder mit Kohlensäure?" },
+            { "target": "Il coperto", "native": "Gedeck-Gebühr (Brot, Besteck, Tischdecke)", "note": "völlig normal, kein Touristen-Trick!" },
+            { "target": "Facciamo alla romana?", "native": "Teilen wir die Rechnung einfach gleichmäßig auf?" }
+          ]
+        },
+        {
+          "id": "sp_fc_c1",
+          "type": "choice",
+          "difficulty": 1,
+          "promptLabel": "Auf der Rechnung steht „Coperto: 2,50 €“",
+          "prompt": "Was bedeutet „Coperto“ in Italien?",
+          "options": [
+            "Die reguläre Gedeck-Pauschale pro Person (Tisch, Brot, Service)",
+            "Ein Fehler – man sollte es sofort reklamieren",
+            "Eine Gebühr für Kartenzahlung",
+            "Ein automatisches Trinkgeld von 25 %"
+          ],
+          "answer": "Die reguläre Gedeck-Pauschale pro Person (Tisch, Brot, Service)",
+          "explanation": "Das „Coperto“ steht auf jeder Speisekarte und ist in Italien ganz normal."
+        },
+        {
+          "id": "sp_fc_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "In der Trattoria nach dem Essen mit 4 Freunden",
+          "speaker": "Freund am Tisch",
+          "incoming": {
+            "target": "Ecco il conto: sono ottanta euro in quattro. Facciamo alla romana?",
+            "native": "Hier ist die Rechnung: 80 Euro zu viert. Machen wir es „alla romana“?"
+          },
+          "prompt": "Was schlägt er vor?",
+          "options": [
+            { "text": "Die Rechnung einfach durch 4 teilen (20 € pro Person)." },
+            { "text": "Jeder zahlt einzeln exakt nach Kassenbon." },
+            { "text": "Nur bar zahlen, keine Karte." }
+          ],
+          "answer": "Die Rechnung einfach durch 4 teilen (20 € pro Person).",
+          "explanation": "„Pagare alla romana“ = Gesamtsumme entspannt durch die Anzahl der Personen teilen – in Italien extrem üblich!"
+        },
+        {
+          "id": "sp_fc_d2",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "Am Tisch beim Bestellen der Getränke",
+          "speaker": "Kellner",
+          "incoming": {
+            "target": "Da bere cosa vi porto? Acqua naturale o frizzante?",
+            "native": "Was bringe ich zu trinken? Stilles oder sprudelndes Wasser?"
+          },
+          "prompt": "Bestelle eine Flasche stilles Wasser und einen halben Liter Hauswein.",
+          "options": [
+            { "text": "Una bottiglia d'acqua naturale e mezzo litro di vino della casa, grazie.", "translation": "Eine Flasche stilles Wasser und einen halben Liter Hauswein, danke." },
+            { "text": "Un cappuccino con zucchero, grazie.", "translation": "Einen Cappuccino mit Zucker, danke." },
+            { "text": "Do solo un'occhiata, grazie.", "translation": "Ich schaue mich nur um, danke." }
+          ],
+          "answer": "Una bottiglia d'acqua naturale e mezzo litro di vino della casa, grazie."
+        }
+      ]
+    }
+  }
+}

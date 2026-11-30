@@ -1,0 +1,162 @@
+{
+  "id": "survival_phrases",
+  "title": "Sofort-Sätze für jede Situation",
+  "cards": [
+    {
+      "id": "sp_1",
+      "tag": "Verstehen",
+      "front": "Può ripetere più lentamente?",
+      "subtitle": "Höflich (Sie-Form)",
+      "back": "Können Sie das langsamer wiederholen?",
+      "fields": [
+        { "label": "Locker (Du)", "value": "Puoi ripetere più lentamente?" },
+        { "label": "Schlüsselwort", "value": "lentamente = langsam" }
+      ],
+      "example": "Scusi, non ho capito. Può ripetere più lentamente?",
+      "exampleTranslation": "Entschuldigung, ich habe nicht verstanden. Können Sie es langsamer wiederholen?"
+    },
+    {
+      "id": "sp_2",
+      "tag": "Lernen",
+      "front": "Come si dice … in italiano?",
+      "subtitle": "Im Gespräch nachfragen",
+      "back": "Wie sagt man … auf Italienisch?",
+      "fields": [
+        { "label": "Alternative", "value": "Cosa significa…? (Was bedeutet…?)" },
+        { "label": "Tonfall", "value": "immer höflich" }
+      ],
+      "example": "Scusa, cosa significa questa parola?",
+      "exampleTranslation": "Entschuldige, was bedeutet dieses Wort?"
+    },
+    {
+      "id": "sp_3",
+      "tag": "Unterwegs",
+      "front": "Mi scusi, può aiutarmi?",
+      "subtitle": "Um Hilfe bitten",
+      "back": "Entschuldigung, können Sie mir helfen?",
+      "fields": [
+        { "label": "Locker (Du)", "value": "Scusa, puoi aiutarmi?" },
+        { "label": "Endung", "value": "-mi = mir" }
+      ],
+      "example": "Mi scusi, può aiutarmi a trovare questo indirizzo?",
+      "exampleTranslation": "Entschuldigung, können Sie mir helfen, diese Adresse zu finden?"
+    },
+    {
+      "id": "sp_4",
+      "tag": "Einkaufen",
+      "front": "Do solo un'occhiata, grazie.",
+      "subtitle": "Im Laden stöbern",
+      "back": "Ich schaue mich nur um, danke.",
+      "fields": [
+        { "label": "Wörtlich", "value": "einen kurzen Blick werfen" },
+        { "label": "Situation", "value": "Bekleidung / Markt" }
+      ],
+      "example": "Buongiorno! Do solo un'occhiata, grazie.",
+      "exampleTranslation": "Guten Tag! Ich schaue mich nur um, danke."
+    },
+    {
+      "id": "sp_5",
+      "tag": "Kasse",
+      "front": "Posso pagare con la carta?",
+      "subtitle": "Kartenzahlung",
+      "back": "Kann ich mit Karte zahlen?",
+      "fields": [
+        { "label": "Gegenteil", "value": "in contanti (bar)" },
+        { "label": "Beleg", "value": "lo scontrino" }
+      ],
+      "example": "Scusi, posso pagare con la carta o solo in contanti?",
+      "exampleTranslation": "Entschuldigung, kann ich mit Karte zahlen oder nur bar?"
+    },
+    {
+      "id": "sp_6",
+      "tag": "Entschuldigung",
+      "front": "Scusa il ritardo!",
+      "subtitle": "Wenn du zu spät kommst",
+      "back": "Entschuldige die Verspätung!",
+      "fields": [
+        { "label": "Höflich (Sie)", "value": "Mi scusi per il ritardo." },
+        { "label": "Grund", "value": "C'era traffico (Es war Stau)." }
+      ],
+      "example": "Scusa il ritardo, il treno era fermo!",
+      "exampleTranslation": "Sorry für die Verspätung, der Zug stand still!"
+    },
+    {
+      "id": "sp_7",
+      "tag": "Reaktion",
+      "front": "Non c'è problema.",
+      "subtitle": "Locker & freundlich",
+      "back": "Kein Problem.",
+      "fields": [
+        { "label": "Noch natürlicher", "value": "Nessun problema / Figurati!" },
+        { "label": "Einsatz", "value": "Antwort auf Danke / Sorry" }
+      ],
+      "example": "Tranquillo, non c'è problema, aspetto qui.",
+      "exampleTranslation": "Ganz entspannt, kein Problem, ich warte hier."
+    },
+    {
+      "id": "sp_8",
+      "tag": "Alltag",
+      "front": "Ho bisogno di…",
+      "subtitle": "Dringend etwas brauchen",
+      "back": "Ich brauche…",
+      "fields": [
+        { "label": "Mit Verb", "value": "Ho bisogno di riposare." },
+        { "label": "Mit Nomen", "value": "Ho bisogno di un caricabatterie." }
+      ],
+      "example": "Ho bisogno di una farmacia aperta.",
+      "exampleTranslation": "Ich brauche eine geöffnete Apotheke."
+    },
+    {
+      "id": "sp_9",
+      "tag": "Restaurant",
+      "front": "Cosa mi consiglia?",
+      "subtitle": "Nach einer Empfehlung fragen",
+      "back": "Was empfehlen Sie mir?",
+      "fields": [
+        { "label": "Locker (Du)", "value": "Cosa mi consigli?" },
+        { "label": "Typische Antwort", "value": "Le consiglio la pasta…" }
+      ],
+      "example": "È tutto invitante, cosa mi consiglia oggi?",
+      "exampleTranslation": "Alles klingt toll, was empfehlen Sie mir heute?"
+    },
+    {
+      "id": "sp_10",
+      "tag": "Allergie",
+      "front": "Sono allergico / allergica a…",
+      "subtitle": "Essen & Apotheke",
+      "back": "Ich bin allergisch gegen…",
+      "fields": [
+        { "label": "Alternative", "value": "Senza glutine / senza lattosio" },
+        { "label": "Nachfrage", "value": "Contiene noci? (Enthält es Nüsse?)" }
+      ],
+      "example": "Scusi, sono allergica alle noci.",
+      "exampleTranslation": "Entschuldigung, ich bin allergisch gegen Nüsse."
+    },
+    {
+      "id": "sp_11",
+      "tag": "ÖPNV",
+      "front": "È questo il treno per…?",
+      "subtitle": "Kurz vorm Einsteigen checken",
+      "back": "Ist das der Zug nach…?",
+      "fields": [
+        { "label": "Bus", "value": "Questo autobus va in centro?" },
+        { "label": "Gleis", "value": "il binario" }
+      ],
+      "example": "Scusi, è questo il treno per Firenze?",
+      "exampleTranslation": "Entschuldigung, ist das der Zug nach Florenz?"
+    },
+    {
+      "id": "sp_12",
+      "tag": "Abschied",
+      "front": "Buona giornata!",
+      "subtitle": "Warmherziger Abschied tagsüber",
+      "back": "Schönen Tag noch!",
+      "fields": [
+        { "label": "Abends", "value": "Buona serata!" },
+        { "label": "Wochenende", "value": "Buon fine settimana!" }
+      ],
+      "example": "Grazie mille e buona giornata!",
+      "exampleTranslation": "Vielen Dank und noch einen schönen Tag!"
+    }
+  ]
+}

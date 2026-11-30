@@ -1,0 +1,231 @@
+import { useState, useMemo } from 'react';
+import {
+  Award,
+  BarChart3,
+  BookOpen,
+  Flame,
+  Gauge,
+  RotateCcw,
+  Star,
+  Volume2,
+} from 'lucide-react';
+import { ProgressBar } from '../common/ProgressBar.jsx';
+import { ConfirmModal } from '../common/ConfirmModal.jsx';
+
+export function ProfileView({
+  language,
+  manifest,
+  completedLessons,
+  xp,
+  streak,
+  topMistakes,
+  preferences,
+  onTogglePreference,
+  onResetProgress,
+}) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const totalCoreLessons = useMemo(() => {
+    if (!manifest?.modules) return 0;
+    return manifest.modules
+      .filter((m) => m.variant !== 'special')
+      .reduce((acc, mod) => acc + mod.lessons.length, 0);
+  }, [manifest]);
+
+  const completedCoreCount = useMemo(() => {
+    if (!manifest?.modules) return completedLessons.length;
+    const coreIds = new Set();
+    manifest.modules
+      .filter((m) => m.variant !== 'special')
+      .forEach((mod) => {
+        mod.lessons.forEach((l) => coreIds.add(`${mod.id}_${l.id}`));
+      });
+    return completedLessons.filter((id) => coreIds.has(id)).length;
+  }, [manifest, completedLessons]);
+
+  const progressPercent =
+    totalCoreLessons > 0
+      ? Math.min(100, Math.round((completedCoreCount / totalCoreLessons) * 100))
+      : 0;
+
+  const currentSkill = useMemo(() => {
+    const levels = language.skillLevels || [];
+    return (
+      levels.find((lvl) => completedCoreCount >= lvl.minLessons) ||
+      levels[levels.length - 1] || {
+        title: 'Unterwegs',
+        description: 'Jeder Satz bringt dich weiter.',
+      }
+    );
+  }, [language.skillLevels, completedCoreCount]);
+
+  return (
+    <div className="view-scroll view-scroll--flush no-scrollbar animate-enter">
+      <header className="profile-banner">
+        {Array.isArray(language.ribbonColors) && language.ribbonColors.length === 3 && (
+          <div className="hero-card__ribbon" aria-hidden="true">
+            <span style={{ backgroundColor: language.ribbonColors[0] }} />
+            <span style={{ backgroundColor: language.ribbonColors[1] }} />
+            <span style={{ backgroundColor: language.ribbonColors[2] }} />
+          </div>
+        )}
+        <div className="profile-banner__eyebrow">Dein Profil · {language.targetLanguage.name}</div>
+        <h1 className="profile-banner__title">Lernfortschritt</h1>
+        <p className="profile-banner__sub">Kleine Schritte jeden Tag machen den Unterschied.</p>
+      </header>
+
+      <div className="profile-body">
+        <section className="surface-card level-card">
+          <div className="level-card__icon" aria-hidden="true">
+            <Award size={23} />
+          </div>
+          <div>
+            <div className="level-card__eyebrow">Aktuelle Stufe</div>
+            <h2 className="level-card__title">{currentSkill.title}</h2>
+            <p className="level-card__desc">{currentSkill.description}</p>
+          </div>
+        </section>
+
+        <section className="kpi-grid" aria-label="Kennzahlen">
+          <div className="kpi-card">
+            <div className="kpi-card__icon kpi-card__icon--xp">
+              <Star size={20} fill="currentColor" />
+            </div>
+            <div className="kpi-card__value">{xp}</div>
+            <div className="kpi-card__label">Gesamt XP</div>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-card__icon kpi-card__icon--streak">
+              <Flame size={20} fill="currentColor" />
+            </div>
+            <div className="kpi-card__value">{streak}</div>
+            <div className="kpi-card__label">Tage Streak</div>
+          </div>
+        </section>
+
+        <section className="surface-card">
+          <div className="card-head-row">
+            <div>
+              <h2 className="card-title">
+                <BookOpen size={18} style={{ color: 'var(--accent)' }} />
+                <span>Lernplan</span>
+              </h2>
+              <p className="card-subtitle">{language.ui.progressSubtitle}</p>
+            </div>
+            <div className="card-percent">{progressPercent}%</div>
+          </div>
+
+          <ProgressBar value={progressPercent} trackVariant="thick" variant="success" />
+
+          <div
+            style={{
+              marginTop: '10px',
+              textAlign: 'right',
+              fontSize: '0.77rem',
+              color: 'var(--ink-muted)',
+              fontWeight: 700,
+            }}
+          >
+            {completedCoreCount} von {totalCoreLessons} Lektionen abgeschlossen
+          </div>
+        </section>
+
+        {topMistakes.length > 0 && (
+          <section className="surface-card">
+            <h2 className="card-title">
+              <BarChart3 size={18} style={{ color: 'var(--danger)' }} />
+              <span>Häufigste Stolperstellen</span>
+            </h2>
+
+            <div className="mistake-list">
+              {topMistakes.map((item) => (
+                <div key={item.id}>
+                  <div className="mistake-row__top">
+                    <span className="mistake-row__label">{item.label}</span>
+                    <span className="mistake-row__count">{item.count}×</span>
+                  </div>
+                  <ProgressBar value={Math.min(100, item.count * 20)} variant="danger" />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="settings-group">
+          <div className="settings-label">Einstellungen</div>
+
+          <button
+            type="button"
+            onClick={() => onTogglePreference('slowSpeech')}
+            className="setting-row"
+          >
+            <div className="setting-row__left">
+              <div className="setting-icon">
+                <Gauge size={18} />
+              </div>
+              <div>
+                <div className="setting-title">Langsamere Sprachausgabe</div>
+                <div className="setting-desc">Deutlicheres Tempo zum Mitsprechen</div>
+              </div>
+            </div>
+            <span className={`toggle-chip ${preferences.slowSpeech ? 'is-on' : ''}`}>
+              {preferences.slowSpeech ? 'Langsam' : 'Normal'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onTogglePreference('soundEffects')}
+            className="setting-row"
+          >
+            <div className="setting-row__left">
+              <div className="setting-icon">
+                <Volume2 size={18} />
+              </div>
+              <div>
+                <div className="setting-title">Feedback-Töne</div>
+                <div className="setting-desc">Dezente Klänge bei richtigen Antworten</div>
+              </div>
+            </div>
+            <span className={`toggle-chip ${preferences.soundEffects ? 'is-on' : ''}`}>
+              {preferences.soundEffects ? 'An' : 'Aus'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setConfirmOpen(true)}
+            className="setting-row setting-row--danger"
+          >
+            <div className="setting-row__left">
+              <div className="setting-icon setting-icon--danger">
+                <RotateCcw size={18} />
+              </div>
+              <div>
+                <div className="setting-title">Fortschritt zurücksetzen</div>
+                <div className="setting-desc">
+                  Löscht alle XP, Lektionen und Statistiken für {language.targetLanguage.name}.
+                </div>
+              </div>
+            </div>
+          </button>
+        </section>
+      </div>
+
+      <ConfirmModal
+        open={confirmOpen}
+        title="Fortschritt zurücksetzen?"
+        description={`Alle gespeicherten Lektionen, XP, Streaks und Fehlerstatistiken für ${language.targetLanguage.name} werden unwiderruflich gelöscht.`}
+        confirmLabel="Ja, zurücksetzen"
+        cancelLabel="Abbrechen"
+        danger
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => {
+          onResetProgress();
+          setConfirmOpen(false);
+        }}
+      />
+    </div>
+  );
+}

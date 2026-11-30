@@ -1,0 +1,472 @@
+{
+  "moduleId": "module_2",
+  "lessons": {
+    "day_7": {
+      "vocabulary": [
+        { "term": "Cerco…", "translation": "Ich suche…", "grammar": "Verb", "example": "Scusi, cerco dell'olio d'oliva." },
+        { "term": "Avete…?", "translation": "Haben Sie…? (im Laden)", "grammar": "Verb", "example": "Avete del pane fresco?" },
+        { "term": "un etto", "translation": "100 Gramm (Markt & Theke!)", "grammar": "Maß", "example": "Vorrei due etti di prosciutto." },
+        { "term": "mezzo chilo", "translation": "ein halbes Kilo", "grammar": "Maß", "example": "Mezzo chilo di pomodori, grazie." },
+        { "term": "una busta", "translation": "eine Tüte / Einkaufstasche", "grammar": "f.", "example": "Mi serve una busta, per favore." },
+        { "term": "Basta così", "translation": "Das reicht so / Das war alles", "grammar": "Phrase", "example": "Basta così, grazie!" },
+        { "term": "fresco / maturo", "translation": "frisch / reif", "grammar": "Adjektiv", "example": "Sono maturi questi pomodori?" }
+      ],
+      "content": [
+        {
+          "id": "m2_d7_t1",
+          "type": "theory",
+          "badge": "Einkaufen wie Einheimische",
+          "title": "„Un etto“ & Pluralformen",
+          "intro": "An der Käse- oder Wursttheke bestellt in Italien niemand „100 Gramm“, sondern „un etto“ (200 g = due etti). Und die Mehrzahl ist super regelmäßig:",
+          "examples": [
+            { "target": "il pomodoro → i pomodori", "native": "die Tomate → die Tomaten", "note": "-o wird zu -i" },
+            { "target": "la mela → le mele", "native": "der Apfel → die Äpfel", "note": "-a wird zu -e" },
+            { "target": "due etti di parmigiano", "native": "200 Gramm Parmesan", "note": "un etto = 100 g" },
+            { "target": "Basta così, grazie!", "native": "Das war alles, danke!", "note": "wenn nach „Altro?“ gefragt wird" }
+          ]
+        },
+        {
+          "id": "m2_d7_c1",
+          "type": "choice",
+          "difficulty": 1,
+          "promptLabel": "Markt-Praxis",
+          "targetText": "Vorrei tre etti di prosciutto.",
+          "audioText": "Vorrei tre etti di prosciutto.",
+          "prompt": "Wie viel Schinken bestellst du damit?",
+          "options": ["300 Gramm", "3 Kilo", "3 Scheiben", "130 Gramm"],
+          "answer": "300 Gramm",
+          "explanation": "1 etto = 100 Gramm → tre etti = 300 Gramm."
+        },
+        {
+          "id": "m2_d7_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "Am Gemüsestand",
+          "speaker": "Markthändler",
+          "incoming": {
+            "target": "Ecco mezzo chilo di pomodori. Desidera qualcos'altro?",
+            "native": "Hier ein halbes Kilo Tomaten. Möchten Sie noch etwas?"
+          },
+          "prompt": "Du brauchst nichts mehr, nur noch eine Tüte.",
+          "options": [
+            { "text": "Basta così, grazie. Solo una busta, per favore.", "translation": "Das reicht so, danke. Nur eine Tüte, bitte." },
+            { "text": "Sì, sono qui in vacanza.", "translation": "Ja, ich bin im Urlaub hier." },
+            { "text": "Dov'è la stazione?", "translation": "Wo ist der Bahnhof?" }
+          ],
+          "answer": "Basta così, grazie. Solo una busta, per favore."
+        },
+        {
+          "id": "m2_d7_s1",
+          "type": "sentence",
+          "difficulty": 2,
+          "prompt": "Haben Sie frisches Brot?",
+          "targetText": "Avete del pane fresco?",
+          "blocks": ["Avete", "del", "pane", "fresco?", "una", "busta"],
+          "solution": ["Avete", "del", "pane", "fresco?"],
+          "tip": "In Geschäften spricht man das Team oft im Plural mit „Avete…?“ (Habt ihr / Haben Sie) an."
+        },
+        {
+          "id": "m2_d7_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Ich hätte gern ein halbes Kilo Tomaten.",
+          "targetText": "Vorrei mezzo chilo di pomodori.",
+          "blocks": ["Vorrei", "mezzo", "chilo", "di", "pomodori", "etto", "pomodoro"],
+          "solution": ["Vorrei", "mezzo", "chilo", "di", "pomodori"]
+        }
+      ]
+    },
+    "day_8": {
+      "vocabulary": [
+        { "term": "Che ore sono?", "translation": "Wie spät ist es?", "grammar": "Frage", "example": "Scusa, che ore sono?" },
+        { "term": "A che ora…?", "translation": "Um wie viel Uhr…?", "grammar": "Frage", "example": "A che ora apre il museo?" },
+        { "term": "apre / chiude", "translation": "öffnet / schließt", "grammar": "Verb", "example": "La farmacia chiude alle otto." },
+        { "term": "alle otto e mezza", "translation": "um halb neun (8:30)", "grammar": "Zeit", "example": "Ci vediamo alle otto e mezza." },
+        { "term": "stamattina / stasera", "translation": "heute Morgen / heute Abend", "grammar": "Zeit", "example": "Cosa fai stasera?" },
+        { "term": "domani", "translation": "morgen", "grammar": "Zeit", "example": "Partiamo domani mattina." },
+        { "term": "tra dieci minuti", "translation": "in zehn Minuten", "grammar": "Zeit", "example": "Arrivo tra dieci minuti." }
+      ],
+      "content": [
+        {
+          "id": "m2_d8_t1",
+          "type": "theory",
+          "badge": "Keine Verwechslung mehr!",
+          "title": "Uhrzeiten: „otto e mezza“ = 8:30!",
+          "intro": "Anders als im Deutschen zählt Italienisch immer nach vorne: „otto e mezza“ ist 8 Uhr + ein halbes = 8:30 (nicht 7:30!).",
+          "examples": [
+            { "target": "Sono le nove e un quarto.", "native": "Es ist Viertel nach neun (9:15)." },
+            { "target": "Alle sette e mezza.", "native": "Um halb acht (7:30).", "note": "alle = um" },
+            { "target": "A che ora chiude il supermercato?", "native": "Um wie viel Uhr schließt der Supermarkt?" },
+            { "target": "Apre lunedì alle nove.", "native": "Es öffnet Montag um neun." }
+          ],
+          "tip": "Für 1 Uhr steht Einzahl: „È l'una“ / „All'una“. Ab 2 Uhr immer Plural: „Sono le due“, „Alle tre“."
+        },
+        {
+          "id": "m2_d8_c1",
+          "type": "choice",
+          "difficulty": 2,
+          "promptLabel": "Uhrzeit richtig übersetzen",
+          "targetText": "Il ristorante apre alle sette e mezza.",
+          "audioText": "Il ristorante apre alle sette e mezza.",
+          "prompt": "Wann öffnet das Restaurant?",
+          "options": ["Um 19:30 Uhr", "Um 18:30 Uhr", "Um 17:30 Uhr", "Um 19:15 Uhr"],
+          "answer": "Um 19:30 Uhr",
+          "explanation": "sette e mezza = sieben und eine halbe Stunde = 7:30 / 19:30!"
+        },
+        {
+          "id": "m2_d8_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "Vor einem kleinen Geschäft in der Mittagspause",
+          "speaker": "Inhaberin",
+          "incoming": {
+            "target": "Adesso chiudiamo per la pausa pranzo, riapriamo alle quattro!",
+            "native": "Jetzt schließen wir für die Mittagspause, wir öffnen wieder um vier!"
+          },
+          "prompt": "Wann kannst du wiederkommen?",
+          "options": [
+            { "text": "Um 16 Uhr nachmittags" },
+            { "text": "Erst morgen früh" },
+            { "text": "In vier Minuten" }
+          ],
+          "answer": "Um 16 Uhr nachmittags",
+          "explanation": "Viele Läden in Italien machen Mittagspause (pausa pranzo) und öffnen ab 15:30 oder 16:00 Uhr wieder."
+        },
+        {
+          "id": "m2_d8_s1",
+          "type": "sentence",
+          "difficulty": 2,
+          "prompt": "Um wie viel Uhr öffnet das Museum?",
+          "targetText": "A che ora apre il museo?",
+          "blocks": ["A", "che", "ora", "apre", "il", "museo?", "chiude", "quando"],
+          "solution": ["A", "che", "ora", "apre", "il", "museo?"]
+        },
+        {
+          "id": "m2_d8_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Ich komme in zehn Minuten.",
+          "targetText": "Arrivo tra dieci minuti.",
+          "blocks": ["Arrivo", "tra", "dieci", "minuti", "alle", "ore"],
+          "solution": ["Arrivo", "tra", "dieci", "minuti"],
+          "tip": "„Tra“ (oder „fra“) bedeutet bei Zeitangaben immer „in …“ (z. B. tra un'ora = in einer Stunde)."
+        }
+      ]
+    },
+    "day_9": {
+      "vocabulary": [
+        { "term": "un biglietto", "translation": "eine Fahrkarte / ein Ticket", "grammar": "m.", "example": "Vorrei un biglietto per Firenze." },
+        { "term": "andata e ritorno", "translation": "Hin- und Rückfahrt", "grammar": "Phrase", "example": "Solo andata o andata e ritorno?" },
+        { "term": "il binario", "translation": "das Gleis", "grammar": "m.", "example": "Da quale binario parte il treno?" },
+        { "term": "in ritardo", "translation": "verspätet / zu spät", "grammar": "Phrase", "example": "Il treno ha dieci minuti di ritardo." },
+        { "term": "Devo cambiare?", "translation": "Muss ich umsteigen?", "grammar": "Verb", "example": "Devo cambiare treno a Bologna?" },
+        { "term": "la prossima fermata", "translation": "die nächste Haltestelle", "grammar": "f.", "example": "Scendo alla prossima fermata." }
+      ],
+      "content": [
+        {
+          "id": "m2_d9_t1",
+          "type": "theory",
+          "badge": "Zug & Bus souverän nutzen",
+          "title": "„Devo…“ (ich muss) & wichtige Bahn-Wörter",
+          "intro": "Zugfahren in Italien ist super – wenn du diese fünf Begriffe kennst, stresst dich kein Bahnhof mehr.",
+          "examples": [
+            { "target": "Un biglietto di andata e ritorno per Roma.", "native": "Ein Hin- und Rückfahrtticket nach Rom." },
+            { "target": "Da quale binario parte?", "native": "Von welchem Gleis fährt er ab?" },
+            { "target": "Devo cambiare treno?", "native": "Muss ich umsteigen?", "note": "devo = ich muss" },
+            { "target": "Scendo alla prossima fermata.", "native": "Ich steige an der nächsten Haltestelle aus." }
+          ]
+        },
+        {
+          "id": "m2_d9_c1",
+          "type": "choice",
+          "difficulty": 1,
+          "promptLabel": "Durchsage am Bahnhof",
+          "targetText": "Il treno per Venezia parte dal binario sette con quindici minuti di ritardo.",
+          "audioText": "Il treno per Venezia parte dal binario sette con quindici minuti di ritardo.",
+          "prompt": "Was sagt die Durchsage?",
+          "options": [
+            "Zug nach Venedig: Gleis 7, 15 Minuten Verspätung",
+            "Zug nach Venedig: Gleis 15, fällt heute aus",
+            "Zug nach Venedig: Gleis 7, fährt pünktlich ab",
+            "Zug aus Venedig: Gleis 17, 5 Minuten Verspätung"
+          ],
+          "answer": "Zug nach Venedig: Gleis 7, 15 Minuten Verspätung"
+        },
+        {
+          "id": "m2_d9_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "Im vollen Stadtbus",
+          "speaker": "Fahrgast vor der Tür",
+          "incoming": {
+            "target": "Scusi, scende alla prossima fermata?",
+            "native": "Entschuldigung, steigen Sie an der nächsten Haltestelle aus?"
+          },
+          "prompt": "Ja, genau dort musst du raus! Wie antwortest du?",
+          "options": [
+            { "text": "Sì, scendo adesso, grazie!", "translation": "Ja, ich steige jetzt aus, danke!" },
+            { "text": "No, vengo dalla Germania.", "translation": "Nein, ich komme aus Deutschland." },
+            { "text": "Vorrei un biglietto di andata.", "translation": "Ich hätte gern ein Hinfahrtticket." }
+          ],
+          "answer": "Sì, scendo adesso, grazie!"
+        },
+        {
+          "id": "m2_d9_s1",
+          "type": "sentence",
+          "difficulty": 2,
+          "prompt": "Von welchem Gleis fährt der Zug ab?",
+          "targetText": "Da quale binario parte il treno?",
+          "blocks": ["Da", "quale", "binario", "parte", "il", "treno?", "dove", "fermata"],
+          "solution": ["Da", "quale", "binario", "parte", "il", "treno?"]
+        },
+        {
+          "id": "m2_d9_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Muss ich in Florenz umsteigen?",
+          "targetText": "Devo cambiare treno a Firenze?",
+          "blocks": ["Devo", "cambiare", "treno", "a", "Firenze?", "Posso", "in"],
+          "solution": ["Devo", "cambiare", "treno", "a", "Firenze?"],
+          "solutions": [
+            ["Devo", "cambiare", "treno", "a", "Firenze?"],
+            ["Devo", "cambiare", "a", "Firenze?"]
+          ]
+        }
+      ]
+    },
+    "day_10": {
+      "vocabulary": [
+        { "term": "prenotare un tavolo", "translation": "einen Tisch reservieren", "grammar": "Phrase", "example": "Vorrei prenotare un tavolo per stasera." },
+        { "term": "Cosa mi consiglia?", "translation": "Was empfehlen Sie mir?", "grammar": "Frage", "example": "È tutto buono, cosa mi consiglia?" },
+        { "term": "Mi piace / Mi piacciono", "translation": "Ich mag (Einzahl / Mehrzahl)", "grammar": "Verb", "example": "Mi piacciono molto i funghi." },
+        { "term": "vegetariano / senza glutine", "translation": "vegetarisch / glutenfrei", "grammar": "Adjektiv", "example": "Avete piatti vegetariani?" },
+        { "term": "il conto", "translation": "die Rechnung", "grammar": "m.", "example": "Possiamo avere il conto, per favore?" },
+        { "term": "Era tutto buonissimo!", "translation": "Es war alles köstlich!", "grammar": "Kompliment", "example": "Complimenti, era tutto buonissimo!" }
+      ],
+      "content": [
+        {
+          "id": "m2_d10_t1",
+          "type": "theory",
+          "badge": "Mehr als nur „Essen bestellen“",
+          "title": "Reservieren, Vorlieben & „Mi piace“",
+          "intro": "Mit „Mi piace“ (mir gefällt / ich mag) drückst du Vorlieben aus. Achtung: Bei mehreren Dingen wird es zu „Mi piacciono“!",
+          "examples": [
+            { "target": "Vorrei prenotare un tavolo per due alle otto.", "native": "Ich möchte einen Tisch für zwei um acht reservieren." },
+            { "target": "Mi piace il pesce, ma non mi piacciono le olive.", "native": "Ich mag Fisch, aber ich mag keine Oliven." },
+            { "target": "Cosa mi consiglia oggi?", "native": "Was empfehlen Sie mir heute?" },
+            { "target": "Il conto, per favore. Era tutto buonissimo!", "native": "Die Rechnung bitte. Es war alles sehr lecker!" }
+          ]
+        },
+        {
+          "id": "m2_d10_c1",
+          "type": "choice",
+          "difficulty": 2,
+          "promptLabel": "Einzahl vs. Mehrzahl",
+          "prompt": "Welcher Satz ist grammatikalisch richtig für „Ich mag keine Pilze (i funghi)“?",
+          "options": [
+            "Non mi piacciono i funghi.",
+            "Non mi piace i funghi.",
+            "Non sono piaciuto i funghi.",
+            "Non vorrei i funghi piace."
+          ],
+          "answer": "Non mi piacciono i funghi.",
+          "explanation": "„i funghi“ steht im Plural → daher „mi piacciono“ (wörtlich: die Pilze gefallen mir)."
+        },
+        {
+          "id": "m2_d10_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "In einer Osteria in Trastevere",
+          "speaker": "Kellner",
+          "incoming": {
+            "target": "Avete già scelto o preferite qualche minuto in più?",
+            "native": "Haben Sie schon gewählt oder möchten Sie noch ein paar Minuten?"
+          },
+          "prompt": "Du kannst dich nicht entscheiden und bittest um eine Empfehlung.",
+          "options": [
+            { "text": "Non so decidere, cosa mi consiglia?", "translation": "Ich kann mich nicht entscheiden, was empfehlen Sie mir?" },
+            { "text": "Il conto, per favore.", "translation": "Die Rechnung, bitte." },
+            { "text": "Scendo alla prossima fermata.", "translation": "Ich steige an der nächsten Haltestelle aus." }
+          ],
+          "answer": "Non so decidere, cosa mi consiglia?"
+        },
+        {
+          "id": "m2_d10_s1",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Ich möchte einen Tisch für zwei reservieren.",
+          "targetText": "Vorrei prenotare un tavolo per due.",
+          "blocks": ["Vorrei", "prenotare", "un", "tavolo", "per", "due", "il", "conto"],
+          "solution": ["Vorrei", "prenotare", "un", "tavolo", "per", "due"]
+        },
+        {
+          "id": "m2_d10_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Können wir die Rechnung haben, bitte?",
+          "targetText": "Possiamo avere il conto, per favore?",
+          "blocks": ["Possiamo", "avere", "il", "conto,", "per favore?", "Posso", "lo"],
+          "solution": ["Possiamo", "avere", "il", "conto,", "per favore?"]
+        }
+      ]
+    },
+    "day_11": {
+      "vocabulary": [
+        { "term": "una prenotazione", "translation": "eine Reservierung / Buchung", "grammar": "f.", "example": "Ho una prenotazione a nome Meyer." },
+        { "term": "la chiave", "translation": "der Schlüssel", "grammar": "f.", "example": "Ecco la chiave della camera." },
+        { "term": "non funziona", "translation": "funktioniert nicht", "grammar": "Verb", "example": "Il Wi-Fi non funziona in camera." },
+        { "term": "C'è / Ci sono", "translation": "Es gibt (Einzahl / Mehrzahl)", "grammar": "Phrase", "example": "C'è l'aria condizionata?" },
+        { "term": "lasciare le valigie", "translation": "die Koffer abstellen", "grammar": "Phrase", "example": "Possiamo lasciare le valigie qui?" },
+        { "term": "inclusa", "translation": "inbegriffen", "grammar": "Adjektiv", "example": "La colazione è inclusa?" }
+      ],
+      "content": [
+        {
+          "id": "m2_d11_t1",
+          "type": "theory",
+          "badge": "Hotel & Unterkunft",
+          "title": "„C'è / Ci sono“ & Verneinung mit „non“",
+          "intro": "Um etwas zu verneinen, stellst du im Italienischen einfach „non“ direkt vor das Verb – super simpel!",
+          "examples": [
+            { "target": "Ho una prenotazione a nome Weber.", "native": "Ich habe eine Reservierung auf den Namen Weber." },
+            { "target": "C'è il Wi-Fi in camera?", "native": "Gibt es WLAN im Zimmer?", "note": "C'è = Es gibt (Einzahl)" },
+            { "target": "L'aria condizionata non funziona.", "native": "Die Klimaanlage funktioniert nicht." },
+            { "target": "Posso lasciare le valigie qui?", "native": "Kann ich die Koffer hier lassen?" }
+          ]
+        },
+        {
+          "id": "m2_d11_c1",
+          "type": "choice",
+          "difficulty": 1,
+          "promptLabel": "Falsche-Freunde-Check!",
+          "targetText": "La camera è pronta.",
+          "audioText": "La camera è pronta.",
+          "prompt": "Was sagt die Rezeptionistin?",
+          "options": [
+            "Das Zimmer ist fertig.",
+            "Die Kamera ist kaputt.",
+            "Das Frühstück ist bereit.",
+            "Das Zimmer ist ausgebucht."
+          ],
+          "answer": "Das Zimmer ist fertig.",
+          "explanation": "„la camera“ = das Zimmer (nicht Fotoapparat!), „pronto/a“ = bereit/fertig."
+        },
+        {
+          "id": "m2_d11_d1",
+          "type": "dialogue",
+          "difficulty": 2,
+          "context": "Check-out im Hotel",
+          "speaker": "Rezeption",
+          "incoming": {
+            "target": "Il check-out è alle undici, ma se il treno parte nel pomeriggio può lasciare i bagagli qui.",
+            "native": "Der Check-out ist um elf, aber wenn der Zug am Nachmittag fährt, können Sie das Gepäck hier lassen."
+          },
+          "prompt": "Dein Zug fährt erst um 17 Uhr. Wie reagierst du?",
+          "options": [
+            { "text": "Perfetto, grazie mille! Torno alle quattro e mezza.", "translation": "Perfekt, vielen Dank! Ich komme um halb fünf zurück." },
+            { "text": "Sì, la colazione non funziona.", "translation": "Ja, das Frühstück funktioniert nicht." },
+            { "text": "Vorrei due etti di valigie.", "translation": "Ich hätte gern 200 Gramm Koffer." }
+          ],
+          "answer": "Perfetto, grazie mille! Torno alle quattro e mezza."
+        },
+        {
+          "id": "m2_d11_s1",
+          "type": "sentence",
+          "difficulty": 2,
+          "prompt": "Das WLAN funktioniert nicht.",
+          "targetText": "Il Wi-Fi non funziona.",
+          "blocks": ["Il", "Wi-Fi", "non", "funziona", "c'è", "è"],
+          "solution": ["Il", "Wi-Fi", "non", "funziona"]
+        },
+        {
+          "id": "m2_d11_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "prompt": "Kann ich die Koffer hier lassen?",
+          "targetText": "Posso lasciare le valigie qui?",
+          "blocks": ["Posso", "lasciare", "le", "valigie", "qui?", "la", "chiave"],
+          "solution": ["Posso", "lasciare", "le", "valigie", "qui?"]
+        }
+      ]
+    },
+    "day_12": {
+      "vocabulary": [
+        { "term": "Perfetto!", "translation": "Perfekt!", "grammar": "Reaktion", "example": "Perfetto, a dopo!" }
+      ],
+      "content": [
+        {
+          "id": "m2_d12_t1",
+          "type": "theory",
+          "badge": "Praxis-Check · Etappe 2",
+          "title": "Ein voller Reisetag in Florenz",
+          "intro": "Jetzt kombinierst du alles aus Etappe 2: Hotel-Check-in, Zugauskunft, kurzer Einkauf auf dem Markt und ein gemütliches Abendessen.",
+          "points": [
+            "Check-in & Gepäck klären",
+            "Zug & Zeiten verstehen",
+            "Einkaufen auf dem Mercato Centrale",
+            "In der Trattoria bestellen & zahlen"
+          ]
+        },
+        {
+          "id": "m2_d12_s1",
+          "type": "sentence",
+          "difficulty": 2,
+          "keepOrder": true,
+          "contextHint": "Szene 1 · Hotel-Rezeption",
+          "prompt": "Guten Tag, ich habe eine Reservierung. Ist das Frühstück inbegriffen?",
+          "targetText": "Buongiorno, ho una prenotazione. La colazione è inclusa?",
+          "blocks": ["Buongiorno,", "ho", "una", "prenotazione.", "La", "colazione", "è", "inclusa?", "sono"],
+          "solution": ["Buongiorno,", "ho", "una", "prenotazione.", "La", "colazione", "è", "inclusa?"]
+        },
+        {
+          "id": "m2_d12_d1",
+          "type": "dialogue",
+          "difficulty": 3,
+          "keepOrder": true,
+          "context": "Szene 2 · Mercato Centrale",
+          "speaker": "Käsehändlerin",
+          "incoming": {
+            "target": "Ecco il pecorino stagionato! Quanto ne vuole?",
+            "native": "Hier ist der gereifte Pecorino! Wie viel möchten Sie davon?"
+          },
+          "prompt": "Bestelle 200 Gramm und sag, dass das dann alles ist.",
+          "options": [
+            { "text": "Due etti, per favore. Poi basta così, grazie!", "translation": "200 Gramm, bitte. Dann reicht es so, danke!" },
+            { "text": "Da quale binario parte?", "translation": "Von welchem Gleis fährt er ab?" },
+            { "text": "La camera non funziona.", "translation": "Das Zimmer funktioniert nicht." }
+          ],
+          "answer": "Due etti, per favore. Poi basta così, grazie!"
+        },
+        {
+          "id": "m2_d12_s2",
+          "type": "sentence",
+          "difficulty": 3,
+          "keepOrder": true,
+          "contextHint": "Szene 3 · Abendessen planen",
+          "prompt": "Ich möchte einen Tisch für zwei um halb neun reservieren.",
+          "targetText": "Vorrei prenotare un tavolo per due alle otto e mezza.",
+          "blocks": ["Vorrei", "prenotare", "un", "tavolo", "per", "due", "alle", "otto", "e", "mezza", "sette"],
+          "solution": ["Vorrei", "prenotare", "un", "tavolo", "per", "due", "alle", "otto", "e", "mezza"]
+        },
+        {
+          "id": "m2_d12_d2",
+          "type": "dialogue",
+          "difficulty": 3,
+          "keepOrder": true,
+          "context": "Szene 4 · Nach dem Abendessen",
+          "speaker": "Kellner",
+          "incoming": {
+            "target": "È andato tutto bene? Posso portarvi il dolce o il caffè?",
+            "native": "War alles in Ordnung? Kann ich Ihnen Dessert oder Espresso bringen?"
+          },
+          "prompt": "Mach ein Kompliment und bitte um die Rechnung.",
+          "options": [
+            { "text": "Era tutto buonissimo! Possiamo avere il conto, per favore?", "translation": "Es war alles köstlich! Können wir bitte die Rechnung haben?" },
+            { "text": "A che ora apre il binario?", "translation": "Wann öffnet das Gleis?" },
+            { "text": "Non mi piacciono le valigie.", "translation": "Ich mag keine Koffer." }
+          ],
+          "answer": "Era tutto buonissimo! Possiamo avere il conto, per favore?"
+        }
+      ]
+    }
+  }
+}

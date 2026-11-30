@@ -1,0 +1,272 @@
+{
+  "version": "2.0",
+  "languageId": "it",
+  "modules": [
+    {
+      "id": "module_1",
+      "title": "Etappe 1: Ankommen & Der Morgen",
+      "subtitle": "Tag 1–6 · Vom ersten Espresso bis zur Orientierung",
+      "description": "Höflich ins Gespräch kommen, an der Bar bestellen, bezahlen, nach dem Weg fragen und dich vorstellen.",
+      "variant": "core",
+      "contentFile": "/data/it/module_1.json",
+      "lessons": [
+        {
+          "id": "day_1",
+          "title": "Tag 1: Begrüßen & Höflich bleiben",
+          "durationMinutes": 10,
+          "type": "dialogue",
+          "tag": "Start",
+          "description": "Buongiorno, Scusi, Grazie mille – plus wann man sich duzt oder siezt."
+        },
+        {
+          "id": "day_2",
+          "title": "Tag 2: In der Bar – Kaffee & Frühstück",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Alltag",
+          "description": "Mit „Vorrei…“ bestellen wie Einheimische: am Tresen, ohne Zucker, ein Glas Wasser."
+        },
+        {
+          "id": "day_3",
+          "title": "Tag 3: Zahlen, Preise & Bezahlen",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Kasse",
+          "description": "Preise verstehen, mit Karte zahlen und mit „Posso…?“ höflich fragen."
+        },
+        {
+          "id": "day_4",
+          "title": "Tag 4: Orientierung & Nach dem Weg fragen",
+          "durationMinutes": 12,
+          "type": "dialogue",
+          "tag": "Unterwegs",
+          "description": "Bahnhof, Apotheke, Toilette finden und Wegbeschreibungen sofort verstehen."
+        },
+        {
+          "id": "day_5",
+          "title": "Tag 5: Wer bist du? – Vorstellen & Herkunft",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Smalltalk",
+          "description": "Name, Wohnort, Urlaub oder Arbeit – mit essere und avere."
+        },
+        {
+          "id": "day_6",
+          "title": "Tag 6: Praxis-Check – Vormittag in Bologna",
+          "durationMinutes": 15,
+          "type": "boss",
+          "tag": "Szenario",
+          "description": "Vom Caffè am Tresen über den Weg zum Bahnhof bis zum kurzen Gespräch."
+        }
+      ]
+    },
+    {
+      "id": "module_2",
+      "title": "Etappe 2: Durch den Tag",
+      "subtitle": "Tag 7–12 · Markt, Termine, Zug, Trattoria & Hotel",
+      "description": "Selbstständig einkaufen, Zeiten abstimmen, Zug fahren, essen gehen und im Hotel alles klären.",
+      "variant": "core",
+      "contentFile": "/data/it/module_2.json",
+      "lessons": [
+        {
+          "id": "day_7",
+          "title": "Tag 7: Auf dem Markt & im Supermarkt",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Einkauf",
+          "description": "Mengen nennen (un etto, mezzo chilo), nach Produkten fragen und Pluralformen nutzen."
+        },
+        {
+          "id": "day_8",
+          "title": "Tag 8: Uhrzeit, Öffnungszeiten & Wochentage",
+          "durationMinutes": 12,
+          "type": "dialogue",
+          "tag": "Zeit",
+          "description": "Wann öffnet der Laden? Wann treffen wir uns? – Zeiten sicher verstehen und sagen."
+        },
+        {
+          "id": "day_9",
+          "title": "Tag 9: Zug, Bus & Unterwegs sein",
+          "durationMinutes": 15,
+          "type": "sentence",
+          "tag": "Transport",
+          "description": "Tickets kaufen, Gleis finden, Verspätungen verstehen – mit dovere und andare."
+        },
+        {
+          "id": "day_10",
+          "title": "Tag 10: In der Trattoria – Tisch, Wünsche & Rechnung",
+          "durationMinutes": 15,
+          "type": "dialogue",
+          "tag": "Essen",
+          "description": "Reservieren, Allergien oder Vorlieben erklären, Empfehlungen erfragen und zahlen."
+        },
+        {
+          "id": "day_11",
+          "title": "Tag 11: Hotel, Wohnung & Alltagsprobleme",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Wohnen",
+          "description": "Check-in, WLAN geht nicht, Gepäck abstellen – mit c'è / ci sono und Verneinung."
+        },
+        {
+          "id": "day_12",
+          "title": "Tag 12: Praxis-Check – Ein voller Reisetag",
+          "durationMinutes": 15,
+          "type": "boss",
+          "tag": "Szenario",
+          "description": "Check-in, Zugwechsel, Einkauf auf dem Markt und Abendessen im Lokal."
+        }
+      ]
+    },
+    {
+      "id": "module_3",
+      "title": "Etappe 3: Echte Gespräche",
+      "subtitle": "Tag 13–18 · Erzählen, Meinungen, Hilfe & Freunde",
+      "description": "Über deinen Alltag und Erlebnisse reden, Meinungen teilen, Probleme lösen und dich verabreden.",
+      "variant": "core",
+      "contentFile": "/data/it/module_3.json",
+      "lessons": [
+        {
+          "id": "day_13",
+          "title": "Tag 13: Dein Alltag & Gewohnheiten",
+          "durationMinutes": 14,
+          "type": "sentence",
+          "tag": "Präsens",
+          "description": "Aufstehen, arbeiten, kochen, Freizeit – regelmäßige Verben & Reflexivverben."
+        },
+        {
+          "id": "day_14",
+          "title": "Tag 14: Was gestern passiert ist",
+          "durationMinutes": 15,
+          "type": "sentence",
+          "tag": "Vergangenheit",
+          "description": "Mit dem Passato Prossimo endlich erzählen, was du gemacht und erlebt hast."
+        },
+        {
+          "id": "day_15",
+          "title": "Tag 15: Meinung sagen & Vergleichen",
+          "durationMinutes": 12,
+          "type": "dialogue",
+          "tag": "Austausch",
+          "description": "Secondo me, preferisco, troppo caro – zustimmen, abwägen und entscheiden."
+        },
+        {
+          "id": "day_16",
+          "title": "Tag 16: Wenn etwas schiefgeht – Apotheke & Hilfe",
+          "durationMinutes": 14,
+          "type": "dialogue",
+          "tag": "Notfall",
+          "description": "Kopfschmerzen, etwas verloren oder um Hilfe bitten – mit avere bisogno di."
+        },
+        {
+          "id": "day_17",
+          "title": "Tag 17: Verabreden, Einladen & Absagen",
+          "durationMinutes": 12,
+          "type": "dialogue",
+          "tag": "Freunde",
+          "description": "Lust auf einen Aperitivo? Treffpunkt ausmachen oder freundlich verschieben."
+        },
+        {
+          "id": "day_18",
+          "title": "Tag 18: Praxis-Check – Abend mit Freunden in Rom",
+          "durationMinutes": 15,
+          "type": "boss",
+          "tag": "Szenario",
+          "description": "Von gestern erzählen, Treffen planen, Lokal auswählen und spontan reagieren."
+        }
+      ]
+    },
+    {
+      "id": "module_4",
+      "title": "Etappe 4: Natürlich & Sicher",
+      "subtitle": "Tag 19–24 · Pläne, Pronomen, Telefon & Nuancen",
+      "description": "Flüssiger sprechen durch Pronomen, Satzverbinder, Höflichkeitsformen und moderne Alltagssprache.",
+      "variant": "core",
+      "contentFile": "/data/it/module_4.json",
+      "lessons": [
+        {
+          "id": "day_19",
+          "title": "Tag 19: Pläne schmieden & Gerade dabei sein",
+          "durationMinutes": 12,
+          "type": "sentence",
+          "tag": "Zukunft",
+          "description": "Ich komme gerade, nächsten Monat fahre ich… – stare + Gerundium & nahe Zukunft."
+        },
+        {
+          "id": "day_20",
+          "title": "Tag 20: Shoppen, Anprobieren & Umtauschen",
+          "durationMinutes": 14,
+          "type": "sentence",
+          "tag": "Pronomen",
+          "description": "Posso provarlo? Eine Nummer größer? – direkte Pronomen (lo, la) natürlich nutzen."
+        },
+        {
+          "id": "day_21",
+          "title": "Tag 21: Nachrichten, Telefon & Verspätung",
+          "durationMinutes": 14,
+          "type": "dialogue",
+          "tag": "Alltag",
+          "description": "Standort schicken, zurückrufen, Stau erklären – mit indirekten Pronomen (ti, mi)."
+        },
+        {
+          "id": "day_22",
+          "title": "Tag 22: Sätze elegant verbinden",
+          "durationMinutes": 14,
+          "type": "sentence",
+          "tag": "Flüssig",
+          "description": "Perché, quindi, invece, purtroppo, anche se – weg von abgehackten Einzelsätzen."
+        },
+        {
+          "id": "day_23",
+          "title": "Tag 23: Höflich bleiben vs. Locker unter Freunden",
+          "durationMinutes": 12,
+          "type": "dialogue",
+          "tag": "Tonfall",
+          "description": "Potrebbe… statt Puoi… – den richtigen Ton im Büro, Lokal und Freundeskreis treffen."
+        },
+        {
+          "id": "day_24",
+          "title": "Tag 24: Großes Finale – Ein ganzer Tag auf Italienisch",
+          "durationMinutes": 18,
+          "type": "boss",
+          "tag": "Finale",
+          "description": "Vom morgendlichen Anruf über den Alltag bis zur Abendplanung – alles kombiniert."
+        }
+      ]
+    },
+    {
+      "id": "specials",
+      "title": "Specials: Kling wie Einheimische",
+      "subtitle": "Jederzeit übbar · Echte Umgangssprache & Kultur",
+      "description": "Die kleinen Wörter, Reaktionen und ungeschriebenen Regeln, die kein klassisches Lehrbuch früh erklärt.",
+      "variant": "special",
+      "contentFile": "/data/it/specials.json",
+      "lessons": [
+        {
+          "id": "magic_words",
+          "title": "Zauberwörter im Gespräch",
+          "durationMinutes": 8,
+          "type": "flashcard",
+          "tag": "Special",
+          "description": "Allora, Dai, Ecco, Magari, Boh – was Italiener in fast jedem Satz benutzen."
+        },
+        {
+          "id": "reactions",
+          "title": "Spontane Reaktionen & Emotionen",
+          "durationMinutes": 8,
+          "type": "flashcard",
+          "tag": "Special",
+          "description": "Meno male, Figurati, Ma dai, Peccato – natürlich reagieren beim Zuhören."
+        },
+        {
+          "id": "food_culture",
+          "title": "Kaffee- & Esskultur ohne Fettnäpfchen",
+          "durationMinutes": 10,
+          "type": "dialogue",
+          "tag": "Kultur",
+          "description": "Caffè ristretto, alla romana zahlen, Coperto verstehen und richtig bestellen."
+        }
+      ]
+    }
+  ]
+}
