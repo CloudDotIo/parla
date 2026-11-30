@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star } from 'lucide-react';
+import { Moon, Star, Sun } from 'lucide-react';
 import { DailyPlanCard } from './DailyPlanCard.jsx';
 import { ModuleSection } from './ModuleSection.jsx';
 import { StateMessage } from '../common/StateMessage.jsx';
@@ -26,6 +26,8 @@ export function HomeView({
   streak,
   todayMinutes,
   loadingLesson,
+  darkMode,
+  onToggleDarkMode,
   onStartLesson,
 }) {
   const [userExpanded, setUserExpanded] = useState({});
@@ -72,9 +74,21 @@ export function HomeView({
           </div>
         </div>
 
-        <div className="xp-pill" title="Gesamt XP">
-          <Star size={14} fill="currentColor" />
-          <span>{xp} XP</span>
+        <div className="home-topbar__actions">
+          <button
+            type="button"
+            onClick={onToggleDarkMode}
+            className="theme-toggle-btn"
+            aria-label={darkMode ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren'}
+            title={darkMode ? 'Helles Design' : 'Dunkles Design'}
+          >
+            {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <div className="xp-pill" title="Gesamt XP">
+            <Star size={14} fill="currentColor" />
+            <span>{xp} XP</span>
+          </div>
         </div>
       </header>
 

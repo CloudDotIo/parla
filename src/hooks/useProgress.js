@@ -6,6 +6,7 @@ import { getMistakeMeta } from '../utils/lessonProcessor.js';
 const DEFAULT_PREFERENCES = {
   slowSpeech: false,
   soundEffects: true,
+  darkMode: false,
 };
 
 /**

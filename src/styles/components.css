@@ -50,7 +50,7 @@
 .loading-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(246, 242, 234, 0.88);
+  background: var(--overlay-bg);
   z-index: 60;
   display: flex;
   flex-direction: column;
@@ -395,6 +395,31 @@
   font-weight: 600;
 }
 
+.home-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
 .xp-pill {
   display: inline-flex;
   align-items: center;
@@ -411,6 +436,7 @@
 /* Hero Plan Card — Grounded Espresso-Olive Editorial Card */
 .hero-card {
   background-color: var(--hero-bg);
+  border: 1px solid var(--hero-border);
   color: var(--hero-ink);
   border-radius: var(--radius-xl);
   padding: 20px;
@@ -517,7 +543,7 @@
 .hero-continue {
   margin-top: 14px;
   width: 100%;
-  background-color: var(--bg-surface);
+  background-color: var(--hero-continue-bg);
   color: var(--ink-primary);
   border-radius: var(--radius-md);
   padding: 11px 14px;
@@ -526,12 +552,12 @@
   justify-content: space-between;
   gap: 10px;
   text-align: left;
-  border-bottom: 3px solid #D3C8B7;
+  border-bottom: 3px solid var(--hero-continue-ledge);
   transition: transform 0.12s ease, background-color 0.15s ease;
 }
 
 .hero-continue:hover {
-  background-color: #FFF9EE;
+  background-color: var(--hero-continue-hover);
 }
 
 .hero-continue:active {
@@ -684,21 +710,21 @@
 }
 
 .lesson-card--completed {
-  background-color: #F6FBF7;
+  background-color: var(--card-completed-bg);
   border-color: var(--success-border);
-  border-bottom-color: #9EC5A6;
+  border-bottom-color: var(--card-completed-ledge);
 }
 
 .lesson-card--special {
-  background-color: #FFFDF7;
+  background-color: var(--card-special-bg);
   border-color: var(--gold-border);
-  border-bottom-color: #DABA7A;
+  border-bottom-color: var(--card-special-ledge);
 }
 
 .lesson-card--boss {
-  background-color: #FFF9F6;
+  background-color: var(--card-boss-bg);
   border-color: var(--accent-border);
-  border-bottom-color: #D8A190;
+  border-bottom-color: var(--card-boss-ledge);
 }
 
 .lesson-card__left {
@@ -1463,12 +1489,12 @@
 }
 
 .feedback-drawer--correct {
-  background-color: var(--success-soft);
+  background-color: var(--drawer-correct-bg);
   border-top-color: var(--success-border);
 }
 
 .feedback-drawer--incorrect {
-  background-color: var(--danger-soft);
+  background-color: var(--drawer-incorrect-bg);
   border-top-color: var(--danger-border);
 }
 
@@ -2467,7 +2493,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(36, 30, 26, 0.48);
+  background-color: var(--backdrop-bg);
   display: flex;
   align-items: center;
   justify-content: center;

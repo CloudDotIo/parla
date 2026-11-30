@@ -5,8 +5,10 @@ import {
   BookOpen,
   Flame,
   Gauge,
+  Moon,
   RotateCcw,
   Star,
+  Sun,
   Volume2,
 } from 'lucide-react';
 import { ProgressBar } from '../common/ProgressBar.jsx';
@@ -154,6 +156,25 @@ export function ProfileView({
 
         <section className="settings-group">
           <div className="settings-label">Einstellungen</div>
+
+          <button
+            type="button"
+            onClick={() => onTogglePreference('darkMode')}
+            className="setting-row"
+          >
+            <div className="setting-row__left">
+              <div className="setting-icon">
+                {preferences.darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </div>
+              <div>
+                <div className="setting-title">Erscheinungsbild</div>
+                <div className="setting-desc">Zwischen hellem Papier- und dunklem Espresso-Look wechseln</div>
+              </div>
+            </div>
+            <span className={`toggle-chip ${preferences.darkMode ? 'is-on' : ''}`}>
+              {preferences.darkMode ? 'Dunkel' : 'Hell'}
+            </span>
+          </button>
 
           <button
             type="button"

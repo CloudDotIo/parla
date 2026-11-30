@@ -1,9 +1,11 @@
 /* ==========================================================================
-   Design Tokens — Warm Mediterranean Paper & Tactile Editorial System
-   Language packs can override --accent-* / --secondary-* via useLanguage().
+   Design Tokens — Warm Mediterranean Paper & Espresso Dark Mode
+   Language packs can override accent tokens per mode via useLanguage().
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* Surfaces */
   --bg-outer: #EAE3D5;
   --bg-canvas: #F6F2EA;
@@ -11,6 +13,16 @@
   --bg-surface-hover: #FCF8F1;
   --bg-recessed: #EDE7DC;
   --bg-subtle: #F3EEE4;
+  --overlay-bg: rgba(246, 242, 234, 0.88);
+  --backdrop-bg: rgba(36, 30, 26, 0.48);
+
+  /* Card state surfaces */
+  --card-completed-bg: #F6FBF7;
+  --card-completed-ledge: #9EC5A6;
+  --card-special-bg: #FFFDF7;
+  --card-special-ledge: #DABA7A;
+  --card-boss-bg: #FFF9F6;
+  --card-boss-ledge: #D8A190;
 
   /* Borders & Tactile Ledges */
   --border-subtle: #E5DDD0;
@@ -23,7 +35,7 @@
   --ink-muted: #877C71;
   --ink-inverse: #FFFDF9;
 
-  /* Primary Accent — Terracotta (overridable per language pack) */
+  /* Primary Accent — Terracotta */
   --accent: #C25238;
   --accent-hover: #AE452D;
   --accent-ledge: #8F3520;
@@ -39,7 +51,7 @@
   --success-border: #BDD7C2;
   --success-ink: #295533;
 
-  /* Warm Highlight — Ochre / Gold (Streaks, XP, Specials) */
+  /* Warm Highlight — Ochre / Gold */
   --gold: #C2821B;
   --gold-ledge: #92600E;
   --gold-soft: #FBF2E0;
@@ -61,13 +73,20 @@
   --danger-border: #E7BBBB;
   --danger-ink: #8C2525;
 
-  /* Hero Surface (Rich warm terracotta clay — solid & grounded, never neon) */
+  /* Opaque Feedback Drawers */
+  --drawer-correct-bg: #EAF3EC;
+  --drawer-incorrect-bg: #FBEAEA;
+
+  /* Hero Surface (Grounded Cypress Olive) */
   --hero-bg: #2E3B32;
-  --hero-bg-accent: #3B4C40;
+  --hero-border: transparent;
   --hero-ink: #FFFDF9;
   --hero-ink-muted: rgba(255, 253, 249, 0.76);
   --hero-chip-bg: rgba(255, 253, 249, 0.11);
   --hero-chip-border: rgba(255, 253, 249, 0.16);
+  --hero-continue-bg: #FFFDF9;
+  --hero-continue-hover: #FFF9EE;
+  --hero-continue-ledge: #D3C8B7;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -88,4 +107,99 @@
   /* Layout */
   --app-max-width: 480px;
   --nav-height: 76px;
+}
+
+/* ==========================================================================
+   Dark Mode — Warm Roman Espresso & Olive (zero AI neon)
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-outer: #110F0D;
+  --bg-canvas: #191613;
+  --bg-surface: #231F1B;
+  --bg-surface-hover: #2B2621;
+  --bg-recessed: #2F2923;
+  --bg-subtle: #1F1B17;
+  --overlay-bg: rgba(25, 22, 19, 0.88);
+  --backdrop-bg: rgba(0, 0, 0, 0.65);
+
+  /* Card state surfaces */
+  --card-completed-bg: #1D261F;
+  --card-completed-ledge: #2B4532;
+  --card-special-bg: #262119;
+  --card-special-ledge: #544222;
+  --card-boss-bg: #271E1B;
+  --card-boss-ledge: #5E3225;
+
+  /* Borders & Tactile Ledges */
+  --border-subtle: #332C26;
+  --border-strong: #463D35;
+  --ledge-neutral: #120F0D;
+
+  /* Ink */
+  --ink-primary: #F4EFE6;
+  --ink-secondary: #C6BBB0;
+  --ink-muted: #978B7F;
+  --ink-inverse: #FFFDF9;
+
+  /* Primary Accent — Warm Terracotta */
+  --accent: #D9684B;
+  --accent-hover: #E3785C;
+  --accent-ledge: #9A3B23;
+  --accent-soft: rgba(217, 104, 75, 0.16);
+  --accent-border: rgba(217, 104, 75, 0.38);
+  --accent-ink: #F29B84;
+
+  /* Success — Olive */
+  --success: #4E925C;
+  --success-hover: #5BA169;
+  --success-ledge: #31613B;
+  --success-soft: rgba(78, 146, 92, 0.16);
+  --success-border: rgba(78, 146, 92, 0.38);
+  --success-ink: #88C995;
+
+  /* Gold / Ochre */
+  --gold: #DC9D3B;
+  --gold-ledge: #946319;
+  --gold-soft: rgba(220, 157, 59, 0.16);
+  --gold-border: rgba(220, 157, 59, 0.38);
+  --gold-ink: #F0BE6D;
+
+  /* Info — Cobalt */
+  --info: #5E93C4;
+  --info-ledge: #355E85;
+  --info-soft: rgba(94, 147, 196, 0.16);
+  --info-border: rgba(94, 147, 196, 0.38);
+  --info-ink: #96C0E8;
+
+  /* Danger — Crimson */
+  --danger: #D95858;
+  --danger-hover: #E36B6B;
+  --danger-ledge: #922A2A;
+  --danger-soft: rgba(217, 88, 88, 0.16);
+  --danger-border: rgba(217, 88, 88, 0.4);
+  --danger-ink: #F39797;
+
+  /* Opaque Feedback Drawers */
+  --drawer-correct-bg: #1D2B20;
+  --drawer-incorrect-bg: #2E1C1C;
+
+  /* Hero Surface */
+  --hero-bg: #243028;
+  --hero-border: rgba(255, 253, 249, 0.08);
+  --hero-ink: #F7F3EC;
+  --hero-ink-muted: rgba(247, 243, 236, 0.75);
+  --hero-chip-bg: rgba(255, 253, 249, 0.08);
+  --hero-chip-border: rgba(255, 253, 249, 0.12);
+  --hero-continue-bg: #1B241E;
+  --hero-continue-hover: #212C25;
+  --hero-continue-ledge: #111713;
+
+  /* Elevation */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-drawer: 0 -10px 30px rgba(0, 0, 0, 0.5);
 }

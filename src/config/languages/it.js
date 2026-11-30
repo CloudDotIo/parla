@@ -33,17 +33,28 @@ export const italianConfig = {
   dailyGoalMinutes: 20,
 
   /**
-   * Optionale Theme-Overrides (CSS Custom Properties).
+   * Optionale Theme-Overrides (CSS Custom Properties) für Hell & Dunkel.
    * Terracotta, Toskana-Olive & warmes Zypressengrün für Italienisch.
    */
   theme: {
-    '--accent': '#C25238',
-    '--accent-hover': '#AE452D',
-    '--accent-ledge': '#8F3520',
-    '--accent-soft': '#F9EAE5',
-    '--accent-border': '#E8C2B6',
-    '--accent-ink': '#993A24',
-    '--hero-bg': '#2E3B32',
+    light: {
+      '--accent': '#C25238',
+      '--accent-hover': '#AE452D',
+      '--accent-ledge': '#8F3520',
+      '--accent-soft': '#F9EAE5',
+      '--accent-border': '#E8C2B6',
+      '--accent-ink': '#993A24',
+      '--hero-bg': '#2E3B32',
+    },
+    dark: {
+      '--accent': '#D9684B',
+      '--accent-hover': '#E3785C',
+      '--accent-ledge': '#9A3B23',
+      '--accent-soft': 'rgba(217, 104, 75, 0.16)',
+      '--accent-border': 'rgba(217, 104, 75, 0.38)',
+      '--accent-ink': '#F29B84',
+      '--hero-bg': '#243028',
+    },
   },
 
   /**

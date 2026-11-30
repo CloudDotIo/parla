@@ -21,7 +21,10 @@ import { ProfileView } from './components/profile/ProfileView.jsx';
 export default function App() {
   const initialLanguageId = getActiveLanguageConfig().id;
   const progress = useProgress(initialLanguageId);
-  const { language, speak } = useLanguage(progress.preferences.slowSpeech);
+  const { language, speak } = useLanguage({
+    slowSpeech: progress.preferences.slowSpeech,
+    darkMode: progress.preferences.darkMode,
+  });
 
   const [activeTab, setActiveTab] = useState('home');
   const [activeDeckSession, setActiveDeckSession] = useState(null);
@@ -100,6 +103,8 @@ export default function App() {
                 streak={progress.streak}
                 todayMinutes={progress.todayMinutes}
                 loadingLesson={curriculum.loadingLesson}
+                darkMode={progress.preferences.darkMode}
+                onToggleDarkMode={() => progress.togglePreference('darkMode')}
                 onStartLesson={handleStartLesson}
               />
             )}
