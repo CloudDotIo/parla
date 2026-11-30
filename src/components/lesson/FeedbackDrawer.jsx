@@ -1,5 +1,6 @@
-import { Check, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { AudioButton } from '../common/AudioButton.jsx';
+import { CelebrationBurst } from '../common/CelebrationBurst.jsx';
 
 export function FeedbackDrawer({ feedback, speak, onContinue }) {
   const isCorrect = feedback?.status === 'correct';
@@ -19,7 +20,26 @@ export function FeedbackDrawer({ feedback, speak, onContinue }) {
                 isCorrect ? 'feedback-badge--correct' : 'feedback-badge--incorrect'
               }`}
             >
-              {isCorrect ? <Check size={22} strokeWidth={3} /> : <X size={22} strokeWidth={3} />}
+              {isCorrect ? (
+                <>
+                  <CelebrationBurst variant="micro" />
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path className="check-draw-path" d="M5 13l4 4L19 7" />
+                  </svg>
+                </>
+              ) : (
+                <X size={22} strokeWidth={3} />
+              )}
             </div>
 
             <div style={{ flex: 1, minWidth: 0 }}>

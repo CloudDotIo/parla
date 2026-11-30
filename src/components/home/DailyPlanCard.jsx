@@ -1,4 +1,4 @@
-import { Clock, Flame, ArrowRight } from 'lucide-react';
+import { Check, Clock, Flame, ArrowRight } from 'lucide-react';
 import { ProgressBar } from '../common/ProgressBar.jsx';
 
 export function DailyPlanCard({
@@ -13,6 +13,7 @@ export function DailyPlanCard({
 }) {
   const goal = language.dailyGoalMinutes || 20;
   const goalPercent = Math.min(100, Math.round((todayMinutes / goal) * 100));
+  const goalReached = todayMinutes >= goal;
 
   return (
     <section className="hero-card" aria-label="Tagesplan">
@@ -68,7 +69,17 @@ export function DailyPlanCard({
       </div>
 
       <div className="hero-progress">
-        <ProgressBar value={goalPercent} variant="hero" trackVariant="hero" />
+        <ProgressBar
+          value={goalPercent}
+          variant={goalReached ? 'success' : 'hero'}
+          trackVariant="hero"
+        />
+        {goalReached && (
+          <div className="goal-done-badge animate-pop">
+            <Check size={13} strokeWidth={3} />
+            <span>Tagesziel erreicht!</span>
+          </div>
+        )}
       </div>
 
       {nextLessonEntry && (

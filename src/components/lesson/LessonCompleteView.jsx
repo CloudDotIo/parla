@@ -1,17 +1,39 @@
-import { Award, Check, Sparkles } from 'lucide-react';
+import { Award, Sparkles } from 'lucide-react';
 import { RankBadge } from '../common/RankBadge.jsx';
+import { CelebrationBurst } from '../common/CelebrationBurst.jsx';
+import { useCountUp } from '../../hooks/useCountUp.js';
 
 export function LessonCompleteView({ summary, onDone }) {
+  const totalXp = summary?.totalEarnedXp ?? summary?.earnedXp ?? 0;
+  const eloDelta = summary?.eloDelta || 0;
+  const accuracy = summary?.accuracy ?? 100;
+
+  const animatedXp = useCountUp(totalXp, { duration: 680, delay: 140 });
+  const animatedEloDelta = useCountUp(eloDelta, { duration: 640, delay: 200 });
+  const animatedAccuracy = useCountUp(accuracy, { duration: 680, delay: 240 });
+
   if (!summary) return null;
 
-  const eloDelta = summary.eloDelta || 0;
-  const eloText = eloDelta > 0 ? `+${eloDelta}` : `${eloDelta}`;
-  const totalXp = summary.totalEarnedXp ?? summary.earnedXp ?? 0;
+  const isGrand = Boolean(summary.rankedUp || summary.leveledUp);
+  const eloText = animatedEloDelta > 0 ? `+${animatedEloDelta}` : `${animatedEloDelta}`;
 
   return (
     <div className="celebrate-screen animate-enter">
       <div className="celebrate-emblem">
-        <Check size={38} strokeWidth={2.8} />
+        <CelebrationBurst variant={isGrand ? 'grand' : 'celebrate'} />
+        <svg
+          width="38"
+          height="38"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path className="check-draw-path" d="M5 13l4 4L19 7" />
+        </svg>
       </div>
 
       <h2 className="celebrate-title">
@@ -20,7 +42,7 @@ export function LessonCompleteView({ summary, onDone }) {
       <p className="celebrate-sub">{summary.title}</p>
 
       {summary.rankedUp && summary.newRank && (
-        <div className="reward-banner animate-pop">
+        <div className="reward-banner reward-banner--sheen animate-pop">
           <Award size={18} />
           <span>Neuer Rang erreicht:</span>
           <RankBadge rank={summary.newRank} showNative />
@@ -28,7 +50,7 @@ export function LessonCompleteView({ summary, onDone }) {
       )}
 
       {summary.leveledUp && (
-        <div className="reward-banner animate-pop">
+        <div className="reward-banner reward-banner--sheen animate-pop">
           <Sparkles size={17} />
           <span>Level-Up! Du bist jetzt Level {summary.newLevel}.</span>
         </div>
@@ -36,7 +58,7 @@ export function LessonCompleteView({ summary, onDone }) {
 
       <div className="complete-stats">
         <div className="complete-stat">
-          <div className="complete-stat__val">+{totalXp}</div>
+          <div className="complete-stat__val">+{animatedXp}</div>
           <div className="complete-stat__lbl">XP</div>
         </div>
         <div className="complete-stat">
@@ -44,7 +66,7 @@ export function LessonCompleteView({ summary, onDone }) {
           <div className="complete-stat__lbl">Elo ({summary.newElo})</div>
         </div>
         <div className="complete-stat">
-          <div className="complete-stat__val">{summary.accuracy}%</div>
+          <div className="complete-stat__val">{animatedAccuracy}%</div>
           <div className="complete-stat__lbl">Treffer</div>
         </div>
       </div>

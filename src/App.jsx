@@ -110,6 +110,7 @@ export default function App() {
         ) : activeDeckSession ? (
           <DeckSessionView
             session={activeDeckSession}
+            deckProgress={progress.deckProgress}
             speak={speak}
             soundEnabled={progress.preferences.soundEffects}
             onRateCard={progress.rateDeckCard}

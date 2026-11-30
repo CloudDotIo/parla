@@ -1,11 +1,76 @@
 import { useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { ProgressBar } from '../common/ProgressBar.jsx';
 import { AudioButton } from '../common/AudioButton.jsx';
+import { CelebrationBurst } from '../common/CelebrationBurst.jsx';
+import { useCountUp } from '../../hooks/useCountUp.js';
 import { playSoundEffect } from '../../services/soundEffects.js';
+
+function DeckCompleteScreen({ title, stats, onExit }) {
+  const totalXp = stats.totalEarnedXp ?? stats.earnedXp ?? 0;
+  const eloDelta = stats.eloDelta || 0;
+  const animatedXp = useCountUp(totalXp, { duration: 640, delay: 120 });
+  const animatedElo = useCountUp(eloDelta, { duration: 580, delay: 180 });
+
+  return (
+    <div className="lesson-shell">
+      <div className="celebrate-screen animate-enter">
+        <div className="celebrate-emblem">
+          <CelebrationBurst variant="celebrate" />
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path className="check-draw-path" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 className="celebrate-title">Deck abgeschlossen!</h2>
+        <p className="celebrate-sub">{title}</p>
+        <div className="complete-stats">
+          <div className="complete-stat">
+            <div className="complete-stat__val">+{animatedXp}</div>
+            <div className="complete-stat__lbl">XP</div>
+          </div>
+          <div className="complete-stat">
+            <div className="complete-stat__val">
+              {animatedElo > 0 ? `+${animatedElo}` : animatedElo}
+            </div>
+            <div className="complete-stat__lbl">Elo ({stats.newElo})</div>
+          </div>
+          <div className="complete-stat">
+            <div className="complete-stat__val">+{stats.minutes}m</div>
+            <div className="complete-stat__lbl">Heute</div>
+          </div>
+        </div>
+
+        {stats.questBonusXp > 0 && (
+          <div className="reward-chips">
+            <span className="reward-chip reward-chip--pos">
+              Tages-Quest +{stats.questBonusXp} XP
+            </span>
+          </div>
+        )}
+
+        <div style={{ width: '100%', maxWidth: '300px', marginTop: '8px' }}>
+          <button type="button" onClick={onExit} className="btn btn--success btn--full">
+            Zurück zu den Decks
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function DeckSessionView({
   session,
+  deckProgress = {},
   speak,
   soundEnabled,
   onRateCard,
@@ -16,54 +81,19 @@ export function DeckSessionView({
   const [queue, setQueue] = useState(() => session.cards);
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [swipeDir, setSwipeDir] = useState(null); // 'left' | 'right' | null
+  const [masteredToast, setMasteredToast] = useState(null);
   const [ratingsCount, setRatingsCount] = useState(0);
   const [goodRatingsCount, setGoodRatingsCount] = useState(0);
   const [completedStats, setCompletedStats] = useState(null);
 
   if (completedStats) {
-    const totalXp = completedStats.totalEarnedXp ?? completedStats.earnedXp ?? 0;
-    const eloDelta = completedStats.eloDelta || 0;
-
     return (
-      <div className="lesson-shell">
-        <div className="celebrate-screen animate-enter">
-          <div className="celebrate-emblem">
-            <Check size={36} strokeWidth={2.8} />
-          </div>
-          <h2 className="celebrate-title">Deck abgeschlossen!</h2>
-          <p className="celebrate-sub">{session.title}</p>
-          <div className="complete-stats">
-            <div className="complete-stat">
-              <div className="complete-stat__val">+{totalXp}</div>
-              <div className="complete-stat__lbl">XP</div>
-            </div>
-            <div className="complete-stat">
-              <div className="complete-stat__val">
-                {eloDelta > 0 ? `+${eloDelta}` : eloDelta}
-              </div>
-              <div className="complete-stat__lbl">Elo ({completedStats.newElo})</div>
-            </div>
-            <div className="complete-stat">
-              <div className="complete-stat__val">+{completedStats.minutes}m</div>
-              <div className="complete-stat__lbl">Heute</div>
-            </div>
-          </div>
-
-          {completedStats.questBonusXp > 0 && (
-            <div className="reward-chips">
-              <span className="reward-chip reward-chip--pos">
-                Tages-Quest +{completedStats.questBonusXp} XP
-              </span>
-            </div>
-          )}
-
-          <div style={{ width: '100%', maxWidth: '300px', marginTop: '8px' }}>
-            <button type="button" onClick={onExit} className="btn btn--success btn--full">
-              Zurück zu den Decks
-            </button>
-          </div>
-        </div>
-      </div>
+      <DeckCompleteScreen
+        title={session.title}
+        stats={completedStats}
+        onExit={onExit}
+      />
     );
   }
 
@@ -74,8 +104,20 @@ export function DeckSessionView({
   const isLongFront = (card.front || '').length > 16;
   const audioTarget = card.audioText || card.front;
 
+  const handleToggleFlip = () => {
+    if (swipeDir) return;
+    playSoundEffect('flip', soundEnabled);
+    setIsFlipped((prev) => !prev);
+  };
+
   const handleRate = (rating) => {
-    setIsFlipped(false);
+    if (swipeDir) return;
+
+    const priorLevel = deckProgress[card.id]?.level || 0;
+    const projectedLevel =
+      rating === 'again' ? 0 : rating === 'good' ? Math.min(3, priorLevel + 1) : Math.min(3, priorLevel + 2);
+    const newlyMastered = priorLevel < 2 && projectedLevel >= 2;
+
     if (onRateCard) onRateCard(card.id, rating);
 
     const nextRatings = ratingsCount + 1;
@@ -83,16 +125,27 @@ export function DeckSessionView({
     setRatingsCount(nextRatings);
     setGoodRatingsCount(nextGood);
 
+    setSwipeDir(rating === 'again' ? 'left' : 'right');
+
+    if (rating === 'again') {
+      playSoundEffect('incorrect', soundEnabled);
+      onRecordMistake(card);
+    } else if (newlyMastered) {
+      playSoundEffect('mastered', soundEnabled);
+      setMasteredToast({ id: Date.now(), text: `„${card.front}“ gemeistert!` });
+    } else {
+      playSoundEffect('correct', soundEnabled, { combo: rating === 'easy' ? 3 : 1 });
+    }
+
     setTimeout(() => {
       let nextQueue = queue;
       if (rating === 'again') {
-        playSoundEffect('incorrect', soundEnabled);
-        onRecordMistake(card);
         nextQueue = [...queue, card];
         setQueue(nextQueue);
-      } else {
-        playSoundEffect('correct', soundEnabled);
       }
+
+      setSwipeDir(null);
+      setIsFlipped(false);
 
       if (index < nextQueue.length - 1) {
         setIndex((prev) => prev + 1);
@@ -126,20 +179,36 @@ export function DeckSessionView({
         </span>
       </header>
 
+      {masteredToast && (
+        <div key={masteredToast.id} className="micro-toast" role="status">
+          <Sparkles size={15} className="micro-toast__accent" />
+          <span>{masteredToast.text}</span>
+        </div>
+      )}
+
       <div className="lesson-stage no-scrollbar">
-        <div className="task-container animate-enter">
+        <div
+          key={`${card.id}_${index}`}
+          className={`task-container ${
+            swipeDir === 'right'
+              ? 'animate-swipe-right'
+              : swipeDir === 'left'
+                ? 'animate-swipe-left'
+                : 'animate-enter'
+          }`}
+        >
           <div className="task-kicker">{session.title}</div>
 
           <div
             className="flip-stage flashcard-stage"
             style={{ height: '370px' }}
-            onClick={() => setIsFlipped((prev) => !prev)}
+            onClick={handleToggleFlip}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setIsFlipped((prev) => !prev);
+                handleToggleFlip();
               }
             }}
             aria-label="Karte umdrehen"
@@ -208,7 +277,7 @@ export function DeckSessionView({
         </div>
       </div>
 
-      {isFlipped && (
+      {isFlipped && !swipeDir && (
         <div className="lesson-footer animate-enter">
           <div className="srs-actions">
             <button

@@ -66,6 +66,7 @@ export function useLessonSession({
   const [sessionMistakes, setSessionMistakes] = useState([]);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
+  const [milestoneToast, setMilestoneToast] = useState(null);
   const [attemptsCount, setAttemptsCount] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [completionSummary, setCompletionSummary] = useState(null);
@@ -76,6 +77,13 @@ export function useLessonSession({
     setFeedback(null);
     setIsFlipped(false);
   }, []);
+
+  const toggleFlip = useCallback(() => {
+    setIsFlipped((prev) => {
+      playSoundEffect('flip', soundEnabled);
+      return !prev;
+    });
+  }, [soundEnabled]);
 
   const startSession = useCallback(
     (moduleMeta, lessonMeta, lessonData) => {
@@ -99,6 +107,7 @@ export function useLessonSession({
       setSessionMistakes([]);
       setCombo(0);
       setMaxCombo(0);
+      setMilestoneToast(null);
       setAttemptsCount(0);
       setCorrectCount(0);
       setCompletionSummary(null);
@@ -126,6 +135,7 @@ export function useLessonSession({
       setSessionMistakes([]);
       setCombo(0);
       setMaxCombo(0);
+      setMilestoneToast(null);
       setAttemptsCount(0);
       setCorrectCount(0);
       setCompletionSummary(null);
@@ -140,6 +150,7 @@ export function useLessonSession({
     setQueue([]);
     setIndex(0);
     setSessionMistakes([]);
+    setMilestoneToast(null);
     setCompletionSummary(null);
     resetTaskInteraction();
   }, [resetTaskInteraction]);
@@ -155,12 +166,14 @@ export function useLessonSession({
   }, [currentTask, selectedBlockIndices]);
 
   const bumpCombo = useCallback(() => {
-    setCombo((prev) => {
-      const next = prev + 1;
-      setMaxCombo((m) => Math.max(m, next));
-      return next;
-    });
-  }, []);
+    const nextCombo = combo + 1;
+    setCombo(nextCombo);
+    setMaxCombo((m) => Math.max(m, nextCombo));
+    if (nextCombo === 4 && maxCombo < 4) {
+      setMilestoneToast({ id: Date.now(), text: '4er-Serie · Tages-Quest erreicht!' });
+    }
+    return nextCombo;
+  }, [combo, maxCombo]);
 
   const finishLesson = useCallback(
     (reviewedMistakes = false) => {
@@ -185,7 +198,10 @@ export function useLessonSession({
               maxCombo,
             });
 
-      playSoundEffect('complete', soundEnabled);
+      playSoundEffect(
+        reward.rankedUp || reward.leveledUp ? 'levelUp' : 'complete',
+        soundEnabled
+      );
       setCompletionSummary({
         title: lesson.title,
         isMistakePractice: sessionMode === 'mistakes',
@@ -283,8 +299,8 @@ export function useLessonSession({
 
       if (isCorrect) {
         setCorrectCount((c) => c + 1);
-        bumpCombo();
-        playSoundEffect('correct', soundEnabled);
+        const nextCombo = bumpCombo();
+        playSoundEffect('correct', soundEnabled, { combo: nextCombo });
         if (audioOnCorrect) speak(audioOnCorrect);
         if (sessionMode === 'mistakes' && onResolveMistake) {
           onResolveMistake(currentTask);
@@ -322,18 +338,20 @@ export function useLessonSession({
     (bankIndex) => {
       if (feedback || !currentTask?._shuffledBlocks) return;
       if (selectedBlockIndices.includes(bankIndex)) return;
+      playSoundEffect('tap', soundEnabled);
       setSelectedBlockIndices((prev) => [...prev, bankIndex]);
       speak(currentTask._shuffledBlocks[bankIndex]);
     },
-    [feedback, currentTask, selectedBlockIndices, speak]
+    [feedback, currentTask, selectedBlockIndices, soundEnabled, speak]
   );
 
   const removeSelectedBlockAt = useCallback(
     (answerPosition) => {
       if (feedback) return;
+      playSoundEffect('tap', soundEnabled);
       setSelectedBlockIndices((prev) => prev.filter((_, i) => i !== answerPosition));
     },
-    [feedback]
+    [feedback, soundEnabled]
   );
 
   const checkSentence = useCallback(() => {
@@ -345,8 +363,8 @@ export function useLessonSession({
 
     if (isCorrect) {
       setCorrectCount((c) => c + 1);
-      bumpCombo();
-      playSoundEffect('correct', soundEnabled);
+      const nextCombo = bumpCombo();
+      playSoundEffect('correct', soundEnabled, { combo: nextCombo });
       speak(currentTask.audioText || solutionText);
       if (sessionMode === 'mistakes' && onResolveMistake) {
         onResolveMistake(currentTask);
@@ -387,8 +405,8 @@ export function useLessonSession({
 
       if (knewIt) {
         setCorrectCount((c) => c + 1);
-        bumpCombo();
-        playSoundEffect('correct', soundEnabled);
+        const nextCombo = bumpCombo();
+        playSoundEffect('correct', soundEnabled, { combo: nextCombo });
         if (sessionMode === 'mistakes' && onResolveMistake) {
           onResolveMistake(currentTask);
         }
@@ -435,8 +453,9 @@ export function useLessonSession({
     selectedChoice,
     feedback,
     isFlipped,
-    setIsFlipped,
+    toggleFlip,
     combo,
+    milestoneToast,
     sessionMistakes,
     completionSummary,
     startSession,

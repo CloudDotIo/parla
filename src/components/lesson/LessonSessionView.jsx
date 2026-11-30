@@ -63,7 +63,7 @@ export function LessonSessionView({ session, language, speak }) {
         ) : isMistakeMode ? (
           <span className="review-banner-pill">Stolperstellen</span>
         ) : session.combo >= 2 ? (
-          <span className="combo-pill animate-pop">
+          <span key={`combo_${session.combo}`} className="combo-pill animate-combo">
             <Flame size={13} fill="currentColor" />
             {session.combo}x
           </span>
@@ -73,6 +73,13 @@ export function LessonSessionView({ session, language, speak }) {
           </span>
         )}
       </header>
+
+      {session.milestoneToast && (
+        <div key={session.milestoneToast.id} className="micro-toast" role="status">
+          <Flame size={15} fill="currentColor" className="micro-toast__accent" />
+          <span>{session.milestoneToast.text}</span>
+        </div>
+      )}
 
       <div className="lesson-stage no-scrollbar">
         {taskType === 'theory' && <TheoryTask key={task.id} task={task} speak={speak} />}
@@ -129,7 +136,7 @@ export function LessonSessionView({ session, language, speak }) {
             task={task}
             hintToggleLabel={language.ui.hintToggleLabel}
             isFlipped={session.isFlipped}
-            onToggleFlip={() => session.setIsFlipped((prev) => !prev)}
+            onToggleFlip={session.toggleFlip}
             speak={speak}
             onAnswer={session.answerFlashcard}
           />

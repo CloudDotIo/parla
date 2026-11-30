@@ -10,6 +10,7 @@ export function SentenceTask({
   onRemoveBlock,
 }) {
   const bank = task._shuffledBlocks || task.blocks || [];
+  const isCorrect = feedback?.status === 'correct';
 
   return (
     <div className="task-container animate-enter">
@@ -25,7 +26,10 @@ export function SentenceTask({
         )}
       </div>
 
-      <div className="answer-tray" aria-label="Deine Antwort">
+      <div
+        className={`answer-tray ${isCorrect ? 'answer-tray--correct' : ''}`}
+        aria-label="Deine Antwort"
+      >
         {selectedBlocks.length === 0 ? (
           <span className="answer-tray__placeholder">Tippe auf die Wörter unten…</span>
         ) : (
@@ -35,7 +39,10 @@ export function SentenceTask({
               type="button"
               disabled={feedback !== null}
               onClick={() => onRemoveBlock(answerIdx)}
-              className="word-tile word-tile--selected animate-pop"
+              style={isCorrect ? { '--wave-delay': `${answerIdx * 45}ms` } : undefined}
+              className={`word-tile ${
+                isCorrect ? 'word-tile--wave' : 'word-tile--selected animate-pop'
+              }`}
             >
               {word}
             </button>
